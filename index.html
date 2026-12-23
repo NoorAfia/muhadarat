@@ -153,15 +153,21 @@ h3{text-align:center;margin:14px 0 6px}
   margin-top:12px
 }
 .series.wide .grid{grid-template-columns:1fr}
-.series a{
+.lesson{
   color:var(--ink);
   text-decoration:none;
   border:1px solid var(--gold);
   border-radius:10px;
-  padding:10px 6px;
-  transition:.15s ease
+  padding:10px 6px
 }
-.series a:hover{background:var(--green);color:#fff}
+.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+.icons a,.icons span{text-decoration:none;border:1px solid var(--gold);border-radius:8px;padding:2px 5px;font-size:.9rem}
+.icons .off{opacity:.35}
+.icons button{font:inherit;font-size:.9rem;background:none;color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:2px 5px;cursor:pointer}
+.lesson.open{grid-column:1/-1}
+.answers a{padding:8px}
+.answers{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.icons a:hover{background:var(--green);color:#fff}
 [hidden]{display:none!important}
 body.searching input{order:-2}
 body.searching #content{order:-1;margin-top:18px}
@@ -230,6 +236,20 @@ const data = [
   {name:'محاضرات منفردة',series:[['محاضرات منفردة',[[4006,'ثمرات صحبة القرآن'],[4009,'الصحبة أثر ومصير'],[2561,'التكنولوجيا والطفل'],[2565,'معاً نحو التغيير ٤']]]]},
   {name:'من دروس المشايخ',series:[['أحكام صلاة التراويح للنساء، للشيخ خالد الصقعبي',num([2563,2573,2576,2579,2582])]]}
 ];
+
+// روابط قراءة المحاضرات: رقم الدرس ثم رابط النص، مثل 1583:'https://...'
+const texts = {};
+// روابط الأجوبة أو الفيديو: رقم الدرس ثم الرابط
+const videos = {499:'https://youtu.be/SKQ4wPM_nOA'};
+
+// أجوبة أسئلة الأخوات: رقم الدرس ثم [السؤال، رابط الجواب]
+const qa = {497:[
+  ['ما أقل ما يجزئ قراءته بعد الفاتحة؟','https://islamqa.info/amp/ar/answers/97484'],
+  ['ما حكم القراءة من المصحف في الصلاة والمداومة على ذلك؟','https://binbaz.org.sa/fatwas/18455/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D9%88%D9%85%D8%A9-%D8%B9%D9%84%D9%89-%D8%B0%D9%84%D9%83'],
+  ['ما حكم القراءة من المصحف في السنن الراتبة؟','https://shkhudheir.com/fatawa/207620819'],
+  ['حكم من سها في الصلاة ونسي أن يسجد للسهو','https://binbaz.org.sa/fatwas/6610/%D8%AD%D9%83%D9%85-%D9%85%D9%86-%D8%B3%D9%87%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%88%D9%84%D9%85-%D9%8A%D8%B3%D8%AC%D8%AF-%D9%84%D9%84%D8%B3%D9%87%D9%88'],
+  ['ما حكم قول المؤمّن على الدعاء: اللهم آمين؟','https://islamqa.info/amp/ar/answers/213098']
+]};
 
 let files = [], current = null, active = 'مقفل';
 const localUrls = {};
@@ -312,11 +332,43 @@ function render(){
       det.open = true;
       const grid = el('div', null, 'grid');
       for (const [id, t] of list){
-        const a = el('a', t);
-        a.href = 'https://t.me/zadalfefe/' + id;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        grid.append(a);
+        const cell = el('div', null, 'lesson');
+        const icons = el('div', null, 'icons');
+        const link = (icon, label, href) => {
+          const x = el(href ? 'a' : 'span', icon, href ? null : 'off');
+          x.title = href ? label : label + ' (قريبًا)';
+          x.setAttribute('aria-label', x.title);
+          if (href){ x.href = href; x.target = '_blank'; x.rel = 'noopener noreferrer'; }
+          return x;
+        };
+        icons.append(link('🎧', 'سماع الصوت', 'https://t.me/zadalfefe/' + id), link('📖', 'قراءة المحاضرة', texts[id]), link('🎬', 'الأجوبة ومقاطع الفيديو', videos[id]));
+        cell.append(el('div', t), icons);
+        if (qa[id]){
+          const box = el('div', null, 'answers');
+          box.hidden = true;
+          qa[id].forEach(([question, url], n) => {
+            const a = el('a', 'السؤال (' + toAr(n + 1) + '): ' + question);
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            box.append(a);
+          });
+          const b = el('button', '❓');
+          b.type = 'button';
+          b.title = 'أسئلة وأجوبة';
+          b.setAttribute('aria-label', b.title);
+          b.setAttribute('aria-expanded', 'false');
+          b.onclick = () => {
+            box.hidden = !box.hidden;
+            cell.classList.toggle('open', !box.hidden);
+            b.setAttribute('aria-expanded', String(!box.hidden));
+          };
+          icons.append(b);
+          cell.append(box);
+        } else {
+          icons.append(link('❓', 'أسئلة وأجوبة'));
+        }
+        grid.append(cell);
       }
       const summary = el('summary', name);
       det.append(summary, grid);
