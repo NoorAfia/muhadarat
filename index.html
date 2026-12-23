@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محاضراتي</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<title>محاضرات الداعية أ. عافية الفيفي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f2;--card:#fff;--ink:#12302a;--mute:#5b736c;--green:#0f4c43;--gold:#b8913a;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0c1f1c;--card:#132b27;--ink:#e8f0ec;--mute:#9bb3ab;--green:#0f4c43;color-scheme:dark}}
@@ -12,14 +12,25 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;padding-bottom:150px}
 header{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23d9b866' stroke-opacity='.22'%3E%3Cpath d='M14 14h28v28H14z'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3C/svg%3E");color:#fff;text-align:center;padding:36px 16px 44px;border-radius:0 0 50% 50%/0 0 36px 36px;border-bottom:4px solid var(--gold)}
 header p{margin:0;font-family:'Aref Ruqaa',serif;color:#ecd28f;font-size:1.2rem}
-h1{font-family:'Aref Ruqaa',serif;font-size:2.6rem;margin:8px 0 0}
+h1{font-family:'Aref Ruqaa',serif;margin:8px 0 0}
 main{max-width:640px;margin:auto;padding:20px 14px}
 input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--gold);background:var(--card);color:var(--ink);font:inherit}
-ul{list-style:none;padding:0}
-li button{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1px solid transparent;border-radius:14px;padding:14px;margin-top:10px;font:inherit;cursor:pointer}
-li button.on{border-color:var(--gold)}
-li span{color:var(--gold);font-size:1.5rem}
-#msg{color:var(--mute);text-align:center;line-height:1.8}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+nav button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:20px;padding:8px 14px;cursor:pointer}
+nav button.on{background:var(--green);color:#fff}
+section{margin-top:28px}
+h2{font-family:'Aref Ruqaa',serif;color:var(--gold);text-align:center;margin:0 0 6px;border-bottom:1px solid var(--gold);padding-bottom:6px}
+h3{text-align:center;margin:14px 0 6px}
+.dhikr{text-align:center;background:var(--green);color:#fff;border-radius:14px;padding:16px;font-size:1.25rem;line-height:1.9}
+.series{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-top:10px;text-align:center}
+.series summary{cursor:pointer;font-weight:700;font-size:1.15rem}
+.series div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.series.wide div{grid-template-columns:1fr}
+.series a{color:var(--ink);text-decoration:none;border:1px solid var(--gold);border-radius:10px;padding:10px 4px}
+[hidden]{display:none!important}
+.file{display:block;width:100%;margin-top:8px;padding:12px;font:inherit;background:var(--card);color:var(--ink);border:1px solid transparent;border-radius:12px}
+.file.on{border-color:var(--gold)}
+#msg{color:var(--mute);text-align:center}
 footer{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:2px solid var(--gold);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #now{text-align:center;margin-bottom:6px;font-weight:700}
 audio{display:block;width:100%;max-width:640px;margin:auto}
@@ -28,51 +39,79 @@ audio{display:block;width:100%;max-width:640px;margin:auto}
 <body>
 <header>
 <p>﷽</p>
-<h1>محاضراتي</h1>
+<h1 style="font-family:Amiri,serif;line-height:1.7"><span style="display:block;font-size:1.2rem">محاضرات الداعية</span><span style="display:block;font-size:2.6rem;color:#f0d58f">أ. عافية الفيفي</span></h1>
 </header>
 <main>
-<input id="q" type="search" placeholder="ابحث عن محاضرة" aria-label="بحث">
-<p id="msg">جارٍ التحميل…</p>
-<ul id="list"></ul>
+<input id="q" type="search" placeholder="ابحث عن سلسلة أو محاضرة" aria-label="بحث">
+<nav id="nav"></nav>
+<div id="content"></div>
+<p id="msg"></p>
+<p style="text-align:center"><a style="color:var(--gold)" href="https://t.me/zadalfefe" target="_blank" rel="noopener">قناة محاضرات الداعية أ. عافية الفيفي في تيليجرام</a></p>
 </main>
 <footer><div id="now">اختر محاضرة للاستماع</div><audio id="player" controls preload="none"></audio></footer>
 <script>
 const $=id=>document.getElementById(id);
-let files=[],current=null;
-const title=n=>n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ');
+const num=ids=>ids.map((v,i)=>[v,'الدرس '+(i+1)]);
+const data=[
+ {name:'السيرة النبوية',series:[['كيف عاملهم النبي ﷺ (النبي القدوة)',num([1583,1626,1677,1701,1732,1760,1801,1821,1875,1927,1962,1983,2003,2056,2125,2164,2207,2255,2308,2356,2397,2430,2483,2551,2776,2804,2804,2876,2897,2927,2958,2999,3043,3079,3140,3162,3176,3202,3232,3254,3299,3328,3364,3557,3581,3607,3651,3667,3690,3755,3756,3794,3816,3841,3863,3887,3903,3936,3950,3985,4004])]]},
+ {name:'الأذكار والفضائل',dhikr:[['فضل الاستغفار','أستغفر الله العظيم وأتوب إليه'],['فضل الصلاة على النبي ﷺ','اللهم صلِّ وسلِّم على نبينا محمد']]},
+ {name:'مواضيع مستقلة',series:[['محاضرات منفردة',[[4006,'ثمرات صحبة القرآن'],[4009,'الصحبة أثر ومصير'],[2561,'التكنولوجيا والطفل'],[2565,'معاً نحو التغيير ٤']]]]},
+ {name:'الأسرة والنفس',series:[['أسباب الضغوط النفسية',num([954,967,977,985,2017])]]},
+ {name:'رمضان',series:[['كيف أستعد لرمضان؟',[[538,'اللقاء الأول'],[573,'اللقاء الثاني'],[596,'اللقاء الثالث']]]]},
+ {name:'من دروس المشايخ',series:[['أحكام صلاة التراويح للنساء، للشيخ خالد الصقعبي',num([2563,2573,2576,2579,2582])]]}
+];
+let files=[],current=null,active='الكل';
+const title=n=>n.replace(/\.[^.]+$/,'').replace(/_+/g,' ');
+const norm=t=>t.replace(/ﷺ/g,'').replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
+function parse(n){const p=title(n).split('-');if(p.length<2)return{s:'محاضرات متنوعة',t:title(n)};return{s:p.shift().trim(),t:p.join('-').trim()};}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e;}
+function fileButton(n){const b=el('button',parse(n).t,n===current?'file on':'file');b.onclick=()=>play(n);return b;}
 function render(){
-  const q=$('q').value.trim();
-  const shown=files.filter(n=>title(n).includes(q));
-  $('list').replaceChildren(...shown.map(n=>{
-    const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('span'),t=document.createElement('div');
-    i.textContent='۞';t.textContent=title(n);b.append(i,t);
-    if(n===current)b.className='on';
-    b.onclick=()=>play(n);li.append(b);return li;
-  }));
-  $('msg').textContent=shown.length?'':files.length?'ما فيه نتيجة بهذا الاسم':'ما فيه تسجيلات بعد. ارفع ملفاتك الصوتية بجانب هذه الصفحة.';
+  const q=norm($('q').value),hit=t=>norm(t).includes(q);
+  const own=files.map(n=>parse(n).s);
+  const known=k=>data.some(d=>[d.name,...(d.dhikr||[]).map(x=>x[0])].some(x=>norm(x)===norm(k)));
+  const all=[...data,...[...new Set(own.filter(k=>!known(k)))].map(name=>({name}))];
+  $('nav').replaceChildren(...['الكل',...all.map(d=>d.name)].map(name=>{const b=el('button',name,name===active?'on':'');b.onclick=()=>{active=name;render();};return b;}));
+  const out=[];
+  for(const d of all){
+    if(!q&&active!=='الكل'&&active!==d.name)continue;
+    const sec=el('section'),whole=hit(d.name);
+    sec.append(el('h2',d.name));
+    const mine=(k,only)=>files.filter(n=>norm(parse(n).s)===norm(k)&&(only||hit(title(n))));
+    for(const [name,text] of d.dhikr||[]){
+      const f=mine(name,whole);
+      if(q&&!whole&&!hit(name)&&!f.length)continue;
+      sec.append(el('h3',name),el('div',text,'dhikr'),...f.map(fileButton));
+    }
+    for(const [name,items] of d.series||[]){
+      const list=items.filter(x=>whole||hit(name)||hit(x[1]));
+      if(!list.length)continue;
+      const det=el('details','','series'+(items.some(x=>!x[1].startsWith('الدرس'))?' wide':'')),grid=el('div');
+      det.open=!!q||name==='محاضرات منفردة';
+      for(const [id,t] of list){const a=el('a',t);a.href='https://t.me/zadalfefe/'+id;a.target='_blank';a.rel='noopener';grid.append(a);}
+      det.append(el('summary',name),grid);sec.append(det);
+    }
+    sec.append(...mine(d.name,whole).map(fileButton));
+    if(sec.children.length>1)out.push(sec);
+  }
+  $('content').replaceChildren(...out);
+  $('msg').textContent=out.length?'':'ما فيه نتيجة بهذا الاسم';
 }
-function play(n){
-  current=n;$('player').src=encodeURIComponent(n);$('player').play().catch(()=>{});
-  $('now').textContent=title(n);render();
-}
+function play(n){current=n;$('player').src=encodeURIComponent(n);$('player').play().catch(()=>{});$('now').textContent=parse(n).t;render();}
 $('q').oninput=render;
 $('player').onended=()=>{const i=files.indexOf(current);if(files[i+1])play(files[i+1]);};
 async function load(){
-  if(!location.hostname.endsWith('.github.io')){$('msg').textContent='تظهر تسجيلاتك هنا بعد رفع الصفحة على GitHub Pages.';return;}
+  render();
+  if(!location.hostname.endsWith('.github.io'))return;
   const owner=location.hostname.split('.')[0];
-  const parts=location.pathname.split('/').filter(p=>p&&p!=='index.html');
-  const repo=parts[0]||location.hostname;
+  const repo=location.pathname.split('/').filter(p=>p&&p!=='index.html')[0]||location.hostname;
   try{
     const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`);
     if(!r.ok)throw 0;
     files=(await r.json()).map(f=>f.name).filter(n=>/\.(mp3|m4a|aac|wav|ogg)$/i.test(n)).sort((a,b)=>a.localeCompare(b,'ar',{numeric:true}));
     try{localStorage.setItem('files',JSON.stringify(files))}catch(e){}
-    render();
-  }catch(e){
-    try{files=JSON.parse(localStorage.getItem('files'))||[]}catch(x){}
-    render();
-    if(!files.length)$('msg').textContent='تعذر تحميل القائمة. حدّث الصفحة بعد قليل.';
-  }
+  }catch(e){try{files=JSON.parse(localStorage.getItem('files'))||[]}catch(x){}}
+  render();
 }
 load();
 </script>
