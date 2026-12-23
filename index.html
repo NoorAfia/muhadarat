@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاضراتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#12302a;--mute:#5b736c;--green:#0f4c43;--gold:#b8913a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1f1c;--card:#132b27;--ink:#e8f0ec;--mute:#9bb3ab;--green:#0f4c43;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;padding-bottom:150px}
+header{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23d9b866' stroke-opacity='.22'%3E%3Cpath d='M14 14h28v28H14z'/%3E%3Cpath d='M28 8l20 20-20 20L8 28z'/%3E%3C/svg%3E");color:#fff;text-align:center;padding:36px 16px 44px;border-radius:0 0 50% 50%/0 0 36px 36px;border-bottom:4px solid var(--gold)}
+header p{margin:0;font-family:'Aref Ruqaa',serif;color:#ecd28f;font-size:1.2rem}
+h1{font-family:'Aref Ruqaa',serif;font-size:2.6rem;margin:8px 0 0}
+main{max-width:640px;margin:auto;padding:20px 14px}
+input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--gold);background:var(--card);color:var(--ink);font:inherit}
+ul{list-style:none;padding:0}
+li button{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1px solid transparent;border-radius:14px;padding:14px;margin-top:10px;font:inherit;cursor:pointer}
+li button.on{border-color:var(--gold)}
+li span{color:var(--gold);font-size:1.5rem}
+#msg{color:var(--mute);text-align:center;line-height:1.8}
+footer{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:2px solid var(--gold);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#now{text-align:center;margin-bottom:6px;font-weight:700}
+audio{display:block;width:100%;max-width:640px;margin:auto}
+</style>
+</head>
+<body>
+<header>
+<p>﷽</p>
+<h1>محاضراتي</h1>
+</header>
+<main>
+<input id="q" type="search" placeholder="ابحث عن محاضرة" aria-label="بحث">
+<p id="msg">جارٍ التحميل…</p>
+<ul id="list"></ul>
+</main>
+<footer><div id="now">اختر محاضرة للاستماع</div><audio id="player" controls preload="none"></audio></footer>
+<script>
+const $=id=>document.getElementById(id);
+let files=[],current=null;
+const title=n=>n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ');
+function render(){
+  const q=$('q').value.trim();
+  const shown=files.filter(n=>title(n).includes(q));
+  $('list').replaceChildren(...shown.map(n=>{
+    const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('span'),t=document.createElement('div');
+    i.textContent='۞';t.textContent=title(n);b.append(i,t);
+    if(n===current)b.className='on';
+    b.onclick=()=>play(n);li.append(b);return li;
+  }));
+  $('msg').textContent=shown.length?'':files.length?'ما فيه نتيجة بهذا الاسم':'ما فيه تسجيلات بعد. ارفع ملفاتك الصوتية بجانب هذه الصفحة.';
+}
+function play(n){
+  current=n;$('player').src=encodeURIComponent(n);$('player').play().catch(()=>{});
+  $('now').textContent=title(n);render();
+}
+$('q').oninput=render;
+$('player').onended=()=>{const i=files.indexOf(current);if(files[i+1])play(files[i+1]);};
+async function load(){
+  if(!location.hostname.endsWith('.github.io')){$('msg').textContent='تظهر تسجيلاتك هنا بعد رفع الصفحة على GitHub Pages.';return;}
+  const owner=location.hostname.split('.')[0];
+  const parts=location.pathname.split('/').filter(p=>p&&p!=='index.html');
+  const repo=parts[0]||location.hostname;
+  try{
+    const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`);
+    if(!r.ok)throw 0;
+    files=(await r.json()).map(f=>f.name).filter(n=>/\.(mp3|m4a|aac|wav|ogg)$/i.test(n)).sort((a,b)=>a.localeCompare(b,'ar',{numeric:true}));
+    try{localStorage.setItem('files',JSON.stringify(files))}catch(e){}
+    render();
+  }catch(e){
+    try{files=JSON.parse(localStorage.getItem('files'))||[]}catch(x){}
+    render();
+    if(!files.length)$('msg').textContent='تعذر تحميل القائمة. حدّث الصفحة بعد قليل.';
+  }
+}
+load();
+</script>
+</body>
+</html>
