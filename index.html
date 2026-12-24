@@ -204,6 +204,7 @@ h3{text-align:center;margin:14px 0 6px}
 .article h3,.article h4{color:var(--gold);text-align:right;margin:22px 0 6px;line-height:1.7}
 .article h4{font-size:1.05rem}
 .article p{margin:0 0 12px}
+.article i{color:var(--mute);font-size:.88em}
 .article ul{margin:0 0 12px;padding-inline-start:20px}
 .article li{margin-bottom:8px}
 .article b{color:#f0d58f}
@@ -336,7 +337,7 @@ a.rec:hover,.stores a:hover{background:var(--green)}
 .hajjgrid .rec>div{display:flex;flex-direction:column;align-items:center;flex:1;width:100%}
 .hajjgrid .stores{justify-content:center;margin-top:auto;padding-top:10px}
 @media(max-width:760px){.hajjgrid{gap:6px;padding:2px 8px 10px}.hajjgrid .rec b{font-size:.9rem}.hajjgrid .rec p{font-size:.75rem}.hajjgrid .stores{flex-direction:column;gap:6px;width:100%}.hajjgrid .stores a{padding:6px 0;font-size:.8rem}}
-body.searching .tg-link{order:3}
+body.searching .tg-link{order:5}
 body.searching #recs{order:4}
 main>#content:empty,#msg:empty{display:none}
 main>.tg-link{margin:14px 0 0}
@@ -379,11 +380,17 @@ main>#top{max-width:none}
 #arts blockquote{margin:12px 0;padding:12px 14px;border-right:3px solid #e9c47c;border-radius:10px;background:rgba(224,183,104,.12);color:#f7e3b8;font-size:1.1rem;font-weight:700;line-height:2.1}
 #arts article .note{padding:10px 14px;border:1px solid rgba(224,183,104,.45);border-radius:12px;font-size:.92rem;color:#d9e5e0}
 .saw{display:inline-block}
-body.searching #arts{order:-2}
+body.searching #arts{order:0}
+body.searching #arts::before{content:'المقالات';display:block;margin:2px 6px 10px;font-weight:700;color:#e9c47c}
+#arts details[hidden]{display:none}
 #arts[hidden]{display:none}
 #arts{padding:12px}
 #arts .hajj:first-child{margin-top:0}
 main>nav{margin-top:14px}
+.wk-links .live{background:#e9c47c;color:#0b1a1b;border-color:#f7dca2}
+.wk-links .live::before{content:'';display:inline-block;width:9px;height:9px;margin-inline-end:8px;border-radius:50%;background:#c62828;animation:livedot 1.4s infinite}
+@keyframes livedot{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.wk-links .live::before{animation:none}}
 </style>
 </head>
 <body>
@@ -398,12 +405,12 @@ main>nav{margin-top:14px}
       <li><span>نيويورك</span><b id="tNY">٨ صباحًا</b></li>
     </ul>
     <div class="wk-links">
-      <a class="main" href="https://zoom.us/j/93764283772" target="_blank" rel="noopener noreferrer">دخول الدرس عبر الزوم</a>
+      <a class="main" id="zoomBtn" href="https://zoom.us/j/93764283772" target="_blank" rel="noopener noreferrer">رابط الدرس الأسبوعي (زوم)</a>
     </div>
   </section>
 </header>
 <main>
-  <div id="top"><input id="q" type="search" placeholder="ابحث عن محاضرة" aria-label="بحث"></div>
+  <div id="top"><input id="q" type="search" placeholder="ابحث عن محاضرة أو مقال" aria-label="بحث"></div>
   <div id="quick">
     <button id="latestBtn" type="button" aria-pressed="false"></button>
     <button id="artBtn" type="button" title="المقالات" aria-expanded="false" aria-controls="arts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg><span>مقالات</span></button>
@@ -475,7 +482,6 @@ main>nav{margin-top:14px}
   <nav id="nav" aria-label="الأقسام"></nav>
   <button id="allBtn" type="button" hidden>الكل</button>
   <div id="content"></div>
-  <p class="tg-link"><a href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer">قناة محاضرات الداعية أ. عافية الفيفي في التيليجرام</a></p>
   <aside id="recs" aria-label="مواقع وتطبيقات نوصي بها">
     <h2>مواقع وتطبيقات نوصي بها</h2>
     <details class="hajj">
@@ -517,6 +523,7 @@ main>nav{margin-top:14px}
       </div>
     </details>
   </aside>
+  <p class="tg-link"><a href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer">قناة محاضرات الداعية أ. عافية الفيفي في التيليجرام</a></p>
 </main>
 <div id="toast" role="status"></div>
 <footer hidden>
@@ -620,6 +627,54 @@ const videos = {499:'https://youtu.be/SKQ4wPM_nOA'};
 
 // نصوص المحاضرات المكتوبة داخل الموقع: رقم الدرس ثم النص
 const articles = {3493:`
+<p><i>نص مختصر ومنسّق من المحاضرة الصوتية.</i></p>
+<p>الحمد لله، والصلاة والسلام على سيدنا محمد وعلى آله وصحبه. حيّاكنّ الله أخواتي، وأسأل الله الذي جمعنا في هذا المجلس أن يجمعنا ووالدينا في غرفات الجنة، وأن يجعلنا ممن يستمعون القول فيتبعون أحسنه. موضوعنا: علامات قبول العمل.</p>
+<h3>العبرة بالقبول</h3>
+<p>من تأمّل حال السلف وجد أن أكثر ما كان يهمّهم بعد العمل هو القبول؛ فقد كانوا يدعون الله ستة أشهر أن يتقبّل منهم رمضان. فليس كل من صام قُبل منه، وليس كل من قام قُبل منه، وفي الحديث: «رُبّ صائم ليس له من صيامه إلا الجوع».</p>
+<p>وأعمالنا مغيّبة عنا، لا نعلم من قُبلت منّا فنهنئها، ولا من رُدّت فنعزّيها. وشرطا القبول هما: <b>الإخلاص والمتابعة</b>، ولا تضمن الواحدة منّا أنها حققتهما على الوجه الصحيح، ولذلك نحتاج بعد كل عبادة إلى الدعاء بالقبول والاستغفار من التقصير.</p>
+<p>ومثال المتابعة حديث الرجل الذي أساء في صلاته، فقال له النبي ﷺ: «ارجع فصلِّ فإنك لم تصلِّ»؛ كان مخلصًا، لكنه أخلّ بركن الطمأنينة، فأمره بالإعادة.</p>
+<p>والمطلوب منا أن نكون <b>بين الخوف والرجاء</b>؛ ففي أثناء العمل نغلّب الخوف لنجتهد، وبعد انتهائه نغلّب الرجاء ونحسن الظن بالله، فالذي وفّقنا للعمل كريم يمنّ بالقبول. والتوفيق للعمل نعمة عظيمة، لكنها لا تتم إلا بنعمة أعظم منها، وهي القبول.</p>
+<h3>العلامة الأولى: عدم الرجوع إلى الذنب بعد الطاعة</h3>
+<p>كثير من الناس يتغيّر في رمضان؛ فيصلّي ويترك الذنوب، ثم يعود إليها من ليلة العيد. وقد بيّن الله الحكمة من الصيام فقال: <b>﴿لَعَلَّكُمْ تَتَّقُونَ﴾</b>، فأين التقوى إذا تركنا الذنب احترامًا لرمضان ثم رجعنا إليه؟ ورب رمضان هو رب شوال.</p>
+<p>والرجوع إلى الذنب علامة خسران، نسأل الله السلامة، لكن هذا لا يعني انقطاع الأمل. باب التوبة مفتوح مهما بلغت الذنوب، وقد قال تعالى: <b>﴿فَفِرُّوا إِلَى اللَّهِ﴾</b>. فمن عادت إلى ذنب بعد رمضان فلتتركه من الآن، ولتسأل الله المغفرة والقبول والثبات.</p>
+<h3>العلامة الثانية: الخوف من عدم القبول</h3>
+<p>سألت عائشة رضي الله عنها النبي ﷺ عن قوله تعالى: <b>﴿وَالَّذِينَ يُؤْتُونَ مَا آتَوْا وَقُلُوبُهُمْ وَجِلَةٌ﴾</b>: أهم الذين يشربون الخمر ويسرقون؟ فقال: «لا يا ابنة الصديق، ولكنهم الذين يصومون ويصلون ويتصدقون وهم يخافون أن لا يُقبل منهم».</p>
+<ul>
+<li><b>الخوف السلبي:</b> يؤدي إلى اليأس والقنوط من رحمة الله، وليس هو المطلوب.</li>
+<li><b>الخوف الإيجابي:</b> يدفع إلى مزيد من الدعاء والاستغفار والإقبال على الله، وهو علامة خير بإذن الله.</li>
+</ul>
+<h3>لا تمنّي بعملك على الله</h3>
+<p>المؤمن مع حرصه على العبادة لا يركن إلى جهده، ولا يمنّ به على ربه، بل يستصغر عمله ويُظهر افتقاره إلى عفو الله. ومن قالت: «صلّيت وتصدّقت» على سبيل المنّ، فلتعلم أن صلاتها لها، وأنها المستفيدة الأولى والأخيرة، والله غني عن أعمالنا.</p>
+<p>ومن الناس من يعدّ حسناته ولا يعدّ سيئاته. وهذا النبي ﷺ يقوم الليل حتى تتفطّر قدماه، ويخبر أنه لا يدخل الجنة أحد بعمله، فلما قيل له: ولا أنت يا رسول الله؟ قال: «ولا أنا، إلا أن يتغمّدني الله برحمته».</p>
+<p>وهناك فرق بين السرور بالحسنة والعُجب بها:</p>
+<ul>
+<li><b>السرور بالحسنة:</b> أن تفرحي بأن الله وفّقكِ، وهذا من الإيمان؛ ففي الحديث: «من سرّته حسنته وساءته سيئته فهو مؤمن».</li>
+<li><b>العُجب:</b> أن تري نفسكِ صاحبة الفضل، وهذا يُخشى أن يحبط العمل.</li>
+</ul>
+<h3>لا تحقري من الخير شيئًا</h3>
+<p>قد يكون سبب القبول عملًا يسيرًا لم يخطر لكِ على بال، وقد يكون سبب الرد كلمة أو نظرة لم تنتبهي لها. وقد حدّثتني إحدى الأخوات أنها اجتهدت في العشر الأواخر، ثم سقت قطة عطشى رأتها تلعق الأرض، فرأت في تلك الليلة رؤيا مبشّرة. ويذكّرنا هذا بحديث البغيّ التي غفر الله لها لأنها سقت كلبًا.</p>
+<h3>كيف تتخلصين من العُجب بالعمل؟</h3>
+<h4>١. تذكّر عظمة الله</h4>
+<p>الملائكة لا يعصون الله ما أمرهم، ويسبّحونه الليل والنهار لا يفترون، ومع ذلك يقولون يوم القيامة: «سبحانك ما عبدناك حق عبادتك». فكيف بصلاة نقف فيها بأجسادنا وقلوبنا غافلة؟</p>
+<h4>٢. تذكّر نعم الله</h4>
+<p>في خبر الرجل الذي عبد الله خمسمائة سنة أن عبادته لم تعدل نعمة البصر وحدها. فتأمّلي نعمة الأمن والصحة وقوت اليوم والسمع والعقل والأهل، بل نعمة النَّفَس الذي لا ننتبه له، وأعظمها نعمة الهداية: <b>﴿وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ لَا تُحْصُوهَا﴾</b>.</p>
+<h4>٣. تذكّر الذنوب</h4>
+<p>لنا ذنوب نعرفها، وذنوب لا ننتبه لها، كالكلمة يلقيها الإنسان لا يحسب لها حسابًا، والغيبة والنميمة. وقد أخبر النبي ﷺ عن المفلس الذي يأتي بصلاة وصيام وصدقة، وقد شتم هذا وأكل مال هذا وضرب هذا، فتُوزّع حسناته عليهم.</p>
+<h4>٤. تذكّر أن العمل مغيّب عنا</h4>
+<p>لا نعلم ما قُبل من أعمالنا وما رُدّ منها، فعلى أي أساس نُعجب بها؟</p>
+<h3>العلامة الثالثة: التوفيق إلى أعمال صالحة بعدها</h3>
+<p>قال النبي ﷺ: «أحب الأعمال إلى الله أدومها وإن قلّ». فاسألي نفسكِ بعد رمضان:</p>
+<ul>
+<li>هل بقي لكِ وردٌ ثابت من القرآن؟</li>
+<li>هل تحافظين على صلاة الضحى ولو ركعتين؟</li>
+<li>هل بقي لكِ نصيب من قيام الليل ولو ثلاث ركعات بعد العشاء؟</li>
+<li>هل تحسّنت أخلاقكِ، وتعوّدتِ ضبط النفس واللسان؟</li>
+</ul>
+<p>لا نقول بالاجتهاد نفسه، ولكن بأصل العبادة. وقد أثبت لنا رمضان أننا نستطيع مع كثرة الأشغال، فليست المسألة مسألة وقت. ومن صارت بعد رمضان أفضل مما كانت قبله فلتستبشر؛ فالحسنة تتبعها الحسنة، ومن أبرز علامات القبول أن يُفتح لكِ بعد العمل الصالح عمل صالح آخر.</p>
+<h3>الخاتمة</h3>
+<p>علامات القبول كثيرة، ونكملها في الأسبوع القادم بإذن الله. أسأل الله أن يتقبّل منا ومنكنّ صالح الأعمال، وأن يغفر تقصيرنا، ويردّنا إليه ردًّا جميلًا، ويثبّتنا على طاعته. ما أصبتُ فمن توفيق الله، وما أخطأتُ فمن نفسي والشيطان. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</p>
+`,
+1076:`
 <p>أسأل الله بحوله وقوته أن يكون هذا الدرس بداية خير ومنفعة لي ولكم، وأن ييسّر لنا الخير أينما كان، ويرزقنا الإخلاص في القول والعمل، إنه سميع كريم مجيب.</p>
 <p>علامات قبول العمل كثيرة، والمفروض أن يهتم المسلم بقبول العمل لا بمجرّد أدائه؛ فليس المهم أن نعمل فحسب، بل قد نعمل الكثير ولا يُقبل منا لأسبابٍ شتّى: العُجب، أو الرياء، أو السمعة، أو عدم صحة العمل نفسه — كما قال النبي ﷺ للصحابي الذي أساء في صلاته: «ارجع فصلِّ فإنك لم تصلِّ»؛ إذ كان مخلصًا لكنه لم يستوفِ الأركان، فأمره بإعادتها مرارًا.</p>
 <p>ولهذا كان الصحابة والسلف الصالح رضي الله عنهم أشدّ الناس اهتمامًا بالقبول، حتى كانوا يدعون الله ستة أشهر أن يتقبّل منهم. وفي الأثر أن العبد يُسأل يوم القيامة عن حجّه وختماته فلا يُقبل منها شيء؛ بل إن حافظ القرآن قد يُردّ عليه عمله ويكون ممن تُسعَّر بهم النار، نسأل الله السلامة والعافية. فمجرّد العمل لا يعني الطمأنينة المطلقة، بل نحتاج إلى أسباب القبول — وسيأتي تفصيلها في درسٍ مستقل — مع تفقّد علامات القبول للاستبشار لا للجزم، فالأمر غيبٌ بيد الله وحده.</p>
@@ -928,7 +983,13 @@ function render(){
           readBtn.title = 'قراءة المحاضرة';
           readBtn.setAttribute('aria-label', readBtn.title);
           readBtn.setAttribute('aria-expanded', 'false');
+          readBtn.classList.add('read');
           readBtn.onclick = () => {
+            if (article.hidden){
+              const before = cell.getBoundingClientRect().top;
+              document.querySelectorAll('.read[aria-expanded="true"]').forEach(b => b.click());
+              scrollBy({top:cell.getBoundingClientRect().top - before, behavior:'instant'});
+            }
             article.hidden = !article.hidden;
             cell.classList.toggle('open', !article.hidden);
             readBtn.setAttribute('aria-expanded', String(!article.hidden));
@@ -1000,7 +1061,17 @@ function render(){
   else $('allBtn').after(contentEl);
   contentEl.classList.toggle('single', out.length === 1);
   contentEl.replaceChildren(...out);
-  $('msg').textContent = isSearching && !out.length ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لم يتم حفظ أي درس في المفضلة بعد.\nلحفظ درس، يُرجى الضغط على رمز القلب أسفل عنوانه.' : '';
+  // المقالات: تظهر في نتائج البحث بحسب عنوانها ونصها
+  const arts = $('arts');
+  const label = hit('مقالات') || hit('المقالات');
+  let artHits = 0;
+  arts.querySelectorAll('details').forEach(a => {
+    const show = !isSearching || label || hit(a.textContent);
+    a.hidden = !show;
+    if (show) artHits++;
+  });
+  arts.hidden = isSearching ? !artHits : $('artBtn').getAttribute('aria-expanded') !== 'true';
+  $('msg').textContent = isSearching && !out.length && !artHits ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لم يتم حفظ أي درس في المفضلة بعد.\nلحفظ درس، يُرجى الضغط على رمز القلب أسفل عنوانه.' : '';
 }
 
 function play(n){
@@ -1074,11 +1145,27 @@ try{
 </script>
 <script>
 document.getElementById('artBtn').onclick = e => {
-  const box = document.getElementById('arts');
-  box.hidden = !box.hidden;
-  e.currentTarget.classList.toggle('on', !box.hidden);
-  e.currentTarget.setAttribute('aria-expanded', !box.hidden);
+  const searching = !!$('q').value.trim();
+  const open = searching || e.currentTarget.getAttribute('aria-expanded') !== 'true';
+  $('q').value = '';
+  e.currentTarget.classList.toggle('on', open);
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+  render();
 };
+
+// زر الزوم: يتغير تلقائيًا وقت الدرس، كل سبت من ٤ إلى ٦ عصرًا بتوقيت مكة
+const LIVE = {day:6, from:16, hours:2};
+function zoomState(){
+  const m = new Date(Date.now() + 3 * 3600e3); // توقيت مكة = UTC+3 طوال السنة
+  const h = m.getUTCHours() + m.getUTCMinutes() / 60;
+  const live = m.getUTCDay() === LIVE.day && h >= LIVE.from && h < LIVE.from + LIVE.hours;
+  const b = document.getElementById('zoomBtn');
+  b.classList.toggle('live', live);
+  b.textContent = live ? 'الدرس مباشر الآن، انضمي إلينا' : 'رابط الدرس الأسبوعي (زوم)';
+}
+zoomState();
+setInterval(zoomState, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) zoomState(); });
 </script>
 </body>
 </html>
