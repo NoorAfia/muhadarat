@@ -283,19 +283,11 @@ h1 span:first-child{font-size:1.05rem}
 h1 span:last-child{font-size:1.85rem}
 #top{display:flex;gap:10px;align-items:stretch;width:100%;max-width:640px;margin:0 auto}
 #top input{flex:1;min-width:0;margin:0}
-#favBtn{position:relative;flex:none;width:48px;display:flex;align-items:center;justify-content:center;padding:0;font:inherit;color:#e9c47c;background:var(--card);border:1px solid rgba(224,183,104,.55);border-radius:12px;cursor:pointer;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-#favBtn svg{width:22px;height:22px}
-#favBtn .count{position:absolute;top:-8px;left:-8px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e9c47c;color:#0b1a1b;font-size:.75rem;font-weight:700;line-height:21px;text-align:center}
-#favBtn.on{background:var(--green);color:#fff;border-color:#f0cd86}
+#favBtn .count{position:absolute;top:-7px;left:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e9c47c;color:#0b1a1b;font-size:.75rem;font-weight:700;line-height:21px;text-align:center}
 #favBtn.on svg,.icons .fav.on svg{fill:currentColor}
 .icons .fav.on{background:rgba(224,183,104,.2)}
 body.searching #top{order:-2}
 @media(max-width:420px){.series:not(.wide) .icons a,.series:not(.wide) .icons button,.series:not(.wide) .icons span{min-width:32px;padding:2px 4px}}
-#latestBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:14px 0 0;padding:11px;font:inherit;font-size:.98rem;color:#f7e3b8;background:var(--card);border:1px solid rgba(224,183,104,.55);border-radius:14px;cursor:pointer;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-#latestBtn svg{width:20px;height:20px;color:#e9c47c}
-#latestBtn.on{background:var(--green);color:#fff;border-color:#f0cd86}
-#latestBtn+nav{margin-top:14px}
-body.searching #latestBtn{order:1}
 .lesson{padding:10px 6px 6px}
 .tools{display:flex;justify-content:center;gap:6px;margin-top:6px;padding-top:4px;border-top:1px solid rgba(224,183,104,.2)}
 .tools button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;padding:0;background:none;border:0;border-radius:9px;color:#e9c47c;cursor:pointer}
@@ -322,39 +314,208 @@ a.rec:hover,.stores a:hover{background:var(--green)}
 .rec p{margin:2px 0 0;font-size:.85rem;line-height:1.6;color:var(--mute)}
 .stores{display:flex;gap:8px;margin-top:8px}
 .stores a{font-size:.85rem;color:#f7e3b8;text-decoration:none;border:1px solid rgba(224,183,104,.55);border-radius:999px;padding:5px 16px}
+.hajj{margin-top:18px;border:1px solid rgba(224,183,104,.55);border-radius:14px;background:rgba(255,255,255,.045)}
+.hajj+.hajj{margin-top:10px}
+.hajj summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none;border-radius:14px}
+.hajj summary::-webkit-details-marker{display:none}
+.hajj summary b{flex:1;text-align:right;font-size:1.05rem;color:#f7e3b8}
+.hajj .chev{color:#e9c47c;transition:transform .2s}
+.hajj .chev svg{width:20px;height:20px;display:block}
+.hajj[open] .chev{transform:rotate(180deg)}
+.sites{padding:0 10px 12px}
+.sites .top{border-color:#e9c47c;background:rgba(224,183,104,.12);padding:14px}
+#recs .sites h3{margin:14px 4px 8px}
+.five{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.five .rec{flex:0 0 calc((100% - 32px)/5);flex-direction:column;gap:6px;padding:12px 6px;text-align:center}
+.five .rec>div{display:flex;flex-direction:column;align-items:center;flex:1;width:100%}
+.five .stores{flex-direction:column;gap:6px;width:100%;margin-top:auto;padding-top:8px;max-width:130px}
+.five .stores a{padding:5px 0;text-align:center}
+@media(max-width:760px){.sites{padding:0 8px 10px}.five{gap:6px}.five .rec{flex-basis:calc((100% - 12px)/3)}.five .rec b{font-size:.88rem}.five .rec p{font-size:.75rem}.five .stores a{font-size:.8rem}}
+.hajjgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 10px 12px}
+.hajjgrid .rec{flex-direction:column;gap:6px;padding:12px 6px;text-align:center}
+.hajjgrid .rec>div{display:flex;flex-direction:column;align-items:center;flex:1;width:100%}
+.hajjgrid .stores{justify-content:center;margin-top:auto;padding-top:10px}
+@media(max-width:760px){.hajjgrid{gap:6px;padding:2px 8px 10px}.hajjgrid .rec b{font-size:.9rem}.hajjgrid .rec p{font-size:.75rem}.hajjgrid .stores{flex-direction:column;gap:6px;width:100%}.hajjgrid .stores a{padding:6px 0;font-size:.8rem}}
 body.searching .tg-link{order:3}
 body.searching #recs{order:4}
+main>#content:empty,#msg:empty{display:none}
+main>.tg-link{margin:14px 0 0}
+main>#recs{margin-top:14px}
+#weekly{min-height:0;max-width:460px;margin:20px auto 0;padding:0 14px 16px;background:rgba(8,24,26,.82);border:1px solid rgba(240,213,143,.6);border-radius:22px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);text-shadow:none;animation:none}
+.wk-day{display:inline-block;transform:translateY(-50%);padding:4px 18px;border-radius:999px;background:#e9c47c;color:#0b1a1b;font-weight:700;font-size:.9rem}
+.wk-times{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;padding:0}
+.wk-times li{padding:2px 4px}
+.wk-times li+li{border-right:1px solid rgba(224,183,104,.35)}
+.wk-times span{display:block;font-size:.8rem;color:#c9d8d2}
+.wk-times b{font-size:1.05rem;color:#fff;white-space:nowrap}
+#quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:760px){#quick{grid-template-columns:1.35fr 1fr 1fr 1fr;gap:6px}}
+#quick>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:6px 2px;font:inherit;font-size:.76rem;line-height:1.35;color:#f7e3b8;text-decoration:none;white-space:nowrap;background:var(--card);border:1px solid rgba(224,183,104,.55);border-radius:14px;cursor:pointer;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#quick svg{width:18px;height:18px;color:#e9c47c}
+#quick>.on{background:var(--green);color:#fff;border-color:#f0cd86}
+body.searching #quick{order:-2}
+#msg{margin:12px 0 0;padding:16px 14px;white-space:pre-line;line-height:1.9;background:rgba(8,24,26,.82);border:1px solid rgba(224,183,104,.55);border-radius:18px}
+body.searching #msg{order:-1}
+body>header{padding-bottom:0}
+body>main{padding-top:14px}
+#secTitle{margin:18px 0 0;font-size:1.25rem;color:#f0d58f;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+main>#secTitle+nav{margin-top:10px}
+body.searching #secTitle{order:1}
+main>#top{max-width:none}
+#top input{max-width:none}
+.wk-links{display:flex;gap:8px}
+.wk-links a{flex:1;padding:9px 8px;border:1px solid rgba(224,183,104,.6);border-radius:999px;color:#f7e3b8;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.wk-links .main{flex:1.6;background:var(--green);border-color:#f0cd86;color:#fff;font-weight:700}
+#arts{width:100%;margin-top:14px;padding:20px 16px;background:rgba(8,24,26,.82);border:1px solid rgba(224,183,104,.55);border-radius:24px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#arts h2{font-size:1.2rem;margin:0;padding-bottom:10px}
+#arts summary small{display:block;font-weight:400;font-size:.82rem;color:#c9d8d2}
+#arts article{padding:0 16px 16px;line-height:1.95;text-align:right}
+#arts article h3{margin:22px 0 8px;padding-top:16px;border-top:1px solid rgba(224,183,104,.25);font-size:1.08rem;text-align:right;color:#e9c47c}
+#arts article h4{margin:14px 0 4px;font-size:1rem;color:#f7e3b8}
+#arts article p{margin:8px 0}
+#arts article ul,#arts article ol{margin:6px 0;padding:0 22px 0 0}
+#arts article li{margin:4px 0}
+#arts article li::marker{color:#e9c47c}
+#arts blockquote{margin:12px 0;padding:12px 14px;border-right:3px solid #e9c47c;border-radius:10px;background:rgba(224,183,104,.12);color:#f7e3b8;font-size:1.1rem;font-weight:700;line-height:2.1}
+#arts article .note{padding:10px 14px;border:1px solid rgba(224,183,104,.45);border-radius:12px;font-size:.92rem;color:#d9e5e0}
+.saw{display:inline-block}
+body.searching #arts{order:-2}
+#arts[hidden]{display:none}
+#arts{padding:12px}
+#arts .hajj:first-child{margin-top:0}
+main>nav{margin-top:14px}
 </style>
 </head>
 <body>
 <header>
   <p>﷽</p>
   <h1><span>محاضرات الداعية</span><span>أ. عافية الفيفي</span></h1>
+  <section id="weekly" aria-label="الدرس الأسبوعي">
+    <span class="wk-day" id="wkDay">درس أسبوعي · كل سبت</span>
+    <ul class="wk-times">
+      <li><span>مكة المكرمة</span><b id="tMakkah">٤ عصرًا</b></li>
+      <li><span>مصر</span><b id="tCairo">٣ عصرًا</b></li>
+      <li><span>نيويورك</span><b id="tNY">٨ صباحًا</b></li>
+    </ul>
+    <div class="wk-links">
+      <a class="main" href="https://zoom.us/j/93764283772" target="_blank" rel="noopener noreferrer">دخول الدرس عبر الزوم</a>
+    </div>
+  </section>
 </header>
 <main>
-  <div id="top"><input id="q" type="search" placeholder="ابحث عن سلسلة أو محاضرة" aria-label="بحث"><button id="favBtn" type="button" aria-label="المفضلة" title="المفضلة" aria-pressed="false"></button></div>
-  <button id="latestBtn" type="button" aria-pressed="false"></button>
+  <div id="top"><input id="q" type="search" placeholder="ابحث عن محاضرة" aria-label="بحث"></div>
+  <div id="quick">
+    <button id="latestBtn" type="button" aria-pressed="false"></button>
+    <button id="artBtn" type="button" title="المقالات" aria-expanded="false" aria-controls="arts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg><span>مقالات</span></button>
+    <button id="favBtn" type="button" aria-label="المفضلة" title="المفضلة" aria-pressed="false"></button>
+    <a id="chBtn" href="https://t.me/zadolmassir" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" /></svg><span>تليجرام</span></a>
+  </div>
+  <p id="msg" role="status"></p>
+  <aside id="arts" aria-label="المقالات" hidden>
+    <details class="hajj">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-6 8.5V21H9v-1.5A9 9 0 0 1 3 11z" /><path d="M9 7c0-1.5 1.5-1.500 1.500-3" /><path d="M14 7c0-1.500 1.500-1.500 1.500-3" /></svg></span><b>التلبينة النبوية<small>فضلها وفوائدها وطريقة استخدامها</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <article>
+        <p>التلبينة من الأطعمة التي أرشد إليها النبي <span class="saw">ﷺ</span>، وورد في السنة بيان فضلها وأثرها في راحة المريض وتخفيف بعض الحزن.</p>
+        <h3>أولًا: الأحاديث الصحيحة في فضل التلبينة</h3>
+        <p>عن عائشة رضي الله عنها أن رسول الله <span class="saw">ﷺ</span> قال:</p>
+        <blockquote>«التَّلْبِينَةُ مَجَمَّةٌ لِفُؤَادِ الْمَرِيضِ، تَذْهَبُ بِبَعْضِ الْحُزْنِ».</blockquote>
+        <p>ومعنى «مَجَمَّةٌ»: أي مريحة ومُنشِّطة لفؤاد المريض.</p>
+        <p>ومن هدي عائشة رضي الله عنها في العمل بهذا الحديث:</p>
+        <p>عن عائشة رضي الله عنها أنها كانت إذا مات الميت من أهلها، واجتمع النساء ثم تفرقن إلا أهلها وخاصتها، أمرت ببرمة من تلبينة فطُبخت، ثم صُنع ثريد فصُبّت التلبينة عليه، ثم قالت:</p>
+        <blockquote>«كُلْنَ مِنْهَا؛ فَإِنِّي سَمِعْتُ رَسُولَ اللَّهِ <span class="saw">ﷺ</span> يَقُولُ: التَّلْبِينَةُ مَجَمَّةٌ لِفُؤَادِ الْمَرِيضِ، تَذْهَبُ بِبَعْضِ الْحُزْنِ».</blockquote>
+        <h3>ثانيًا: فوائد التلبينة</h3>
+        <p>هناك عدد من الفوائد الغذائية والطبية للتلبينة، ومنها:</p>
+        <ol>
+        <li>تخفف بعض الحزن، وتريح فؤاد المريض، وهذه فائدة ثبتت بالسنة الصحيحة.</li>
+        <li>تساعد على تخفيف العطش.</li>
+        <li>تساعد على إدرار البول.</li>
+        <li>قد تساعد على تخفيف السعال وخشونة الحلق.</li>
+        <li>سهلة الهضم إذا أُعدّت بقوام مناسب.</li>
+        <li>تحتوي على ألياف غذائية تساعد على تحسين صحة الجهاز الهضمي.</li>
+        <li>قد تساعد على خفض كوليسترول الدم؛ لاحتوائها على ألياف بيتا جلوكان.</li>
+        <li>قد تسهم في تحسين الشعور بالشبع والراحة.</li>
+        </ol>
+        <p class="note">تنبيه: الفوائد الطبية المذكورة لا تعني أن التلبينة علاج للأمراض، وإنما هي غذاء له خصائص غذائية نافعة، أما الفائدة التي ثبتت بنص الحديث فهي إراحة فؤاد المريض والتخفيف من بعض الحزن.</p>
+        <h3>ثالثًا: طريقة إعداد التلبينة</h3>
+        <h4>المكونات:</h4>
+        <ul>
+        <li>ملعقتان كبيرتان من دقيق الشعير.</li>
+        <li>كوبان من الماء أو الحليب.</li>
+        <li>ملعقة صغيرة من العسل (حسب الرغبة).</li>
+        </ul>
+        <h4>طريقة التحضير:</h4>
+        <ol>
+        <li>يُخلط دقيق الشعير بالماء أو الحليب البارد.</li>
+        <li>يُرفع على نار هادئة مع التحريك المستمر.</li>
+        <li>يُترك حتى ينضج ويصبح قوامه شبيهًا بالحساء.</li>
+        <li>يُضاف العسل حسب الرغبة بعد أن يبرد قليلًا.</li>
+        </ol>
+        <h3>رابعًا: طريقة استخدامها</h3>
+        <ul>
+        <li>يمكن تناولها دافئة.</li>
+        <li>يمكن تقديمها للمريض إذا كانت مناسبة لحالته الصحية.</li>
+        <li>يمكن تناولها عند الشعور بالحزن أو الحاجة إلى غذاء خفيف.</li>
+        <li>لا يوجد في السنة تحديد لكمية معينة أو وقت مخصوص لتناولها.</li>
+        </ul>
+        <h3>خامسًا: وقفة إيمانية مع الحديث</h3>
+        <p>تأملي كيف راعى النبي <span class="saw">ﷺ</span> أحوال النفوس والأبدان، فلم يقتصر هديه على العبادات والأذكار، بل أرشد إلى ما فيه راحة الإنسان وتخفيف ألمه.</p>
+        <p>وتأملي كذلك فعل عائشة رضي الله عنها؛ فقد كانت تستحضر هدي النبي <span class="saw">ﷺ</span> حتى في أوقات المصائب، فتواسي أهل الميت بالطعام وتخفف عنهم.</p>
+        <h4>ومن فوائد الحديث:</h4>
+        <ul>
+        <li>رحمة النبي <span class="saw">ﷺ</span> بأمته وحرصه على راحتهم.</li>
+        <li>عناية الإسلام بالمريض والمحزون.</li>
+        <li>مشروعية مواساة أهل الميت وإطعامهم.</li>
+        <li>حرص الصحابة رضي الله عنهم على تطبيق السنة النبوية في حياتهم اليومية.</li>
+        </ul>
+        <p>فالسنة النبوية ليست أقوالًا نتعلمها فحسب، بل هدي نعيشه ونطبقه في تفاصيل حياتنا.</p>
+      </article>
+    </details>
+  </aside>
+  <h2 id="secTitle">الدروس</h2>
   <nav id="nav" aria-label="الأقسام"></nav>
   <button id="allBtn" type="button" hidden>الكل</button>
   <div id="content"></div>
-  <p id="msg"></p>
   <p class="tg-link"><a href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer">قناة محاضرات الداعية أ. عافية الفيفي في التيليجرام</a></p>
   <aside id="recs" aria-label="مواقع وتطبيقات نوصي بها">
     <h2>مواقع وتطبيقات نوصي بها</h2>
-    <h3>المواقع</h3>
-    <div class="recgrid">
-      <a class="rec" href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg></span><div><b>الشيخ ابن باز</b><p>الفتاوى والدروس والكتب</p></div></a>
-      <a class="rec" href="https://binothaimeen.net/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg></span><div><b>الشيخ ابن عثيمين</b><p>الفتاوى والشروح والمؤلفات</p></div></a>
-      <a class="rec" href="https://dorar.net/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg></span><div><b>الدرر السنية</b><p>التحقق من صحة الأحاديث</p></div></a>
-      <a class="rec" href="https://www.islamweb.net/ar" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span><div><b>إسلام ويب</b><p>الفتاوى والمقالات والاستشارات</p></div></a>
-    </div>
-    <h3>التطبيقات</h3>
-    <div class="recgrid">
-      <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><div><b>آيات</b><p>المصحف مع التلاوة والتفسير، من جامعة الملك سعود</p><div class="stores"><a href="https://apps.apple.com/app/id634325420" target="_blank" rel="noopener noreferrer" aria-label="آيات للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=sa.edu.ksu.Ayat" target="_blank" rel="noopener noreferrer" aria-label="آيات للأندرويد">أندرويد</a></div></div></div>
-      <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><div><b>حصن المسلم</b><p>أذكار الكتاب والسنة، للشيخ سعيد بن وهف القحطاني</p><div class="stores"><a href="https://apps.apple.com/app/id1439791907" target="_blank" rel="noopener noreferrer" aria-label="حصن المسلم للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=com.arabiait.hisnmuslim" target="_blank" rel="noopener noreferrer" aria-label="حصن المسلم للأندرويد">أندرويد</a></div></div></div>
-      <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6h4" /></svg></span><div><b>المصلي</b><p>مواقيت الصلاة والأذان والقبلة</p><div class="stores"><a href="https://apps.apple.com/app/id438091943" target="_blank" rel="noopener noreferrer" aria-label="المصلي للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=com.moslay" target="_blank" rel="noopener noreferrer" aria-label="المصلي للأندرويد">أندرويد</a></div></div></div>
-      <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5h4" /> <path d="M20 3v4" /> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span><div><b>منارة</b><p>مواقيت الصلاة والقبلة والأذكار والقرآن</p><div class="stores"><a href="https://apps.apple.com/app/id6751959320" target="_blank" rel="noopener noreferrer" aria-label="منارة للآيفون">آيفون</a></div></div></div>
-    </div>
+    <details class="hajj">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z" /></svg></span><b>المواقع</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <div class="sites">
+        <a class="rec top" href="https://www.alifta.gov.sa/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4" /><path d="M18.5 14.5a6.5 6.5 0 0 1 3 5.5" /></svg></span><div><b>اللجنة الدائمة للإفتاء</b><p>فتاوى يطّلع عليها ويعتمدها أكثر من عالم</p></div></a>
+        <h3>المشايخ</h3>
+        <div class="five">
+          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg></span><div><b>ابن باز</b><div class="stores"><a href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ ابن باز">الموقع</a></div></div></div>
+          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg></span><div><b>ابن عثيمين</b><div class="stores"><a href="https://binothaimeen.net/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ ابن عثيمين">الموقع</a></div></div></div>
+          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><div><b>عبدالرزاق البدر</b><div class="stores"><a href="https://al-badr.net/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ عبدالرزاق البدر">الموقع</a></div></div></div>
+          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v4" /></svg></span><div><b>سعد الخثلان</b><div class="stores"><a href="https://saadalkhathlan.com/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ سعد الخثلان">الموقع</a><a href="https://www.youtube.com/@saadalkhthlan" target="_blank" rel="noopener noreferrer" aria-label="مقاطع الشيخ سعد الخثلان">المقاطع</a></div></div></div>
+          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v4" /></svg></span><div><b>وليد السعيدان</b><div class="stores"><a href="https://alsaeedan.com/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ وليد السعيدان">الموقع</a><a href="https://www.youtube.com/@AlsaeedanTV" target="_blank" rel="noopener noreferrer" aria-label="مقاطع الشيخ وليد السعيدان">المقاطع</a></div></div></div>
+        </div>
+        <h3>مواقع نافعة</h3>
+        <div class="five">
+          <a class="rec" href="https://dorar.net/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg></span><div><b>الدرر السنية</b><p>التحقق من صحة الأحاديث</p></div></a>
+          <a class="rec" href="https://islamqa.info/ar" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span><div><b>سؤال وجواب</b><p>الفتاوى والأجوبة</p></div></a>
+          <a class="rec" href="https://www.islamweb.net/ar" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" /><path d="M8 8h8" /><path d="M8 12h5" /></svg></span><div><b>إسلام ويب</b><p>الفتاوى والمقالات</p></div></a>
+          <a class="rec" href="https://www.alukah.net/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 12 9 5 9-5" /><path d="m3 16 9 5 9-5" /></svg></span><div><b>شبكة الألوكة</b><p>المقالات والبحوث والكتب</p></div></a>
+          <a class="rec" href="https://khutabaa.com/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v4" /></svg></span><div><b>ملتقى الخطباء</b><p>الخطب ومواضيعها</p></div></a>
+        </div>
+      </div>
+    </details>
+    <details class="hajj">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></span><b>التطبيقات</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <div class="hajjgrid">
+        <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><div><b>آيات</b><p>المصحف مع التلاوة والتفسير، من جامعة الملك سعود</p><div class="stores"><a href="https://apps.apple.com/app/id634325420" target="_blank" rel="noopener noreferrer" aria-label="آيات للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=sa.edu.ksu.Ayat" target="_blank" rel="noopener noreferrer" aria-label="آيات للأندرويد">أندرويد</a></div></div></div>
+        <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><div><b>حصن المسلم</b><p>أذكار الكتاب والسنة، للشيخ سعيد بن وهف القحطاني</p><div class="stores"><a href="https://apps.apple.com/app/id1439791907" target="_blank" rel="noopener noreferrer" aria-label="حصن المسلم للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=com.arabiait.hisnmuslim" target="_blank" rel="noopener noreferrer" aria-label="حصن المسلم للأندرويد">أندرويد</a></div></div></div>
+        <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5h4" /> <path d="M20 3v4" /> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span><div><b>منار</b><p>مواقيت الصلاة والقبلة والأذكار والقرآن</p><div class="stores"><a href="https://apps.apple.com/app/id6782209753" target="_blank" rel="noopener noreferrer" aria-label="منار للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=com.muath.manar" target="_blank" rel="noopener noreferrer" aria-label="منار للأندرويد">أندرويد</a></div></div></div>
+      </div>
+    </details>
+    <details class="hajj">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v12l8 3 8-3V6z" /><path d="m4 6 8 3 8-3" /><path d="M12 9v12" /><path d="m4 10 8 3 8-3" /></svg></span><b>للحج والعمرة</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <div class="hajjgrid">
+        <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8" /><path d="M8 12h8" /><path d="m9 16 2 2 4-3" /></svg></span><div><b>نسك</b><p>تصريح العمرة وحجز الروضة</p><div class="stores"><a href="https://apps.apple.com/app/id6469515422" target="_blank" rel="noopener noreferrer" aria-label="نسك للآيفون">آيفون</a><a href="https://play.google.com/store/apps/details?id=com.moh.nusukapp" target="_blank" rel="noopener noreferrer" aria-label="نسك للأندرويد">أندرويد</a></div></div></div>
+        <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="16" r="5" /><circle cx="18" cy="19" r="2" /><path d="M10 4v8h6l2 5" /><path d="M10 8h5" /></svg></span><div><b>عربات الحرم</b><p>حجز عربات الطواف والسعي</p><div class="stores"><a href="https://carts.alharamain.gov.sa/carts?lang=ar" target="_blank" rel="noopener noreferrer" aria-label="حجز عربات الحرم">احجز</a></div></div></div>
+        <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg></span><div><b>خريطة الحرم</b><p>زحام المطاف والمسعى الآن</p><div class="stores"><a href="https://alharamain.gov.sa/public/?module=module_794625" target="_blank" rel="noopener noreferrer" aria-label="حالة زحام المطاف والمسعى">الزحام</a><a href="https://alharamain.gov.sa/public/?page=interactive_maps_ar" target="_blank" rel="noopener noreferrer" aria-label="الخريطة التفاعلية للحرمين">الخريطة</a></div></div></div>
+      </div>
+    </details>
   </aside>
 </main>
 <div id="toast" role="status"></div>
@@ -574,6 +735,7 @@ try{ favs = new Set(JSON.parse(localStorage.getItem('favs')) || []); }catch(e){}
 function favLabel(){
   const b = $('favBtn');
   b.innerHTML = heart;
+  b.append(el('span', FAV));
   if (favs.size) b.append(el('span', toAr(favs.size), 'count'));
   b.setAttribute('aria-label', FAV + (favs.size ? ' (' + toAr(favs.size) + ')' : ''));
 }
@@ -832,13 +994,13 @@ function render(){
   $('favBtn').setAttribute('aria-pressed', String(!isSearching && active === FAV));
   $('latestBtn').className = !isSearching && active === LATEST ? 'on' : '';
   $('latestBtn').setAttribute('aria-pressed', String(!isSearching && active === LATEST));
-  if (!isSearching && active === FAV) $('top').after(contentEl);
-  else if (!isSearching && active === LATEST) $('latestBtn').after(contentEl);
+  if (!isSearching && active === FAV) $('quick').after(contentEl);
+  else if (!isSearching && active === LATEST) $('quick').after(contentEl);
   else if (!isSearching && i > -1) buttons[Math.min(i - i % 3 + 2, buttons.length - 1)].after(contentEl);
   else $('allBtn').after(contentEl);
   contentEl.classList.toggle('single', out.length === 1);
   contentEl.replaceChildren(...out);
-  $('msg').textContent = isSearching && !out.length ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لا توجد دروس في المفضلة. اضغطي على رمز القلب بجانب الدرس لإضافته.' : '';
+  $('msg').textContent = isSearching && !out.length ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لم يتم حفظ أي درس في المفضلة بعد.\nلحفظ درس، يُرجى الضغط على رمز القلب أسفل عنوانه.' : '';
 }
 
 function play(n){
@@ -896,6 +1058,27 @@ async function load(){
   render();
 }
 load();
+</script>
+<script>
+// موعد الدرس: السبت ٤ عصرًا بتوقيت مكة، وتُحسب بقية المدن منه (التوقيت الصيفي والشتوي)
+try{
+  const wk = new Date(), left = (6 - new Date(wk.getTime() + 108e5).getUTCDay() + 7) % 7;
+  const mk = new Date(wk.getTime() + 108e5);
+  const at = new Date(Date.UTC(mk.getUTCFullYear(), mk.getUTCMonth(), mk.getUTCDate() + left, 13));
+  [['tMakkah','Asia/Riyadh'],['tCairo','Africa/Cairo'],['tNY','America/New_York']].forEach(([id, tz]) => {
+    const h = +new Intl.DateTimeFormat('en-US', {timeZone: tz, hour: 'numeric', hourCycle: 'h23'}).format(at);
+    document.getElementById(id).textContent = String(h % 12 || 12).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + (h < 12 ? ' صباحًا' : h < 15 ? ' ظهرًا' : ' عصرًا');
+  });
+  if (!left) document.getElementById('wkDay').textContent = 'درس أسبوعي · اليوم السبت';
+}catch(e){}
+</script>
+<script>
+document.getElementById('artBtn').onclick = e => {
+  const box = document.getElementById('arts');
+  box.hidden = !box.hidden;
+  e.currentTarget.classList.toggle('on', !box.hidden);
+  e.currentTarget.setAttribute('aria-expanded', !box.hidden);
+};
 </script>
 </body>
 </html>
