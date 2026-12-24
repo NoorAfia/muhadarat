@@ -185,7 +185,7 @@ h3{text-align:center;margin:14px 0 6px}
   gap:8px;
   margin-top:12px
 }
-.series.wide .grid{grid-template-columns:1fr}
+.series.wide .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lesson{
   color:var(--ink);
   text-decoration:none;
@@ -405,6 +405,73 @@ nav>button>span:not(.ico){line-height:1.4}
 #needs button{padding:7px 13px;font:inherit;font-size:.88rem;color:#f7e3b8;background:rgba(255,255,255,.06);border:1px solid rgba(224,183,104,.45);border-radius:999px;cursor:pointer}
 #needs button:hover{background:var(--green)}
 body.searching #needs{order:-2}
+#gemShade{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+#gemShade.on{opacity:1;pointer-events:auto}
+#gems{position:fixed;z-index:19;left:0;top:50%;width:min(74vw,288px);height:min(72vh,410px);transform:translate(-100%,-50%);transition:transform .38s cubic-bezier(.2,.8,.3,1)}
+#gems.on{transform:translate(0,-50%)}
+#gemHalf{box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:0 40px 0 12px;text-align:center;background:#0b2224;border:1.5px solid #e9c47c;border-left:0;border-radius:0 100% 100% 0/0 50% 50% 0;visibility:hidden;transition:visibility .38s}
+#gems.on #gemHalf{visibility:visible;box-shadow:0 0 40px rgba(233,196,124,.28)}
+#gems h2{font-size:1rem;margin:0;padding:0 0 4px;width:auto}
+#gemText{margin:0;min-height:6.8em;display:flex;align-items:center;font-size:.95rem;font-weight:700;line-height:1.7;color:#fff}
+#gemHalf button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:.8rem;color:#f7e3b8;background:none;border:0;cursor:pointer}
+#gemHalf svg{width:16px;height:16px;flex:none;color:#e9c47c}
+#gemSrc{text-decoration:underline;text-underline-offset:4px;padding:4px}
+.gem-actions{display:flex;gap:6px}
+#gemHalf .gem-actions button{white-space:nowrap;padding:5px 10px;border:1px solid rgba(224,183,104,.5);border-radius:999px}
+#gemTab{position:absolute;left:100%;top:50%;transform:translateY(-50%);width:22px;height:72px;padding:0;display:flex;align-items:center;justify-content:center;background:#e9c47c;color:#0b1a1b;border:0;border-radius:0 36px 36px 0;cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+#gemTab::after{content:'';position:absolute;inset:-8px -6px -8px 0}
+#gems.on #gemTab{left:calc(100% - 11px)}
+#gemTab svg{width:18px;height:18px;margin-left:-3px;transition:transform .3s}
+#gems.on #gemTab svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){#gems,#gemShade,#gemTab svg,#gemHalf{transition:none}}
+body.searching #gems{display:none}
+#content .series .grid{grid-auto-flow:dense}
+#content .lesson{display:flex;flex-direction:column;min-width:0;overflow-wrap:break-word}
+#content .lesson>.icons{margin-top:auto;padding-top:8px}
+#content .lesson:only-child{grid-column:1/-1}
+@media(max-width:760px){#content .series{padding-inline:10px}#content .series .icons{flex-wrap:nowrap;gap:3px}#content .series .icons a,#content .series .icons button,#content .series .icons span{min-width:0;width:31px;padding:2px}}
+main>#recs{padding:12px 12px 14px;border-radius:20px}
+#recs h2{font-size:1rem;padding-bottom:6px}
+#recs .hajj{margin-top:8px;border-radius:12px}
+#recs .hajj summary{padding:8px 12px;gap:9px;min-height:40px;box-sizing:border-box}
+#recs .hajj summary b{font-size:.92rem}
+#recs .hajj summary .ri svg{width:19px;height:19px}
+#recs .hajj .chev svg{width:16px;height:16px}
+#recs .sites h3{font-size:.82rem;margin:9px 4px 5px}
+#recs .rec{border-radius:11px}
+#recs .rec .ri svg{width:19px;height:19px}
+#recs .sites .top{padding:8px 12px}
+#recs .sites .top b{font-size:.88rem}
+#recs .five .rec,#recs .hajjgrid .rec{padding:8px 5px;gap:3px}
+#recs .five .rec b,#recs .hajjgrid .rec b{font-size:.8rem;line-height:1.5}
+#recs .rec p{font-size:.7rem;line-height:1.5;margin:0}
+#recs .five .stores,#recs .hajjgrid .stores{gap:4px;padding-top:6px}
+#recs .stores a{font-size:.74rem;padding:4px 10px}
+#recs .five .stores a,#recs .hajjgrid .stores a{padding:4px 0}
+#recs .hajjgrid .stores a{min-width:56px;text-align:center}
+#gemTab{flex-direction:column;gap:3px;height:88px}
+#gemTab span{writing-mode:vertical-rl;font-size:.72rem;font-weight:700;line-height:1;margin-left:-3px}
+main>#recs{display:flex;flex-wrap:wrap;gap:6px;max-width:460px;margin:22px auto 0;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#recs h2{flex:0 0 100%;font-size:.78rem;font-weight:400;color:#e6dcc4;border:0;padding:0;text-align:center;text-shadow:0 1px 6px #000}
+#recs h2::after{display:none}
+#recs .hajj{flex:1 1 0;min-width:0;margin:0;border-radius:12px;background:rgba(8,24,26,.78);border-color:rgba(224,183,104,.35)}
+#recs .hajj[open]{flex:0 0 100%;order:1}
+#recs .hajj summary{padding:4px 8px;gap:5px;min-height:34px;justify-content:center}
+#recs .hajj summary b{flex:none;font-size:.76rem;font-weight:400;white-space:nowrap}
+#recs .hajj summary .ri svg{width:14px;height:14px}
+#recs .hajj .chev svg{width:12px;height:12px}
+#recs .sites,#recs .hajjgrid{padding:2px 7px 8px}
+#recs .sites h3{font-size:.74rem;margin:7px 3px 4px}
+#recs .five,#recs .hajjgrid{gap:5px}
+#recs .rec{border-radius:9px;border-color:rgba(224,183,104,.28)}
+#recs .rec .ri svg{width:15px;height:15px}
+#recs .sites .top{padding:6px 10px;gap:9px}
+#recs .sites .top b{font-size:.78rem}
+#recs .five .rec,#recs .hajjgrid .rec{padding:6px 4px;gap:1px}
+#recs .five .rec b,#recs .hajjgrid .rec b{font-size:.74rem}
+#recs .rec p{font-size:.66rem}
+#recs .stores a{font-size:.68rem}
+#recs .five .stores a,#recs .hajjgrid .stores a{padding:3px 0}
 </style>
 </head>
 <body>
@@ -505,11 +572,11 @@ body.searching #needs{order:-2}
         <a class="rec top" href="https://www.alifta.gov.sa/" target="_blank" rel="noopener noreferrer"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4" /><path d="M18.5 14.5a6.5 6.5 0 0 1 3 5.5" /></svg></span><div><b>اللجنة الدائمة للإفتاء</b><p>فتاوى يطّلع عليها ويعتمدها أكثر من عالم</p></div></a>
         <h3>المشايخ</h3>
         <div class="five">
-          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg></span><div><b>ابن باز</b><div class="stores"><a href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ ابن باز">الموقع</a></div></div></div>
-          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg></span><div><b>ابن عثيمين</b><div class="stores"><a href="https://binothaimeen.net/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ ابن عثيمين">الموقع</a></div></div></div>
-          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><div><b>عبدالرزاق البدر</b><div class="stores"><a href="https://al-badr.net/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ عبدالرزاق البدر">الموقع</a></div></div></div>
-          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v4" /></svg></span><div><b>سعد الخثلان</b><div class="stores"><a href="https://saadalkhathlan.com/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ سعد الخثلان">الموقع</a><a href="https://www.youtube.com/@saadalkhthlan" target="_blank" rel="noopener noreferrer" aria-label="مقاطع الشيخ سعد الخثلان">المقاطع</a></div></div></div>
-          <div class="rec"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v4" /></svg></span><div><b>وليد السعيدان</b><div class="stores"><a href="https://alsaeedan.com/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ وليد السعيدان">الموقع</a><a href="https://www.youtube.com/@AlsaeedanTV" target="_blank" rel="noopener noreferrer" aria-label="مقاطع الشيخ وليد السعيدان">المقاطع</a></div></div></div>
+          <div class="rec"><div><b>ابن باز</b><div class="stores"><a href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ ابن باز">الموقع</a></div></div></div>
+          <div class="rec"><div><b>ابن عثيمين</b><div class="stores"><a href="https://binothaimeen.net/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ ابن عثيمين">الموقع</a></div></div></div>
+          <div class="rec"><div><b>عبدالرزاق البدر</b><div class="stores"><a href="https://al-badr.net/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ عبدالرزاق البدر">الموقع</a></div></div></div>
+          <div class="rec"><div><b>سعد الخثلان</b><div class="stores"><a href="https://saadalkhathlan.com/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ سعد الخثلان">الموقع</a><a href="https://www.youtube.com/@saadalkhthlan" target="_blank" rel="noopener noreferrer" aria-label="مقاطع الشيخ سعد الخثلان">المقاطع</a></div></div></div>
+          <div class="rec"><div><b>وليد السعيدان</b><div class="stores"><a href="https://alsaeedan.com/" target="_blank" rel="noopener noreferrer" aria-label="موقع الشيخ وليد السعيدان">الموقع</a><a href="https://www.youtube.com/@AlsaeedanTV" target="_blank" rel="noopener noreferrer" aria-label="مقاطع الشيخ وليد السعيدان">المقاطع</a></div></div></div>
         </div>
         <h3>مواقع نافعة</h3>
         <div class="five">
@@ -540,6 +607,16 @@ body.searching #needs{order:-2}
   </aside>
   <p class="tg-link"><a href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer">قناة محاضرات الداعية أ. عافية الفيفي في التيليجرام</a></p>
 </main>
+<div id="gemShade"></div>
+<aside id="gems" aria-label="من ثمرات العلم">
+  <div id="gemHalf">
+    <h2>من ثمرات العلم</h2>
+    <p id="gemText" aria-live="polite"></p>
+    <button id="gemSrc" type="button"></button>
+    <div class="gem-actions"><button id="gemShare" type="button"></button><button id="gemNext" type="button"></button></div>
+  </div>
+  <button id="gemTab" type="button" aria-controls="gemHalf"></button>
+</aside>
 <div id="toast" role="status"></div>
 <footer hidden>
   <div id="now"></div>
@@ -552,8 +629,8 @@ const num = ids => ids.map((v, i) => [v, 'الدرس ' + toAr(i + 1)]);
 
 const data = [
   {name:'العقيدة والإيمان',series:[
-    ['زيادة الإيمان وثمراته',[[2712,'أسباب زيادة الإيمان ١'],[282,'ثمرات الإيمان ١'],[301,'ثمرات الإيمان ٢'],[1987,'الإيمان بالقدر'],[3802,'سلسلة التفكر ١']]],
-    ['ضعف الإيمان وعلاجه',[[2757,'مظاهر ضعف الإيمان ١'],[2837,'مظاهر ضعف الإيمان ٢'],[2843,'مظاهر ضعف الإيمان ٣: قصة الطفيل'],[2849,'أسباب ضعف الإيمان'],[2881,'علاج ضعف الإيمان ١']]],
+    ['زيادة الإيمان وثمراته',[[2712,'أسباب زيادة الإيمان'],[282,'ثمرات الإيمان ١'],[301,'ثمرات الإيمان ٢'],[1987,'الإيمان بالقدر'],[3802,'سلسلة التفكر']]],
+    ['ضعف الإيمان وعلاجه',[[2757,'مظاهر ضعف الإيمان ١'],[2837,'مظاهر ضعف الإيمان ٢'],[2843,'مظاهر ضعف الإيمان ٣: قصة الطفيل'],[2849,'أسباب ضعف الإيمان'],[2881,'علاج ضعف الإيمان']]],
     ['أسباب الثبات',[[10,'أسباب الثبات ١'],[31,'أسباب الثبات ٢'],[34,'أسباب الثبات ٣'],[67,'أسباب الثبات ٤'],[445,'الثبات ١ (٢٠٢٣)'],[446,'الثبات ٢ (٢٠٢٣)'],[1931,'الخوف من الانتكاس وغض البصر (٢٠٢٤)'],[2138,'أسباب الثبات: الجزء ٢ (٢٠٢٤)'],[2639,'أسباب الثبات (أبريل ٢٠٢٥)'],[3085,'أعظم أسباب الثبات'],[3098,'اختيار الرفقة الصالحة'],[3116,'أسباب الثبات (أكتوبر ٢٠٢٥)'],[3163,'مراقبة الهموم']]],
     ['كيف أنصر دين الله؟',num([2446,2455])],
     ['حسن الخاتمة وسوؤها',[[3953,'أسباب سوء الخاتمة'],[3965,'أسباب حسن الخاتمة ١'],[3974,'أسباب حسن الخاتمة ٢']]],
@@ -580,31 +657,31 @@ const data = [
   ]},
   {name:'الذكر والدعاء',series:[
     ['فضل الذكر وأسباب الغفلة عنه',num([3919,3938,3943])],
-    ['فضائل الأذكار',[[3960,'فضل لا إله إلا الله ١'],[2680,'فضل الحوقلة'],[1945,'الباقيات الصالحات'],[2533,'الباقيات الصالحات وسبب الحرمان منها'],[3972,'فوائد الذكر ٢'],[3527,'علاج قلة الذكر ١'],[3638,'علاج قلة الذكر ٢']]],
+    ['فضائل الأذكار',[[3960,'فضل لا إله إلا الله'],[2680,'فضل الحوقلة'],[1945,'الباقيات الصالحات'],[2533,'الباقيات الصالحات وسبب الحرمان منها'],[3972,'فوائد الذكر ٢'],[3527,'علاج قلة الذكر ١'],[3638,'علاج قلة الذكر ٢']]],
     ['الاستغفار',[[3542,'فضل الاستغفار'],[3562,'أنواع الاستغفار'],[3015,'كيف يكون الاستغفار؟'],[2934,'مواطن الاستغفار ١'],[2962,'مواطن الاستغفار ٢'],[214,'ثمرات الاستغفار ١'],[220,'ثمرات الاستغفار ٢'],[299,'ثمرات الاستغفار ٣']]],
     ['أعمال ثوابها المغفرة',[[2978,'أعمال ثوابها المغفرة'],[3004,'تابع أعمال ثوابها المغفرة'],[3049,'أعمال ثوابها المغفرة ٤'],[3091,'أعمال ثوابها المغفرة ٥']]],
     ['الدعاء',[[2227,'مفاتيح الدعاء'],[906,'إجابة الدعاء'],[1000,'موانع إجابة الدعاء'],[2172,'الدعاء وعلاقته بالفاتحة'],[909,'الاستخارة والاستشارة']]]
   ]},
   {name:'تزكية النفس',series:[
     ['التوبة والمغفرة',[[3450,'مراتب التوبة'],[134,'وسائل معينة على التوبة'],[1611,'مكفرات الذنوب ١'],[1651,'مكفرات الذنوب ٢'],[3121,'ذنوب الخلوات']]],
-    ['من أعمال القلوب',[[834,'الإخلاص وإحضار النية ١'],[3143,'الخبيئة'],[774,'حسن الظن بالله'],[923,'كيف أحقق الأنس بالله؟'],[1937,'طرق تحصيل التقوى'],[1176,'دموع الخشية'],[3703,'من خاف أدلج'],[3585,'خمسة أسباب لرفع البلاء'],[3697,'ماذا تركت من أثر؟'],[2759,'اتركيها لله']]],
+    ['من أعمال القلوب',[[834,'الإخلاص وإحضار النية'],[3143,'الخبيئة'],[774,'حسن الظن بالله'],[923,'كيف أحقق الأنس بالله؟'],[1937,'طرق تحصيل التقوى'],[1176,'دموع الخشية'],[3703,'من خاف أدلج'],[3585,'خمسة أسباب لرفع البلاء'],[3697,'ماذا تركت من أثر؟'],[2759,'اتركيها لله']]],
     ['التوكل على الله',num([3167,3218,3223,3275,3311,3315])],
     ['الصبر',[[1058,'الدرس ١'],[1774,'الدرس ٢'],[1837,'الدرس ٣'],[1848,'الدرس ٤'],[1905,'الدرس ٥'],[1941,'الدرس ٦'],[1852,'الصبر على الفقد: رسالة لكل من فقدت عزيزًا عليها']]],
     ['الرضا باب الله الأعظم',[[3349,'الدرس الأول من سلسلة الرضا'],[3382,'الرضا الواجب'],[3569,'الرضا بالقضاء والقدر'],[3587,'الفرق بين الرضا بالله والرضا عن الله'],[3597,'الرضا المحرم'],[3612,'أسباب تحصيل الرضا']]],
     ['الشكوى المحرمة',num([3828,3845])],
-    ['محبة الله',[[3699,'علامات محبة الله للعبد ١'],[3726,'علامات محبة الله للعبد ٢'],[3780,'علامات محبة العبد لله ١'],[3658,'أسهل طريق لنيل محبة الله']]],
+    ['محبة الله',[[3699,'علامات محبة الله للعبد ١'],[3726,'علامات محبة الله للعبد ٢'],[3780,'علامات محبة العبد لله'],[3658,'أسهل طريق لنيل محبة الله']]],
     ['أسباب سلامة الصدر',[[3337,'أسباب سلامة الصدر (محاضرة)'],[3515,'أسباب سلامة الصدر ١'],[3544,'أسباب سلامة الصدر ٢']]],
-    ['أمراض القلوب',[[3917,'العُجب ١'],[3890,'حب الدنيا ١'],[3759,'دوافع الحسد'],[2435,'أسباب قسوة القلب'],[2411,'علامات قسوة القلب'],[1157,'حظوظ النفس ١'],[1207,'حظوظ النفس ٢']]],
+    ['أمراض القلوب',[[3917,'العُجب'],[3890,'حب الدنيا'],[3759,'دوافع الحسد'],[2435,'أسباب قسوة القلب'],[2411,'علامات قسوة القلب'],[1157,'حظوظ النفس ١'],[1207,'حظوظ النفس ٢']]],
     ['علامات قبول العمل',[[3493,'علامات قبول العمل ١'],[3503,'علامات قبول العمل ٢'],[1076,'علامات قبول العمل (تسجيل ٢٠٢٣)']]],
     ['سلسلة أسباب جلب البركة',num([3592,3631,3618,3625,3656])],
     ['الوقت',[[2846,'الوقت بين حرص السلف وتفريط الخلف'],[2879,'كيف يستثمر المسلم وقته؟ ١'],[2903,'كيف يستثمر المسلم وقته؟ ٢'],[2907,'الوقت أنفاس لا تعود'],[3594,'الثروة المنسية']]]
   ]},
   {name:'الآداب والأخلاق',series:[
-    ['حقوق وأخلاق',[[3185,'العفو ١'],[269,'عبادة جبر الخواطر'],[1048,'كيف أحصّل حسن الخلق؟'],[1008,'أنواع الأمانة'],[277,'بر الوالدين'],[3237,'عقوبة قطيعة الرحم'],[250,'صور من الظلم ١'],[252,'صور من الظلم ٢'],[3118,'إياكم وحقوق الآخرين'],[1647,'كيف تكون مفتاحًا للخير؟'],[3148,'احذر رسالة أنت'],[4009,'الصحبة أثر ومصير']]],
+    ['حقوق وأخلاق',[[3185,'العفو'],[269,'عبادة جبر الخواطر'],[1048,'كيف أحصّل حسن الخلق؟'],[1008,'أنواع الأمانة'],[277,'بر الوالدين'],[3237,'عقوبة قطيعة الرحم'],[250,'صور من الظلم ١'],[252,'صور من الظلم ٢'],[3118,'إياكم وحقوق الآخرين'],[1647,'كيف تكون مفتاحًا للخير؟'],[3148,'احذر رسالة أنت'],[4009,'الصحبة أثر ومصير']]],
     ['فن التعامل مع الناس',[[223,'فن التعامل مع الناس ١'],[226,'فن التعامل مع الناس ٢'],[246,'فن التعامل مع الناس ٣'],[259,'كيف تكسب قلوب الآخرين؟ ١'],[264,'كيف تكسب قلوب الآخرين؟ ٢'],[737,'فن العتاب'],[739,'فن الإنصات'],[725,'كيف يكون نصحك مؤثرًا؟ ١'],[731,'كيف يكون نصحك مؤثرًا؟ ٢']]],
     ['الذكاء الاجتماعي',[[1897,'الذكاء الاجتماعي ١'],[1913,'الذكاء الاجتماعي ٢: حب الخير للغير'],[2011,'الذكاء الاجتماعي ٣'],[2122,'الذكاء الاجتماعي ٣ (تسجيل آخر)']]],
-    ['غض البصر',[[2007,'فتنة النظر'],[3970,'ثمرات غض البصر ١'],[3987,'الأسباب المعينة على غض البصر']]],
-    ['آفات اللسان',[[3626,'آفات اللسان ١'],[3620,'خطورة الاستهزاء بالدين والرضا بمشاهدة المنكر'],[3693,'من آفات اللسان'],[3705,'تابع آفات اللسان'],[3730,'الكذب والجدال']]],
+    ['غض البصر',[[2007,'فتنة النظر'],[3970,'ثمرات غض البصر'],[3987,'الأسباب المعينة على غض البصر']]],
+    ['آفات اللسان',[[3626,'آفات اللسان'],[3620,'خطورة الاستهزاء بالدين والرضا بمشاهدة المنكر'],[3693,'من آفات اللسان'],[3705,'تابع آفات اللسان'],[3730,'الكذب والجدال']]],
     ['الغيبة',[[37,'الغيبة داء لا بد من التوبة منه'],[1680,'خطوات عملية للتخلص من الغيبة'],[3636,'كيف أكفّر عن الغيبة؟']]]
   ]},
   {name:'المرأة والأسرة',series:[
@@ -616,7 +693,7 @@ const data = [
     ['علاج الضغوط النفسية',[[2979,'أسباب الضغوط النفسية'],[3021,'أعراض الضغوط النفسية'],[3059,'علاج الضغوط النفسية'],[3110,'علاج الضغوط النفسية (الجزء ٢)'],[590,'كيف أتجاوز الألم؟']]]
   ]},
   {name:'مواسم الطاعة',series:[
-    ['شعبان',[[3378,'فضل شعبان والاستعداد لرمضان ١'],[1239,'ترفع الأعمال في شعبان']]],
+    ['شعبان',[[3378,'فضل شعبان والاستعداد لرمضان'],[1239,'ترفع الأعمال في شعبان']]],
     ['كيف أستعد لرمضان؟',num([538,573,596,641])],
     ['سلسلة رمضانية',num([2453,2490,2527,2565])],
     ['دروس رمضان',[[3398,'أسباب الفوز برمضان'],[3407,'رمضان بين العادة والعبادة'],[3415,'أهدافنا في رمضان'],[3417,'حتى نوفق في رمضان'],[3432,'أخطاؤنا في رمضان'],[3441,'مفاهيم رمضانية'],[645,'الحكمة من مشروعية الصيام'],[694,'أخطاء الصائمين'],[690,'رسائل مهمة لكل من تصلي التراويح'],[3461,'وقفات قبل العشر'],[3463,'أسباب الفوز بليلة القدر']]],
@@ -1228,6 +1305,47 @@ function zoomState(){
 zoomState();
 setInterval(zoomState, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) zoomState(); });
+
+// من ثمرات العلم: [الفائدة، رقم المحاضرة التي أُخذت منها]
+const gems = [
+  ['صلاتكِ لكِ، وأنتِ المستفيدة الأولى والأخيرة منها، فلا تمنّي بها على الله.', 3493],
+  ['باب التوبة مفتوح مهما بلغت الذنوب، فأقبلي على الله.', 3493],
+  ['الخوف النافع هو الذي يدفعكِ إلى مزيد من الدعاء والاستغفار، لا الذي يوصلكِ إلى اليأس من رحمة الله.', 3493],
+  ['كما تعدّين حسناتكِ، فعدّي سيئاتكِ أيضًا.', 3493],
+  ['لا تحقري عملًا صالحًا وإن بدا لكِ يسيرًا؛ فربما يكون هو سبب نجاتكِ.', 3493],
+  ['من أبرز علامات القبول أن توفَّقي بعد العمل الصالح إلى عمل صالح آخر.', 3493],
+  ['رب رمضان هو رب شوال؛ يعلم حالنا في رمضان، ويعلم حالنا بعده.', 3493],
+  ['أثبت لنا رمضان أننا نستطيع مع كثرة الأشغال؛ فليست المسألة مسألة وقت.', 3493]
+];
+(() => {
+  let k = -1;
+  try{ k = parseInt(localStorage.getItem('gem'), 10); }catch(e){}
+  if (!(k >= 0 && k < gems.length)) k = Math.floor(Math.random() * gems.length);
+  const next = () => { k = (k + 1) % gems.length; try{ localStorage.setItem('gem', k); }catch(e){} show(); };
+  const box = $('gems'), tab = $('gemTab'), shade = $('gemShade');
+  const nameOf = id => { for (const d of data) for (const [n, items] of d.series) for (const x of items) if (x[0] === id) return x[1].startsWith('الدرس') ? n + ' - ' + x[1] : x[1]; return ''; };
+  const part = (b, icon, text) => { b.innerHTML = svgIcon(icon); b.append(el('span', text)); };
+  const show = () => { $('gemText').textContent = gems[k][0]; part($('gemSrc'), '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />', nameOf(gems[k][1])); $('gemSrc').title = 'من محاضرة: ' + nameOf(gems[k][1]); };
+  const toggle = on => { box.classList.toggle('on', on); shade.classList.toggle('on', on); tab.setAttribute('aria-expanded', String(on)); tab.setAttribute('aria-label', on ? 'إغلاق' : 'من ثمرات العلم'); };
+  tab.innerHTML = svgIcon('<path d="m9 18 6-6-6-6" />');
+  tab.append(el('span', 'فائدة'));
+  tab.onclick = () => { const on = !box.classList.contains('on'); if (on) next(); toggle(on); };
+  shade.onclick = () => toggle(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  part($('gemShare'), '<circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />', 'مشاركة');
+  part($('gemNext'), '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" />', 'فائدة أخرى');
+  $('gemNext').onclick = next;
+  $('gemSrc').onclick = () => { const id = gems[k][1]; toggle(false); if (location.hash === '#' + id) openFromLink(); else location.hash = id; };
+  $('gemShare').onclick = async () => {
+    const url = SITE + '#' + gems[k][1], msg = gems[k][0] + '\n\nمن محاضرة: ' + nameOf(gems[k][1]) + '\nأ. عافية الفيفي';
+    if (navigator.share){ try{ await navigator.share({text: msg, url}); return; }catch(e){ if (e.name === 'AbortError') return; } }
+    try{ await navigator.clipboard.writeText(msg + '\n' + url); toast('تم نسخ الفائدة'); }catch(e){ toast('تعذّر النسخ'); }
+  };
+  toggle(false);
+  show();
+})();
+// المواقع والتطبيقات: يُفتح واحد فقط في كل مرة
+document.querySelectorAll('#recs>details').forEach((d, _, all) => d.addEventListener('toggle', () => { if (d.open) all.forEach(x => { if (x !== d) x.open = false; }); }));
 </script>
 </body>
 </html>
