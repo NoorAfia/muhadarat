@@ -629,7 +629,7 @@ html,body,main{overflow-anchor:none}
 #top:has(input:focus)::after,#top:has(input:not(:placeholder-shown))::after{opacity:0}
 @media(max-width:365px){#top::after{left:4px;width:66px;height:50px}}
 
-/* من أين أبدأ؟ */
+/* اقتراحات قد تفيدكِ */
 #quick>#startBtn{grid-column:1/-1;padding:8px 2px;font-size:.86rem}
 #content.start .grid{counter-reset:p}
 #content.start .lesson{counter-increment:p}
@@ -656,6 +656,28 @@ body.searching #gift,body.searching #dua{display:none}
 /* شرح الموقع: أيقونة أعلى الصفحة يمينًا */
 #tourBtn{position:absolute;z-index:5;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;color:#f0cd86;background:none;border:0;cursor:pointer}
 #tourBtn svg{width:27px;height:27px;border-radius:50%;background:rgba(8,24,26,.75);box-shadow:0 0 10px rgba(0,0,0,.6)}
+/* نص الدائرة: خط أوضح، والدائرة على قدر الكلام */
+#gemHalf{padding:0 16px 0 10px;gap:5px;border-radius:0 72% 72% 0/0 50% 50% 0}
+#gems h2{font-size:.92rem}
+#gemText{font-size:calc(.95rem*var(--z,1));line-height:1.75;margin:4px 0 2px}
+#gemText.ayah{font-size:calc(1.2rem*var(--z,1));line-height:1.95}
+#gemRef{font-size:.64rem}
+#gemHalf button{font-size:.8rem}
+#gemHalf svg{width:15px;height:15px}
+#gemSrc{margin-top:2px}
+/* الشرح: أيقونات الدرس بترتيبها في السطر، وزر الإغلاق */
+#tourP ul{grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px}
+#tourP li{flex-direction:column;justify-content:flex-start;gap:4px;text-align:center;font-size:.74rem;line-height:1.4}
+#tourP li svg{width:21px;height:21px}
+#tourT{padding-left:34px}
+#tourX{position:absolute;top:3px;left:3px;width:42px;height:42px;padding:0;display:grid;place-items:center;color:#f2c766;background:none;border:0;cursor:pointer}
+#tourX svg{width:20px;height:20px}
+/* الإهداء: خط أصغر */
+main>#gift{max-width:330px;padding:12px 14px 9px;margin-top:22px}
+#gift b{font-size:.84rem}
+#gift p{font-size:.76rem;line-height:1.9;margin:3px 0 0}
+#gift small{display:block;font-size:.68rem;line-height:1.7;margin-top:3px}
+main>#gift{min-height:0;padding-bottom:10px}
 </style>
 </head>
 <body>
@@ -674,7 +696,7 @@ body.searching #gift,body.searching #dua{display:none}
     <button id="artBtn" type="button" title="المقالات" aria-expanded="false" aria-controls="arts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg><span>مقالات</span></button>
     <button id="favBtn" type="button" aria-label="المفضلة" title="المفضلة" aria-pressed="false"></button>
     <a id="chBtn" href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" /></svg><span>تيليجرام</span></a>
-  <button id="startBtn" type="button" aria-pressed="false"><span>من أين أبدأ؟</span></button>
+  <button id="startBtn" type="button" aria-pressed="false"><span>اقتراحات قد تفيدكِ</span></button>
   </div>
   <p id="msg" role="status"></p>
   <aside id="arts" aria-label="المقالات" hidden>
@@ -746,7 +768,7 @@ body.searching #gift,body.searching #dua{display:none}
     <div id="recTabs">
       <button type="button" class="rtab" aria-expanded="false" aria-controls="rp0"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z" /></svg></span><b>المواقع</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></button>
       <button type="button" class="rtab" aria-expanded="false" aria-controls="rp1"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></span><b>التطبيقات</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></button>
-      <button type="button" class="rtab" aria-expanded="false" aria-controls="rp2"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v12l8 3 8-3V6z" /><path d="m4 6 8 3 8-3" /><path d="M12 9v12" /><path d="m4 10 8 3 8-3" /></svg></span><b>للحج والعمرة</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></button>
+      <button type="button" class="rtab" aria-expanded="false" aria-controls="rp2"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v12l8 3 8-3V6z" /><path d="m4 6 8 3 8-3" /><path d="M12 9v12" /><path d="m4 10 8 3 8-3" /></svg></span><b>الحج والعمرة</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></button>
     </div>
     <div id="recPanels">
       <div class="rpanel" id="rp0" hidden>
@@ -784,11 +806,11 @@ body.searching #gift,body.searching #dua{display:none}
     </div>
   </aside>
   <section id="gift" aria-label="إهداء">
-    <b>إلى أمي.. عافية</b>
+    <b>إلى أمي الحبيبة (أ. عافية الفيفي)</b>
     <p>هذا علمكِ، جمعتُه لكِ بحب، ليبقى نفعه.. ويصل إلى كل من يحتاجه.</p>
     <small>ابنتكِ</small>
   </section>
-  <p id="dua">إن انتفعتِ بشيء هنا، فلا تنسينا من دعوة بظهر الغيب.</p>
+  <p id="dua">أختي الزائرة، إن انتفعتِ بشيء هنا، فلا تنسينا من دعوة بظهر الغيب.<br>وانشريه لغيركِ، فالدالّ على الخير كفاعله.</p>
 </main>
 <button id="backBtn" type="button" hidden></button>
 <div id="yt" role="dialog" aria-modal="true" aria-labelledby="ytTitle" hidden><div id="ytBox"><header><b id="ytTitle"></b><button id="ytClose" type="button" aria-label="إغلاق"></button></header><div id="ytFrame"></div></div></div>
@@ -796,6 +818,7 @@ body.searching #gift,body.searching #dua{display:none}
   <div id="tourHole"></div>
   <div id="tourBox">
     <i id="tourArrow"></i>
+    <button id="tourX" type="button" aria-label="إغلاق الشرح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
     <b id="tourT"></b>
     <div id="tourP" aria-live="polite"></div>
     <div class="tour-foot"><button id="tourNext" type="button"></button><span id="tourN"></span><button id="tourSkip" type="button">تخطي</button></div>
@@ -804,7 +827,7 @@ body.searching #gift,body.searching #dua{display:none}
 <div id="gemShade"></div>
 <aside id="gems" aria-label="من ثمرات العلم">
   <div id="gemHalf">
-    <h2>من ثمرات العلم</h2>
+    <h2>دروس منوعة</h2>
     <p id="gemText" aria-live="polite"></p>
     <small id="gemRef"></small>
     <button id="gemSrc" type="button"></button>
@@ -1439,7 +1462,7 @@ function showNeeds(){
   }));
 }
 
-const START = 'من أين أبدأ؟';
+const START = 'اقتراحات قد تفيدكِ';
 // مسارات مقترحة: أرقام الدروس مرتبة، والعناوين تُؤخذ من الأقسام نفسها
 const paths = [
   ['أريد أن أصحّح صلاتي', [926, 3695, 499, 1684, 1704]],
@@ -1824,7 +1847,39 @@ const gems = [
   const part = (b, icon, text) => { b.innerHTML = svgIcon(icon); b.append(el('span', text)); };
   // اسم المحاضرة دون أرقام
   const plain = s => s.replace(/ - الدرس [٠-٩]+$/, '').replace(/\s*\([^)]*[٠-٩][^)]*\)/g, '').replace(/\s+[٠-٩]+(?=:|$)/g, '');
-  const show = () => { $('gemText').textContent = cur.ref ? '﴿' + cur.text + '﴾' : cur.text; $('gemText').classList.toggle('ayah', !!cur.ref); $('gemRef').textContent = cur.ref || ''; part($('gemSrc'), '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />', plain(nameOf(id))); $('gemSrc').title = 'من محاضرة: ' + plain(nameOf(id)); };
+  const show = () => { $('gemText').textContent = cur.ref ? '﴿' + cur.text + '﴾' : cur.text; $('gemText').classList.toggle('ayah', !!cur.ref); $('gemRef').textContent = cur.ref || ''; part($('gemSrc'), '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />', plain(nameOf(id))); $('gemSrc').title = 'من محاضرة: ' + plain(nameOf(id)); fitHalf(); };
+  // تُختار أصغر دائرة تحيط بالكلام، فتكبر وتصغر بحسب طوله
+  const fitHalf = wrap => {
+    const half = $('gemHalf'), range = document.createRange(), max = Math.min(256, innerWidth * .74), tall = Math.min(330, innerHeight * .62), R = .72;
+    // اسم الدرس في سطر واحد متى اتسع له المكان
+    const name = $('gemSrc').querySelector('span');
+    if (name){ name.style.cssText = 'white-space:nowrap;max-width:none'; if (wrap === true) name.style.cssText = ''; }
+    let best = null;
+    // النص الطويل جدًا وحده يصغر خطه قليلًا
+    for (const z of [1, .92, .85, .78]){
+      half.style.setProperty('--z', z);
+      for (let w = 150; w <= max; w += 4){
+        box.style.width = w + 'px';
+        const b = half.getBoundingClientRect(), mid = b.top + b.height / 2;
+        let need = 84, ok = true;
+        for (const x of [half.querySelector('h2'), $('gemText'), $('gemRef'), $('gemSrc')]){
+          range.selectNodeContents(x);
+          for (const c of range.getClientRects()){
+            if (!c.width) continue;
+            const far = Math.max(0, ((c.right - b.left + 15) / w - 1 + R) / R), dy = Math.max(Math.abs(c.top + c.height * .1 - mid), Math.abs(c.bottom - c.height * .1 - mid)) + 12;
+            if (far >= .985 || c.left - b.left < 8){ ok = false; break; }
+            need = Math.max(need, dy / Math.sqrt(1 - far * far));
+          }
+        }
+        const h = Math.ceil(need * 2);
+        if (ok && h <= tall && (!best || w * h < best.w * best.h)) best = {w, h};
+      }
+      if (best) break;
+    }
+    if (!best && wrap !== true) return fitHalf(true);
+    box.style.width = best ? best.w + 'px' : '';
+    box.style.height = best ? best.h + 'px' : '';
+  };
   const go = id => { toggle(false); history.replaceState(history.state, '', '#' + id); openFromLink(); };
   const toggle = on => { box.classList.toggle('on', on); shade.classList.toggle('on', on); tab.setAttribute('aria-expanded', String(on)); tab.setAttribute('aria-label', on ? 'إغلاق' : 'من ثمرات العلم'); place(); };
   // يبدأ السهم عند كل دخول بجانب الاسم، ثم يتحرك بالسحب إلى أعلى وأسفل
@@ -1854,12 +1909,13 @@ const gems = [
   };
   tab.onpointerup = tab.onpointercancel = drop;
   tab.onkeydown = e => { const d = {ArrowUp: -.05, ArrowDown: .05}[e.key]; if (!d) return; e.preventDefault(); pos = Math.max(0, Math.min(1, pos + d)); place(); };
-  addEventListener('resize', place);
+  addEventListener('resize', () => { fitHalf(); place(); });
+  document.fonts?.ready.then(() => { fitHalf(); place(); });
   box.style.transition = 'none';
   requestAnimationFrame(() => requestAnimationFrame(() => { box.style.transition = ''; }));
   tab.innerHTML = svgIcon('<path d="m9 18 6-6-6-6" />');
   tab.append(el('span', 'من ثمرات العلم'));
-  const press = () => { const on = !box.classList.contains('on'); if (on) next(); toggle(on); };
+  const press = () => { const on = !box.classList.contains('on'); if (on){ next(); document.fonts?.load?.('16px "Amiri Quran"').then(() => { fitHalf(); place(); }).catch(() => {}); } toggle(on); };
   let handled = 0;
   tab.onclick = () => { if (Date.now() - handled > 500) press(); };
   shade.onclick = () => toggle(false);
@@ -2077,10 +2133,10 @@ let endTour = () => {};
   const lesson = () => { const d = data[0]; active = d.name; opened.clear(); opened.add(d.name + '|' + d.series[0][0]); render(); };
   const steps = [
     {title:'البحث', text:'ابحثي هنا عن كلمة، لتظهر محاضراتها.', at:() => $('top'), before:home},
-    {title:'الأقسام', text:'اختاري أحد الأقسام، لتظهر دروسها.', at:() => $('nav'), before:home},
+    {title:'الأقسام', text:'اختاري أحد الأقسام، ليظهر لكِ ما يناسبكِ.', at:() => $('nav'), before:home},
     {title:'أيقونات الدرس', text:legend, at:() => contentEl.querySelector('.series[open] .lesson'), before:lesson},
     {title:'الرجوع', text:'اضغطي هنا لإغلاق القسم والعودة إلى أعلى الصفحة.', at:() => $('backBtn'), fixed:true, before:() => { if (active === 'مقفل') lesson(); }},
-    {title:'مواقع وتطبيقات', text:'مواقع نافعة وتطبيقات نوصي بها، وما يعينكِ في الحج والعمرة.', at:() => $('recs'), before:home},
+    {title:'مواقع وتطبيقات', text:'مواقع وتطبيقات توصي بها الداعية، وما يعينكِ في الحج والعمرة.', at:() => $('recs'), before:home},
     {title:'من ثمرات العلم', text:'اقتراحات عشوائية مع فوائد وآيات قرآنية، تتغير في كل مرة.', at:() => $('gemTab'), fixed:true, before:() => { home(); scrollTo(0, 0); }},
     {title:'قناة المحاضرات', text:'قناة الداعية أ. عافية الفيفي في التيليجرام، لمن ترغب في متابعتها.', at:() => $('chBtn'), before:home}
   ];
@@ -2142,6 +2198,7 @@ let endTour = () => {};
   };
   $('tourNext').onclick = () => k < steps.length - 1 ? show(k + 1) : endTour();
   $('tourSkip').onclick = () => endTour();
+  $('tourX').onclick = () => endTour();
   $('tourBtn').onclick = start;
   addEventListener('resize', () => { if (!box.hidden) track(300); });
   addEventListener('scroll', () => { if (!box.hidden) track(200); }, {passive:true});
