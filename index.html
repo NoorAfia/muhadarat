@@ -725,6 +725,12 @@ main>#duaSep+#dua{margin-top:10px;padding-top:0}
 #startBtn.on{background:var(--green);color:#fff;border-color:#f0cd86}
 .searching #startBtn{order:-2}
 body.searching #duaSep{display:none}
+#links{display:flex;justify-content:center;gap:10px;margin:14px auto 4px;width:min(330px,100%)}
+#links>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;box-sizing:border-box;margin:0;padding:6px 2px;font:inherit;font-size:.72rem;line-height:1.4;color:#f7e3b8;text-decoration:none;text-shadow:0 1px 4px rgba(0,0,0,.8);background:none;border:0;border-radius:14px;cursor:pointer}
+#links svg{width:42px;height:42px;padding:10px;box-sizing:border-box;color:#f0cd86;background:rgba(8,24,26,.66);border:1px solid rgba(224,183,104,.5);border-radius:50%}
+#links>*:active svg{background:var(--green)}
+#links span{font-size:11.8px;font-weight:400}
+body.searching #links{display:none}
 </style>
 </head>
 <body>
@@ -860,6 +866,12 @@ body.searching #duaSep{display:none}
   </section>
   <div id="duaSep" aria-hidden="true">❖</div>
   <p id="dua">أختي الزائرة، إن انتفعتِ بشيء هنا، فلا تنسينا من دعوة بظهر الغيب.<br>وانشريه لغيركِ، فالدالّ على الخير كفاعله.</p>
+  <nav id="links" aria-label="روابط الموقع والقنوات">
+    <a href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer" title="قناة التيليجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" /></svg><span>تيليجرام</span></a>
+    <a href="https://www.youtube.com/@noorafia.dawaah" target="_blank" rel="noopener noreferrer" title="قناة اليوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4" /><path d="m10.300 9.300 4.700 2.700-4.700 2.700z" /></svg><span>يوتيوب</span></a>
+    <a href="https://wa.me/?text=%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9%20%D8%A3.%20%D8%B9%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D9%81%D9%8A%0Ahttps%3A//noorafia.github.io/muhadarat/" target="_blank" rel="noopener noreferrer" title="إرسال الموقع عبر الواتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.700-4.900A9 9 0 1 1 8 19.400z" /><path d="M9 8.500c0 3.600 2.900 6.500 6.500 6.500l.7-1.700-2-1-.9.900a5 5 0 0 1-2.500-2.500l.9-.9-1-2z" /></svg><span>واتساب</span></a>
+    <button id="siteBtn" type="button" title="نسخ رابط الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><span>الموقع</span></button>
+  </nav>
 </main>
 <button id="backBtn" type="button" hidden></button>
 <div id="yt" role="dialog" aria-modal="true" aria-labelledby="ytTitle" hidden><div id="ytBox"><header><b id="ytTitle"></b><button id="ytClose" type="button" aria-label="إغلاق"></button></header><div id="ytFrame"></div></div></div>
@@ -991,7 +1003,7 @@ const subs = {
 // روابط قراءة المحاضرات: رقم الدرس ثم رابط النص، مثل 1583:'https://...'
 const texts = {};
 // روابط الأجوبة أو الفيديو: رقم الدرس ثم الرابط
-const videos = {499:'https://youtu.be/SKQ4wPM_nOA', 4012:'https://youtu.be/v-bKrX4iXQY', 4009:'https://youtu.be/JhlIn7MjZ9w', 4006:'https://youtu.be/5e5X--uGKLs'};
+const videos = {499:'https://youtu.be/SKQ4wPM_nOA', 4012:'https://youtu.be/hnwVGzTpWtY', 4009:'https://youtu.be/5NupwKeqhyw', 4006:'https://youtu.be/sbbPnDMcGp4', 4004:'https://youtu.be/yMaLdJlGaoM', 3992:'https://youtu.be/pDEi_DDeHgE', 3989:'https://youtu.be/cR1Ji9vvrec'};
 // مقاطع مرئية تعليمية وليست تسجيل الدرس نفسه: تظهر بأيقونة الفيديو
 const clips = new Set([499]);
 
@@ -5131,6 +5143,11 @@ function shareButton(id, name){
   };
   return b;
 }
+
+$('siteBtn').onclick = async () => {
+  try{ await navigator.clipboard.writeText(SITE); toast('تم نسخ رابط الموقع'); }
+  catch(e){ toast('تعذّر نسخ الرابط'); }
+};
 
 // تم الاستماع: تُحفظ في جهاز الزائر نفسه
 let done = new Set();
