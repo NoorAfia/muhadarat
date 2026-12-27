@@ -740,6 +740,70 @@ main>#startBtn+#content{margin-top:10px}
 #arts article .qv{text-align:center;margin:4px 0 12px}
 #arts article .qv span{display:block;font-family:'Amiri Quran',Cairo,serif;font-size:1.12rem;line-height:2.3;color:#f7e3b8}
 #arts article .qv small{font-size:.72rem;color:#cfdcd6}
+#mailBox{width:min(330px,100%);box-sizing:border-box;margin:8px auto 4px;padding:14px 12px;text-align:center;border:1px solid rgba(224,183,104,.5);border-radius:16px;background:rgba(8,24,26,.82)}
+#mailBox[hidden],#mailBox [hidden],body.searching #mailBox{display:none}
+#mailBox p{margin:0 0 4px;font-size:14px}
+#mailBox b{display:block;color:#f0cd86;font-size:16px;user-select:all;-webkit-user-select:all}
+#mailBox div{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#mailBox a,#mailBox button{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:13.5px;color:#f0cd86;text-decoration:none;background:none;border:1px solid rgba(224,183,104,.5);border-radius:12px;cursor:pointer}
+#arts .refs{margin-top:22px;padding:10px 14px 12px;border:1px solid rgba(224,183,104,.3);border-radius:14px;background:rgba(8,24,26,.35);font-size:.84rem;line-height:1.9;color:#cfdcd6}
+#arts article .refs h3{margin:0 0 4px;padding:0;border:0;font-size:.95rem}
+#arts article .refs ul{padding:0 16px 0 0}
+#arts article .refs li{margin:6px 0}
+#arts article .refs a{display:inline-block;margin-inline-start:6px;padding:4px 2px;color:#f0cd86;text-decoration:underline;text-underline-offset:4px}
+#arts article .refs{min-height:0;margin-top:18px;padding:8px 12px 9px}
+#arts article .refs h3{font-size:.8rem;margin:0 0 2px}
+#arts article .refs ul,#arts article .refs li,#arts article .refs li b,#arts article .refs a{font-size:.7rem;line-height:1.75}
+#arts article .refs li{margin:3px 0}
+#arts article .refs a{padding:3px 2px}
+#arts article{font-size:.82rem;line-height:1.85}
+#arts article h3{font-size:.9rem;margin-top:16px;padding-top:12px}
+#arts article h4{font-size:.84rem}
+#arts blockquote{font-size:.9rem;line-height:1.95}
+#arts article .note{font-size:.78rem}
+#arts article .src{font-size:.72rem}
+#arts article .qv span{font-size:.98rem;line-height:2.15}
+#arts{padding:9px;border-radius:18px}
+#arts .hajj{border-radius:12px}
+#arts .hajj+.hajj{margin-top:7px}
+#arts .hajj summary{padding:7px 12px;gap:9px;min-height:50px;box-sizing:border-box}
+#arts .hajj summary b{font-size:.9rem;line-height:1.5}
+#arts .hajj summary small{font-size:.72rem;line-height:1.5}
+#arts .hajj summary .ri svg{width:20px;height:20px}
+#arts .hajj .chev svg{width:16px;height:16px}
+#arts article{padding:0 12px 12px}
+#arts summary>.newdot{top:4px;inset-inline-start:4px;width:7px;height:7px}
+#arts blockquote{font-size:.78rem;line-height:1.9;padding:6px 11px;margin:8px 0;border-right-width:2px}
+#arts article .refs{margin-top:14px;padding:6px 10px 7px;border-radius:11px}
+#arts article .refs h3{font-size:.7rem;line-height:1.7}
+#arts article .refs ul,#arts article .refs li,#arts article .refs li b,#arts article .refs a{font-size:.6rem;line-height:1.7}
+#arts article .refs .rd{font-size:1.3em}
+#arts article .refs li{margin:2px 0}
+#arts article .refs a{padding:4px 3px;text-underline-offset:3px}
+#arts .acat{min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+#arts .acat+.acat{margin-top:14px}
+#arts .acat>h3{display:flex;align-items:center;gap:9px;margin:2px 4px 8px;font-size:.86rem;line-height:1.6;color:#e9c47c;white-space:nowrap}
+#arts .acat>h3:after{content:"";flex:1;height:1px;background:rgba(224,183,104,.35)}
+#arts .acat[hidden]{display:none}
+.tbar{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin:0 0 10px;direction:rtl}
+.tbar button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 9px;box-sizing:border-box;font:inherit;font-size:.86rem;line-height:1;color:#f0cd86;background:rgba(8,24,26,.5);border:1px solid rgba(224,183,104,.4);border-radius:10px;cursor:pointer;touch-action:manipulation}
+.tbar button.fbig{font-size:1.06rem}
+.tbar button.fsml{font-size:.74rem}
+.tbar button:disabled{opacity:.35;cursor:default}
+.tbar button svg{width:17px;height:17px;display:block}
+.tbar .tshare{margin-inline-start:auto}
+#arts article>*:not(.tbar){zoom:var(--fz,1)}
+.article>*:not(.tbar){zoom:var(--fzl,.85)}
+#arts .acat>h3+.hajj{margin-top:0}
+#shareBox{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(0,0,0,.55)}
+#shareBox>div{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(400px,100%);padding:16px;box-sizing:border-box;background:#0c2226;border:1px solid rgba(224,183,104,.55);border-radius:20px}
+#shareBox b{grid-column:1/-1;margin-bottom:4px;text-align:center;font-size:.98rem;color:#f7e3b8}
+#shareBox a,#shareBox button{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:6px;box-sizing:border-box;font:inherit;font-size:.92rem;color:#f7e3b8;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(224,183,104,.4);border-radius:12px;cursor:pointer}
+#shareBox .x{grid-column:1/-1;min-height:40px;border-color:transparent;background:none;color:#cfdcd6}
+@media(min-width:760px){#shareBox{align-items:center}}
+#arts .hajj summary .ri{display:none}
+#arts .hajj summary{padding-inline-start:16px}
+#content .lesson.target{scroll-margin-top:10px}
 </style>
 </head>
 <body>
@@ -761,7 +825,114 @@ main>#startBtn+#content{margin-top:10px}
   </div>
   <p id="msg" role="status"></p>
   <aside id="arts" aria-label="المقالات" hidden>
-    <details class="hajj">
+    <section class="acat"><h3>أذكار وأدعية</h3>
+    <details class="hajj" id="a1" data-new="a1">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M7 21h10M5 7h14M12 5l7 2M12 5 5 7" /><path d="m5 7-3 7a3.200 3.200 0 0 0 6 0zM19 7l-3 7a3.200 3.200 0 0 0 6 0z" /></svg></span><b>أربع كلمات تعدل ذكر ساعات<small>تقولينها في أقل من دقيقة</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <article>
+<p>خرج النبي <span class="saw">ﷺ</span> من عند جويرية رضي الله عنها بعد صلاة الصبح وهي في مصلاها تذكر الله، ثم رجع وقد ارتفع النهار، فوجدها جالسة في مكانها! فقال: «ما زلتِ على الحال التي فارقتكِ عليها؟» قالت: نعم. فقال <span class="saw">ﷺ</span>:</p>
+<blockquote>«لقد قلتُ بعدكِ أربع كلمات، ثلاث مرات، لو وُزنت بما قلتِ منذ اليوم لوزنتهن: سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته».</blockquote>
+<p class="src">رواه مسلم (٢٧٢٦)</p>
+<h3>ما معناها؟</h3>
+<ul>
+<li><b>عدد خلقه:</b> تسبيحًا بعدد مخلوقاته، ولا يحصيها إلا هو.</li>
+<li><b>ورضا نفسه:</b> تسبيحًا يبلغ رضاه سبحانه.</li>
+<li><b>وزنة عرشه:</b> تسبيحًا بثقل العرش، وهو أعظم المخلوقات.</li>
+<li><b>ومداد كلماته:</b> تسبيحًا لا ينتهي، لأن كلماته لا تنفد:</li>
+</ul>
+<p class="qv"><span>﴿لَّوۡ كَانَ ٱلۡبَحۡرُ مِدَادࣰا لِّكَلِمَٰتِ رَبِّي لَنَفِدَ ٱلۡبَحۡرُ قَبۡلَ أَن تَنفَدَ كَلِمَٰتُ رَبِّي وَلَوۡ جِئۡنَا بِمِثۡلِهِۦ مَدَدࣰا﴾</span><small>سورة الكهف: ١٠٩</small></p>
+<h3>كيف تطبقينه اليوم؟</h3>
+<p>قوليها <b>ثلاث مرات</b> كل صباح بعد صلاة الفجر، وعلّميها أولادكِ، فهي سهلة الحفظ.</p>
+<p>وليس معناها أن نترك بقية الأذكار، بل من رحمة الله أن جعل لنا بابًا من الأجر العظيم، حتى لمن ضاق وقتها.</p>
+<section class="refs"><h3>المصادر والتخريج</h3>
+<ul>
+<li><b>حديث جويرية رضي الله عنها:</b> صحيح مسلم (٢٧٢٦). <a href="https://sunnah.com/muslim:2726a" target="_blank" rel="noopener noreferrer">الحديث</a> <a href="https://dorar.net/hadith/sharh/134750" target="_blank" rel="noopener noreferrer">الشرح</a></li>
+<li><b>الآية:</b> سورة الكهف: ١٠٩. <a href="https://quran.com/18/109" target="_blank" rel="noopener noreferrer">المصحف</a></li>
+<li><b>العرش أعظم المخلوقات:</b> موقع الإسلام سؤال وجواب، رقم ٩٥٦٦. <a href="https://islamqa.info/ar/answers/9566" target="_blank" rel="noopener noreferrer">المرجع</a></li>
+</ul></section>
+      </article>
+    </details>
+    <details class="hajj" id="a2" data-new="a2">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.500-4.600-7.500-10.500A4.300 4.300 0 0 1 12 7.700a4.300 4.300 0 0 1 7.500 2.800C19.500 16.400 12 21 12 21z" /><path d="M12 2v2.500M10.800 3.200h2.400" /></svg></span><b>سيد الاستغفار<small>دعاء من قاله موقنًا به فله بشارة عظيمة</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <article>
+<p>عن شداد بن أوس رضي الله عنه أن النبي <span class="saw">ﷺ</span> قال: «سيد الاستغفار أن تقول:</p>
+<blockquote>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء لك بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت».</blockquote>
+<p>قال: <b>«ومن قالها من النهار موقنًا بها، فمات من يومه قبل أن يمسي، فهو من أهل الجنة، ومن قالها من الليل وهو موقن بها، فمات قبل أن يصبح، فهو من أهل الجنة».</b></p>
+<p class="src">رواه البخاري (٦٣٠٦)</p>
+<h3>ما معناه؟</h3>
+<ul>
+<li><b>على عهدك ووعدك:</b> ثابتة على الإيمان بك وطاعتك، مصدقة بوعدك، قدر استطاعتي.</li>
+<li><b>أبوء لك:</b> أعترف وأقرّ. أعترف بنعمتك، وأعترف بذنبي.</li>
+</ul>
+<p>فتأملي كيف جمع بين الاعتراف بالنعمة والاعتراف بالتقصير، ثم طلب المغفرة ممن لا يغفر الذنوب غيره!</p>
+<h3>كيف تطبقينه اليوم؟</h3>
+<ul>
+<li>قوليه <b>مرة في الصباح ومرة في المساء</b> مع أذكاركِ.</li>
+<li>قوليه بقلب حاضر، فالبشارة لمن قاله <b>موقنًا به</b>.</li>
+<li>إذا لم تحفظيه، فاقرئيه من هنا حتى يثبت.</li>
+</ul>
+<section class="refs"><h3>المصادر والتخريج</h3>
+<ul>
+<li><b>حديث شداد بن أوس رضي الله عنه:</b> صحيح البخاري (٦٣٠٦). <a href="https://sunnah.com/bukhari:6306" target="_blank" rel="noopener noreferrer">الحديث</a></li>
+<li><b>معاني الكلمات:</b> الموسوعة الحديثية، الدرر السنية. <a href="https://dorar.net/hadith/sharh/9073" target="_blank" rel="noopener noreferrer">الشرح</a></li>
+</ul></section>
+      </article>
+    </details>
+    <details class="hajj" id="a3" data-new="a3">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.700 6 11a6 6 0 0 1-12 0c0-4.300 6-11 6-11z" /><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500" /></svg></span><b>ذكر بعد الوضوء<small>تُفتح لقائله أبواب الجنة الثمانية</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <article>
+<p>عن عمر بن الخطاب رضي الله عنه أن النبي <span class="saw">ﷺ</span> قال:</p>
+<blockquote>«ما منكم من أحد يتوضأ فيُسبغ الوضوء، ثم يقول: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله، إلا فُتحت له أبواب الجنة الثمانية، يدخل من أيها شاء».</blockquote>
+<p class="src">رواه مسلم (٢٣٤)</p>
+<p>وزاد الترمذي: «اللهم اجعلني من التوابين، واجعلني من المتطهرين».</p>
+<h3>ما معناه؟</h3>
+<p><b>إسباغ الوضوء</b> أن تعطي كل عضو حقه من الماء، فلا تستعجلي ولا تتركي شيئًا جافًّا. وبعد أن طهّرتِ ظاهركِ بالماء، تطهّرين باطنكِ بالتوحيد.</p>
+<h3>كيف تطبقينه اليوم؟</h3>
+<ul>
+<li>نحن نتوضأ أصلًا كل يوم، فلا تقومي من وضوئكِ حتى تقولي هذا الذكر.</li>
+<li>إذا كنتِ تتوضئين داخل دورة المياه، فقوليه بعد خروجكِ.</li>
+<li>علّميه أولادكِ مع أول وضوء لهم، فلكِ أجر من علّمتِه.</li>
+</ul>
+<p>كلمات قليلة، ربما تكررينها خمس مرات في اليوم، <b>وفي كل مرة هذا الفضل العظيم!</b></p>
+<section class="refs"><h3>المصادر والتخريج</h3>
+<ul>
+<li><b>حديث عمر رضي الله عنه:</b> صحيح مسلم (٢٣٤)، ولفظ «وحده لا شريك له» في روايته الثانية. <a href="https://sunnah.com/muslim:234a" target="_blank" rel="noopener noreferrer">الرواية الأولى</a> <a href="https://sunnah.com/muslim:234b" target="_blank" rel="noopener noreferrer">الثانية</a></li>
+<li><b>زيادة «اللهم اجعلني من التوابين»:</b> سنن الترمذي (٥٥)، وفي صحتها خلاف: قال الترمذي: في إسناده اضطراب، وصححها الألباني، وحسّن إسنادها ابن باز. <a href="https://sunnah.com/tirmidhi:55" target="_blank" rel="noopener noreferrer">الترمذي</a> <a href="https://dorar.net/hadith/sharh/68365" target="_blank" rel="noopener noreferrer">الألباني</a> <a href="https://dorar.net/hadith/sharh/75981" target="_blank" rel="noopener noreferrer">ابن باز</a></li>
+<li><b>قوله بعد الخروج من دورة المياه:</b> فتوى الشيخ ابن باز رحمه الله. <a href="https://binbaz.org.sa/fatwas/12528/%D8%AD%D9%83%D9%85-%D8%B0%D9%83%D8%B1-%D8%AF%D8%B9%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1-%D8%AF%D8%A7%D8%AE%D9%84-%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85" target="_blank" rel="noopener noreferrer">الفتوى</a></li>
+</ul></section>
+      </article>
+    </details>
+    </section>
+    <section class="acat"><h3>فضائل الأعمال</h3>
+    <details class="hajj" id="a4" data-new="a4">
+      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8" /><path d="M12 13c0-4 2.500-7 8-7 0 5-3 7.500-8 7.500" /><path d="M12 16c0-3-2-5.500-7-5.500 0 4 2.500 6 7 6" /><path d="M7 21h10" /></svg></span><b>ثلاث لا تنقطع بعد الموت<small>أجر يصلكِ وأنتِ في قبركِ</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <article>
+<p>عن أبي هريرة رضي الله عنه أن رسول الله <span class="saw">ﷺ</span> قال:</p>
+<blockquote>«إذا مات ابنُ آدمَ انقطع عملُه إلا من ثلاثٍ: صدقةٍ جاريةٍ، وعلمٍ يُنتفعُ به، وولدٍ صالحٍ يدعو له».</blockquote>
+<p class="src">مجموع فتاوى ابن تيمية (١/١٩١)، وأصله في صحيح مسلم (١٦٣١)</p>
+<h3>١. صدقة جارية</h3>
+<p>هي التي يبقى نفعها بعد دفعها: مصحف، أو سقيا ماء، أو مشاركة في بناء مسجد أو وقف. <b>ولو بالقليل!</b> المهم أن يستمر نفعها.</p>
+<h3>٢. علم يُنتفع به</h3>
+<p>ليس للعلماء وحدهم. علّمي طفلًا الفاتحة، أو علّمي أحدًا ذكرًا، أو انشري درسًا نافعًا موثوقًا، فكلما عمل به أحد كان لكِ مثل أجره.</p>
+<h3>٣. ولد صالح يدعو له</h3>
+<p>تربيتكِ لأولادكِ استثمار لا ينقطع. وأنتِ كذلك ولد لوالديكِ، <b>فلا تنسيهما من دعائكِ</b>، أحياءً وأمواتًا.</p>
+<h3>كيف تطبقينه اليوم؟</h3>
+<ul>
+<li>اختاري صدقة جارية واحدة، ولو بمبلغ بسيط.</li>
+<li>أرسلي فائدة واحدة صحيحة لمن تحبين.</li>
+<li>ادعي الآن: ﴿رب ارحمهما كما ربياني صغيرًا﴾.</li>
+</ul>
+<section class="refs"><h3>المصادر والتخريج</h3>
+<ul>
+<li><b>حديث «إذا مات ابن آدم»:</b> بهذا اللفظ في مجموع فتاوى ابن تيمية (١/١٩١)، وقال: صحيح. <a href="https://dorar.net/hadith/sharh/63901" target="_blank" rel="noopener noreferrer">المرجع</a></li>
+<li><b>لفظ صحيح مسلم (١٦٣١):</b> «إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له». <a href="https://sunnah.com/muslim:1631" target="_blank" rel="noopener noreferrer">الحديث</a> <a href="https://dorar.net/hadith/sharh/76637" target="_blank" rel="noopener noreferrer">الشرح</a></li>
+<li><b>أجر من علّم غيره:</b> صحيح مسلم (٢٦٧٤): «من دعا إلى هدى كان له من الأجر مثل أجور من تبعه». <a href="https://sunnah.com/muslim:2674" target="_blank" rel="noopener noreferrer">الحديث</a></li>
+<li><b>الدعاء للوالدين:</b> سورة الإسراء: ٢٤. <a href="https://quran.com/17/24" target="_blank" rel="noopener noreferrer">المصحف</a></li>
+</ul></section>
+      </article>
+    </details>
+    </section>
+    <section class="acat"><h3>من الهدي النبوي</h3>
+    <details class="hajj" id="a0" data-new="a0">
       <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-6 8.5V21H9v-1.5A9 9 0 0 1 3 11z" /><path d="M9 7c0-1.5 1.5-1.500 1.500-3" /><path d="M14 7c0-1.500 1.500-1.500 1.500-3" /></svg></span><b>التلبينة النبوية<small>فضلها وفوائدها وطريقة استخدامها</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
       <article>
         <p>التلبينة من الأطعمة التي أرشد إليها النبي <span class="saw">ﷺ</span>، وورد في السنة بيان فضلها وأثرها في راحة المريض وتخفيف بعض الحزن.</p>
@@ -770,7 +941,7 @@ main>#startBtn+#content{margin-top:10px}
         <blockquote>«التَّلْبِينَةُ مَجَمَّةٌ لِفُؤَادِ الْمَرِيضِ، تَذْهَبُ بِبَعْضِ الْحُزْنِ».</blockquote>
         <p>ومعنى «مَجَمَّةٌ»: أي مريحة ومُنشِّطة لفؤاد المريض.</p>
         <p>ومن هدي عائشة رضي الله عنها في العمل بهذا الحديث:</p>
-        <p>عن عائشة رضي الله عنها أنها كانت إذا مات الميت من أهلها، واجتمع النساء ثم تفرقن إلا أهلها وخاصتها، أمرت ببرمة من تلبينة فطُبخت، ثم صُنع ثريد فصُبّت التلبينة عليه، ثم قالت:</p>
+        <p>عن عائشة رضي الله عنها أنها كانت إذا مات الميت من أهلها، واجتمع النساء ثم تفرقن إلا أهلها وخاصتها، أمرت ببرمة من تلبينة فطُبخت، ثم صُنع ثريد فصُبّت التلبينة عليها، ثم قالت:</p>
         <blockquote>«كُلْنَ مِنْهَا؛ فَإِنِّي سَمِعْتُ رَسُولَ اللَّهِ <span class="saw">ﷺ</span> يَقُولُ: التَّلْبِينَةُ مَجَمَّةٌ لِفُؤَادِ الْمَرِيضِ، تَذْهَبُ بِبَعْضِ الْحُزْنِ».</blockquote>
         <h3>ثانيًا: فوائد التلبينة</h3>
         <p>هناك عدد من الفوائد الغذائية والطبية للتلبينة، ومنها:</p>
@@ -817,86 +988,15 @@ main>#startBtn+#content{margin-top:10px}
         <li>حرص الصحابة رضي الله عنهم على تطبيق السنة النبوية في حياتهم اليومية.</li>
         </ul>
         <p>فالسنة النبوية ليست أقوالًا نتعلمها فحسب، بل هدي نعيشه ونطبقه في تفاصيل حياتنا.</p>
+<section class="refs"><h3>المصادر والتخريج</h3>
+<ul>
+<li><b>حديث التلبينة:</b> متفق عليه: صحيح البخاري (٥٤١٧)، وصحيح مسلم (٢٢١٦). <a href="https://sunnah.com/bukhari:5417" target="_blank" rel="noopener noreferrer">البخاري</a> <a href="https://sunnah.com/muslim:2216" target="_blank" rel="noopener noreferrer">مسلم</a> <a href="https://dorar.net/hadith/sharh/14157" target="_blank" rel="noopener noreferrer">الشرح</a></li>
+<li><b>السعال، وخشونة الحلق، والعطش، وإدرار البول:</b> ذكرها ابن القيم عن ماء الشعير في «زاد المعاد»، قسم الطب النبوي. <a href="https://ar.wikisource.org/wiki/%D8%B2%D8%A7%D8%AF_%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF/%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF_%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9" target="_blank" rel="noopener noreferrer">الكتاب</a></li>
+<li><b>الكوليسترول والألياف:</b> الهيئة الأوروبية لسلامة الأغذية، ٢٠١١: بيتا جلوكان الشعير يخفض الكوليسترول الضار عند تناول ٣ جرامات منه يوميًّا على الأقل. <a href="https://efsa.europa.eu/en/efsajournal/pub/2471" target="_blank" rel="noopener noreferrer">المرجع</a> <a href="https://www.health.harvard.edu/heart-health/grain-of-the-month-barley" target="_blank" rel="noopener noreferrer">هارفارد الصحية</a></li>
+</ul></section>
       </article>
     </details>
-    <details class="hajj" data-new="a1">
-      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M7 21h10M5 7h14M12 5l7 2M12 5 5 7" /><path d="m5 7-3 7a3.200 3.200 0 0 0 6 0zM19 7l-3 7a3.200 3.200 0 0 0 6 0z" /></svg></span><b>أربع كلمات تعدل ذكر ساعات<small>تقولينها في أقل من دقيقة</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
-      <article>
-<p>خرج النبي <span class="saw">ﷺ</span> من عند جويرية رضي الله عنها بعد صلاة الصبح وهي في مصلاها تذكر الله، ثم رجع وقد ارتفع النهار، فوجدها جالسة في مكانها! فقال: «ما زلتِ على الحال التي فارقتكِ عليها؟» قالت: نعم. فقال <span class="saw">ﷺ</span>:</p>
-<blockquote>«لقد قلتُ بعدكِ أربع كلمات، ثلاث مرات، لو وُزنت بما قلتِ منذ اليوم لوزنتهن: سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته».</blockquote>
-<p class="src">رواه مسلم (٢٧٢٦)</p>
-<h3>ما معناها؟</h3>
-<ul>
-<li><b>عدد خلقه:</b> تسبيحًا بعدد مخلوقاته، ولا يحصيها إلا هو.</li>
-<li><b>ورضا نفسه:</b> تسبيحًا يبلغ رضاه سبحانه.</li>
-<li><b>وزنة عرشه:</b> تسبيحًا بثقل العرش، وهو أعظم المخلوقات.</li>
-<li><b>ومداد كلماته:</b> تسبيحًا لا ينتهي، لأن كلماته لا تنفد:</li>
-</ul>
-<p class="qv"><span>﴿لَّوۡ كَانَ ٱلۡبَحۡرُ مِدَادࣰا لِّكَلِمَٰتِ رَبِّي لَنَفِدَ ٱلۡبَحۡرُ قَبۡلَ أَن تَنفَدَ كَلِمَٰتُ رَبِّي وَلَوۡ جِئۡنَا بِمِثۡلِهِۦ مَدَدࣰا﴾</span><small>سورة الكهف: ١٠٩</small></p>
-<h3>كيف تطبقينه اليوم؟</h3>
-<p>قوليها <b>ثلاث مرات</b> كل صباح بعد صلاة الفجر، وعلّميها أولادكِ، فهي سهلة الحفظ.</p>
-<p>وليس معناها أن نترك بقية الأذكار، بل من رحمة الله أن جعل لنا بابًا من الأجر العظيم، حتى لمن ضاق وقتها.</p>
-      </article>
-    </details>
-    <details class="hajj" data-new="a2">
-      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.500-4.600-7.500-10.500A4.300 4.300 0 0 1 12 7.700a4.300 4.300 0 0 1 7.500 2.800C19.500 16.400 12 21 12 21z" /><path d="M12 2v2.500M10.800 3.200h2.400" /></svg></span><b>سيد الاستغفار<small>دعاء من قاله موقنًا به فله بشارة عظيمة</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
-      <article>
-<p>عن شداد بن أوس رضي الله عنه أن النبي <span class="saw">ﷺ</span> قال: «سيد الاستغفار أن تقول:</p>
-<blockquote>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء لك بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت».</blockquote>
-<p>قال: <b>«ومن قالها من النهار موقنًا بها، فمات من يومه قبل أن يمسي، فهو من أهل الجنة، ومن قالها من الليل وهو موقن بها، فمات قبل أن يصبح، فهو من أهل الجنة».</b></p>
-<p class="src">رواه البخاري (٦٣٠٦)</p>
-<h3>ما معناه؟</h3>
-<ul>
-<li><b>على عهدك ووعدك:</b> ثابتة على الإيمان بك وطاعتك، مصدقة بوعدك، قدر استطاعتي.</li>
-<li><b>أبوء لك:</b> أعترف وأقرّ. أعترف بنعمتك، وأعترف بذنبي.</li>
-</ul>
-<p>فتأملي كيف جمع بين الاعتراف بالنعمة والاعتراف بالتقصير، ثم طلب المغفرة ممن لا يغفر الذنوب غيره!</p>
-<h3>كيف تطبقينه اليوم؟</h3>
-<ul>
-<li>قوليه <b>مرة في الصباح ومرة في المساء</b> مع أذكاركِ.</li>
-<li>قوليه بقلب حاضر، فالبشارة لمن قاله <b>موقنًا به</b>.</li>
-<li>إذا لم تحفظيه، فاقرئيه من هنا حتى يثبت.</li>
-</ul>
-      </article>
-    </details>
-    <details class="hajj" data-new="a3">
-      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.700 6 11a6 6 0 0 1-12 0c0-4.300 6-11 6-11z" /><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500" /></svg></span><b>ذكر بعد الوضوء<small>تُفتح لقائله أبواب الجنة الثمانية</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
-      <article>
-<p>عن عمر بن الخطاب رضي الله عنه أن النبي <span class="saw">ﷺ</span> قال:</p>
-<blockquote>«ما منكم من أحد يتوضأ فيُسبغ الوضوء، ثم يقول: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله، إلا فُتحت له أبواب الجنة الثمانية، يدخل من أيها شاء».</blockquote>
-<p class="src">رواه مسلم (٢٣٤)</p>
-<p>وزاد الترمذي: «اللهم اجعلني من التوابين، واجعلني من المتطهرين».</p>
-<h3>ما معناه؟</h3>
-<p><b>إسباغ الوضوء</b> أن تعطي كل عضو حقه من الماء، فلا تستعجلي ولا تتركي شيئًا جافًّا. وبعد أن طهّرتِ ظاهركِ بالماء، تطهّرين باطنكِ بالتوحيد.</p>
-<h3>كيف تطبقينه اليوم؟</h3>
-<ul>
-<li>نحن نتوضأ أصلًا كل يوم، فلا تقومي من وضوئكِ حتى تقولي هذا الذكر.</li>
-<li>إذا كنتِ تتوضئين داخل دورة المياه، فقوليه بعد خروجكِ.</li>
-<li>علّميه أولادكِ مع أول وضوء لهم، فلكِ أجر من علّمتِه.</li>
-</ul>
-<p>كلمات قليلة، ربما تكررينها خمس مرات في اليوم، <b>وفي كل مرة هذا الفضل العظيم!</b></p>
-      </article>
-    </details>
-    <details class="hajj" data-new="a4">
-      <summary><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8" /><path d="M12 13c0-4 2.500-7 8-7 0 5-3 7.500-8 7.500" /><path d="M12 16c0-3-2-5.500-7-5.500 0 4 2.500 6 7 6" /><path d="M7 21h10" /></svg></span><b>ثلاث لا تنقطع بعد الموت<small>أجر يصلكِ وأنتِ في قبركِ</small></b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
-      <article>
-<p>عن أبي هريرة رضي الله عنه أن رسول الله <span class="saw">ﷺ</span> قال:</p>
-<blockquote>«إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له».</blockquote>
-<p class="src">رواه مسلم (١٦٣١)</p>
-<h3>١. صدقة جارية</h3>
-<p>هي التي يبقى نفعها بعد دفعها: مصحف، أو سقيا ماء، أو مشاركة في بناء مسجد أو وقف. <b>ولو بالقليل!</b> المهم أن يستمر نفعها.</p>
-<h3>٢. علم يُنتفع به</h3>
-<p>ليس للعلماء وحدهم. علّمي طفلًا الفاتحة، أو علّمي أحدًا ذكرًا، أو انشري درسًا نافعًا موثوقًا، فكلما عمل به أحد كان لكِ مثل أجره.</p>
-<h3>٣. ولد صالح يدعو له</h3>
-<p>تربيتكِ لأولادكِ استثمار لا ينقطع. وأنتِ كذلك ولد لوالديكِ، <b>فلا تنسيهما من دعائكِ</b>، أحياءً وأمواتًا.</p>
-<h3>كيف تطبقينه اليوم؟</h3>
-<ul>
-<li>اختاري صدقة جارية واحدة، ولو بمبلغ بسيط.</li>
-<li>أرسلي فائدة واحدة صحيحة لمن تحبين.</li>
-<li>ادعي الآن: ﴿رب ارحمهما كما ربياني صغيرًا﴾.</li>
-</ul>
-      </article>
-    </details>
+    </section>
   </aside>
   <h2 id="secTitle">الدروس</h2>
   <nav id="nav" aria-label="الأقسام"></nav>
@@ -954,10 +1054,10 @@ main>#startBtn+#content{margin-top:10px}
   <nav id="links" aria-label="روابط الموقع والقنوات">
     <a href="https://t.me/zadalfefe" target="_blank" rel="noopener noreferrer" title="قناة التيليجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" /></svg><span>تيليجرام</span></a>
     <a href="https://www.youtube.com/channel/UCFi8u0odyjiP0NRa4zHG51w" target="_blank" rel="noopener noreferrer" title="قناة اليوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4" /><path d="m10.300 9.300 4.700 2.700-4.700 2.700z" /></svg><span>يوتيوب</span></a>
-    <a href="https://wa.me/?text=%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9%20%D8%A3.%20%D8%B9%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D9%81%D9%8A%0Ahttps%3A//noorafia.github.io/muhadarat/" target="_blank" rel="noopener noreferrer" title="إرسال الموقع عبر الواتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.700-4.900A9 9 0 1 1 8 19.400z" /><path d="M9 8.500c0 3.600 2.900 6.500 6.500 6.500l.7-1.700-2-1-.9.900a5 5 0 0 1-2.500-2.500l.9-.9-1-2z" /></svg><span>واتساب</span></a>
     <a href="https://zoom.us/j/93179094999" target="_blank" rel="noopener noreferrer" title="الدخول إلى الدرس عبر الزوم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="6.500" width="12.500" height="11" rx="3" /><path d="m15 11 6-3.500v9L15 13" /></svg><span>زوم</span></a>
     <a id="mailBtn" href="mailto:noorafiadawaah@gmail.com?subject=%D9%85%D9%88%D9%82%D8%B9%20%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B9%D9%8A%D8%A9%20%D8%A3.%20%D8%B9%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D9%81%D9%8A" title="noorafiadawaah@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="m3.500 7 8.500 6.500L20.500 7" /></svg><span>الإيميل</span></a>
   </nav>
+  <div id="mailBox" role="region" aria-label="مراسلتنا" hidden><p>لمراسلتنا عبر الإيميل:</p><b dir="ltr">noorafiadawaah@gmail.com</b><div><a id="mailGmail" href="#">فتح Gmail</a><button id="mailCopy" type="button">نسخ الإيميل</button><button id="mailClose" type="button">إغلاق</button></div></div>
 </main>
 <button id="backBtn" type="button" hidden></button>
 <div id="yt" role="dialog" aria-modal="true" aria-labelledby="ytTitle" hidden><div id="ytBox"><header><b id="ytTitle"></b><button id="ytClose" type="button" aria-label="إغلاق"></button></header><div id="ytFrame"></div></div></div>
@@ -6391,6 +6491,36 @@ const latest = data
   .flatMap(d => d.series.flatMap(([n, items]) => items.map(([id, t]) => [id, t.startsWith('الدرس') ? n + ': ' + t : t])))
   .sort((a, b) => b[0] - a[0]).slice(0, 6);
 const SITE = 'https://noorafia.github.io/muhadarat/';
+// حجم خط القراءة: يُحفظ في جهاز الزائرة
+const FZ = [.85, 1, 1.15, 1.3, 1.5, 1.75, 2];
+let fzAt = 1;
+try{ const n = FZ.indexOf(Number(localStorage.getItem('fz2'))); if (n >= 0) fzAt = n; }catch(e){}
+const setFz = n => {
+  fzAt = Math.max(0, Math.min(FZ.length - 1, n));
+  document.documentElement.style.setProperty('--fz', FZ[fzAt]);
+  document.documentElement.style.setProperty('--fzl', +(FZ[fzAt] * .85).toFixed(3)); // المحاضرات والأسئلة
+  document.querySelectorAll('.fbig').forEach(b => b.disabled = fzAt === FZ.length - 1);
+  document.querySelectorAll('.fsml').forEach(b => b.disabled = fzAt === 0);
+};
+setFz(fzAt);
+function textBar(share){
+  const bar = el('div', null, 'tbar');
+  [['أ+', 'تكبير الخط', 'fbig', 1], ['أ−', 'تصغير الخط', 'fsml', -1]].forEach(([s, label, c, step]) => {
+    const b = el('button', s, c);
+    b.type = 'button';
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    b.disabled = step > 0 ? fzAt === FZ.length - 1 : fzAt === 0;
+    b.onclick = () => {
+      setFz(fzAt + step);
+      try{ localStorage.setItem('fz2', FZ[fzAt]); }catch(e){}
+      refitTitles();
+    };
+    bar.append(b);
+  });
+  if (share) bar.append(share);
+  return bar;
+}
 const shareIcon = svgIcon('<circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />');
 const checkIcon = svgIcon('<path d="M20 6 9 17l-5-5" />');
 $('latestBtn').innerHTML = svgIcon('<path d="M12 6v6l2.422 1.211" /> <path d="m18 21-3-3" /> <path d="m21 18-3 3v-6" /> <path d="M21.83 13.849a10 10 0 1 0-8.565 8.073" />');
@@ -6403,22 +6533,54 @@ function toast(text){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200);
 }
-function shareButton(id, name){
+// قائمة اختيار صغيرة أسفل الشاشة
+function sheet(title, from, items){
+  $('shareBox')?.remove();
+  const box = el('div');
+  box.id = 'shareBox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', title);
+  const card = el('div');
+  const close = () => { box.remove(); from.focus({preventScroll:true}); };
+  card.append(el('b', title));
+  items.forEach(([n, act]) => {
+    const x = el('button', n);
+    x.type = 'button';
+    x.onclick = () => { close(); act(); };
+    card.append(x);
+  });
+  const x = el('button', 'إغلاق', 'x');
+  x.type = 'button';
+  x.onclick = close;
+  card.append(x);
+  box.append(card);
+  box.onclick = e => { if (e.target === box) close(); };
+  box.onkeydown = e => { if (e.key === 'Escape'){ e.stopPropagation(); close(); } };
+  document.body.append(box);
+  card.querySelector('button').focus({preventScroll:true});
+}
+async function send(name, url, what){
+  const text = name + '\nمحاضرات الداعية أ. عافية الفيفي', all = text + '\n' + url;
+  if (navigator.share){
+    try{ await navigator.share({title:name, text, url}); return; }
+    catch(e){ if (e.name === 'AbortError') return; }
+  }
+  // إذا لم تتوفر قائمة المشاركة في الجهاز يُنسخ الرابط
+  try{ await navigator.clipboard.writeText(all); toast('تم نسخ رابط ' + what); }
+  catch(e){ toast('تعذّر نسخ الرابط'); }
+}
+// الدرس المكتوب يُرسل صوتًا أو نصًا
+function shareButton(id, name, what = 'الدرس', both){
   const b = el('button');
   b.type = 'button';
   b.innerHTML = shareIcon;
-  b.title = 'مشاركة الدرس';
+  b.title = 'مشاركة ' + what;
   b.setAttribute('aria-label', b.title + ': ' + name);
-  b.onclick = async () => {
-    const url = SITE + '#' + id;
-    const text = name + '\nمحاضرات الداعية أ. عافية الفيفي';
-    if (navigator.share){
-      try{ await navigator.share({title:name, text, url}); return; }
-      catch(e){ if (e.name === 'AbortError') return; }
-    }
-    try{ await navigator.clipboard.writeText(text + '\n' + url); toast('تم نسخ رابط الدرس'); }
-    catch(e){ toast('تعذّر نسخ الرابط'); }
-  };
+  b.onclick = () => !both ? send(name, SITE + '#' + id, what) : sheet('ماذا تودّين أن ترسلي؟', b, [
+    ['الدرس صوتًا', () => send(name, 'https://t.me/zadalfefe/' + id, 'الدرس')],
+    ['الدرس نصًا', () => send(name, SITE + '#' + id + 't', 'الدرس')]
+  ]);
+  if (both) b.classList.add('tshare');
   return b;
 }
 
@@ -6428,6 +6590,24 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches){
   m.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=noorafiadawaah@gmail.com&su=' + encodeURIComponent('موقع محاضرات الداعية أ. عافية الفيفي');
   m.target = '_blank';
   m.rel = 'noopener noreferrer';
+} else {
+  // إن لم يفتح تطبيق البريد (غير مثبت مثلًا) تظهر طرق أخرى للمراسلة
+  const addr = 'noorafiadawaah@gmail.com', box = $('mailBox');
+  let left = false, timer;
+  addEventListener('blur', () => { left = true; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) left = true; });
+  $('mailBtn').addEventListener('click', () => {
+    left = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (!left){ box.hidden = false; box.scrollIntoView({block:'nearest', behavior:'smooth'}); } }, 1500);
+  });
+  $('mailGmail').href = 'googlegmail:///co?to=' + addr + '&subject=' + encodeURIComponent('موقع محاضرات الداعية أ. عافية الفيفي');
+  $('mailGmail').hidden = !/iPhone|iPad|iPod/.test(navigator.userAgent);
+  $('mailCopy').onclick = async () => {
+    try{ await navigator.clipboard.writeText(addr); toast('تم نسخ الإيميل'); box.hidden = true; }
+    catch(e){ toast('تعذّر النسخ، اضغطي مطولًا على الإيميل'); }
+  };
+  $('mailClose').onclick = () => { box.hidden = true; };
 }
 
 // تم الاستماع: تُحفظ في جهاز الزائر نفسه
@@ -6463,7 +6643,19 @@ function goToLesson(id){
   openFromLink(id);
 }
 function openFromLink(to){
-  const id = typeof to === 'number' ? to : Number(location.hash.slice(1));
+  const art = typeof to !== 'number' && document.querySelector('#arts details' + (/^#a\d+$/.test(location.hash) ? location.hash : '#none'));
+  if (art){
+    $('q').value = '';
+    active = 'مقفل';
+    $('artBtn').setAttribute('aria-expanded', 'true');
+    $('artBtn').classList.add('on');
+    render();
+    art.open = true;
+    setTimeout(() => art.scrollIntoView({block:'start'}), 150);
+    return;
+  }
+  const asText = typeof to !== 'number' && /^#\d+t$/.test(location.hash);
+  const id = typeof to === 'number' ? to : Number(location.hash.slice(1).replace(/t$/, ''));
   if (!id) return;
   for (const d of data) for (const [n, items] of d.series){
     if (!items.some(x => x[0] === id)) continue;
@@ -6473,7 +6665,12 @@ function openFromLink(to){
     opened.clear();
     opened.add(d.name + '|' + n);
     render();
-    setTimeout(() => document.querySelector('.lesson.target')?.scrollIntoView({block:'center'}), 150);
+    setTimeout(() => {
+      const cell = document.querySelector('.lesson.target');
+      const read = asText && cell?.querySelector('.read');
+      if (read && read.getAttribute('aria-expanded') !== 'true') read.click();
+      cell?.scrollIntoView({block:read ? 'start' : 'center'});
+    }, 150);
     return;
   }
 }
@@ -6567,11 +6764,11 @@ function pathTabs(sec){
 }
 const lessonName = id => { for (const d of data) for (const [n, items] of d.series) for (const x of items) if (x[0] === id) return x[1].startsWith('الدرس') ? n + ' - ' + x[1] : x[1]; };
 // نقطة صفراء عند كل محاضرة مكتوبة جديدة حتى تُفتح. لإلغائها: أفرغي القائمة التالية
-const fresh = new Set(['q1330','q1321','q1309','q1305', 1330, 1321, 1309, 1305]);
+const fresh = new Set(['a0','a1','a2','a3','a4']);
 let readNew = new Set();
 try{ readNew = new Set(JSON.parse(localStorage.getItem('readNew')) || []); }catch(e){}
 // عند تعديل درس أو أسئلته من جديد: ارفعي رقمه هنا فتعود نقطته الصفراء لمن فتحته من قبل
-const edited = {q1551:3, q3938:2, q3943:3, q3992:2, q3769:4, q3761:3, q3756:2, q3673:2, q3701:2, q3671:2, q3656:2, q3658:2};
+const edited = {a0:2, a1:2, a2:2, a3:2, a4:3, q1551:3, q3938:2, q3943:3, q3992:2, q3769:4, q3761:3, q3756:2, q3673:2, q3701:2, q3671:2, q3656:2, q3658:2};
 const newKey = id => edited[id] ? id + '#' + edited[id] : id;
 const isNew = id => fresh.has(id) && !readNew.has(newKey(id));
 const dot = (host, on) => {
@@ -6591,7 +6788,7 @@ const taradi = t => t.replace(/رضي الله عن(هما|هم|هن|ها|ه)(?!
 const oneLine = box => box.querySelectorAll('h3,h4').forEach(h => {
   h.style.fontSize = '';
   h.style.whiteSpace = 'nowrap';
-  const w = h.clientWidth;
+  const w = h.getBoundingClientRect().width;
   if (!w) return;
   const r = document.createRange();
   r.selectNodeContents(h);
@@ -6603,9 +6800,14 @@ const oneLine = box => box.querySelectorAll('h3,h4').forEach(h => {
     h.style.fontSize = size + 'px';
   }
 });
-const refitTitles = () => document.querySelectorAll('.article:not([hidden]),#arts').forEach(oneLine);
+const refitTitles = () => document.querySelectorAll('.article:not([hidden]),#arts article').forEach(oneLine);
 addEventListener('resize', refitTitles);
 document.getElementById('arts').addEventListener('toggle', refitTitles, true);
+document.querySelectorAll('#arts details').forEach(d => {
+  const s = shareButton(d.id, d.querySelector('summary b').firstChild.textContent, 'المقال');
+  s.classList.add('tshare');
+  d.querySelector('article').prepend(textBar(s));
+});
 // المقالات: فتح مقال يقفل الذي قبله، ويزيل نقطته الصفراء
 document.querySelectorAll('#arts details').forEach(d => d.addEventListener('toggle', () => {
   if (!d.open) return;
@@ -6613,6 +6815,12 @@ document.querySelectorAll('#arts details').forEach(d => d.addEventListener('togg
   document.querySelectorAll('#arts details[open]').forEach(x => { if (x !== d) x.open = false; });
   scrollBy({top:d.getBoundingClientRect().top - top, behavior:'instant'});
   if (d.dataset.new) markRead(d.dataset.new);
+  // تنزل الشاشة إلى أول المقال المفتوح
+  const go = () => { if (d.open && Math.abs(d.getBoundingClientRect().top - 10) > 3) scrollTo({top:Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'}); };
+  requestAnimationFrame(go);
+  // تصحيح أخير إذا كانت الصفحة ما زالت تتحرك، ويُلغى إذا لمست الزائرة الشاشة
+  const last = setTimeout(go, 750);
+  ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => clearTimeout(last), {once:true, passive:true}));
 }));
 if (document.fonts){ document.fonts.ready.then(refitTitles); document.fonts.addEventListener?.('loadingdone', refitTitles); }
 document.querySelectorAll('#arts p,#arts li').forEach(e => { if (e.innerHTML.includes('رضي الله عن')) e.innerHTML = taradi(e.innerHTML); });
@@ -6717,6 +6925,7 @@ function render(){
         readBtn.innerHTML = svgIcon(act['📖']);
         if (articles[id]){
           article.innerHTML = taradi(articles[id]);
+          article.prepend(textBar(shareButton(id, t.startsWith('الدرس') ? name + ' - ' + t : t, 'الدرس', true)));
           article.hidden = true;
           readBtn.type = 'button';
           readBtn.title = 'قراءة المحاضرة';
@@ -6751,7 +6960,7 @@ function render(){
         actions.append(link('✈', 'الاستماع عبر التيليجرام', typeof id === 'number' ? 'https://t.me/zadalfefe/' + id : null), articles[id] ? readBtn : link('📖', 'قراءة المحاضرة', texts[id]));
         const full = t.startsWith('الدرس') ? name + ' - ' + t : t;
         const tools = el('div', null, 'tools');
-        tools.append(favButton(id, full), shareButton(id, full), doneButton(id, full, cell, showProgress));
+        tools.append(favButton(id, full), doneButton(id, full, cell, showProgress));
         if (id === target) cell.classList.add('target');
         cell.append(el('div', t), actions, tools);
         if (articles[id]) cell.append(article);
@@ -6773,6 +6982,7 @@ function render(){
             a.rel = 'noopener noreferrer';
             box.append(a);
           });
+          box.querySelector('.article')?.prepend(textBar(articles[id] ? shareButton(id, full, 'الدرس', true) : null));
           const b = el('button');
           b.innerHTML = svgIcon(act['❓']);
           b.type = 'button';
@@ -6846,6 +7056,7 @@ function render(){
     if (show) artHits++;
   });
   // فتح أي زر أو قسم يقفل المقالات
+  arts.querySelectorAll('.acat').forEach(c => { c.hidden = !c.querySelector('details:not([hidden])'); });
   if (!isSearching && active !== 'مقفل'){ $('artBtn').classList.remove('on'); $('artBtn').setAttribute('aria-expanded', 'false'); }
   arts.hidden = isSearching ? !artHits : $('artBtn').getAttribute('aria-expanded') !== 'true';
   $('msg').textContent = isSearching && !out.length && !artHits && $('needs').hidden ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لم يتم حفظ أي درس في المفضلة بعد.\nلحفظ درس، يُرجى الضغط على رمز القلب أسفل عنوانه.' : '';
@@ -7310,7 +7521,7 @@ const adhkar = [
 let endTour = () => {};
 (() => {
   const box = $('tour'), hole = $('tourHole'), tip = $('tourBox');
-  const legend = [['<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />', 'للاستماع'], ['<path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" />', 'عبر التيليجرام'], ['<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />', 'للقراءة'], ['<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />', 'للحفظ'], ['<circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />', 'للمشاركة'], ['<path d="M20 6 9 17l-5-5" />', 'للإتمام']];
+  const legend = [['<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />', 'للاستماع'], ['<path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" />', 'عبر التيليجرام'], ['<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />', 'للقراءة'], ['<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />', 'للحفظ'], ['<path d="M20 6 9 17l-5-5" />', 'للإتمام']];
   const home = () => { scrollTo({top:0, behavior:'instant'}); active = 'مقفل'; opened.clear(); $('q').value = ''; openRec(-1); if (!$('arts').hidden) $('artBtn').click(); render(); };
   // درس فيه كل الأيقونات: السماعة والقراءة
   const full = x => videos[x[0]] && !clips.has(x[0]) && articles[x[0]];
