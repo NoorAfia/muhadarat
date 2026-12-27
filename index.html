@@ -367,25 +367,26 @@ main>#top{max-width:none}
 .wk-links{display:flex;gap:8px}
 .wk-links a{flex:1;padding:9px 8px;border:1px solid rgba(224,183,104,.6);border-radius:999px;color:#f7e3b8;text-decoration:none;font-size:.9rem;white-space:nowrap}
 .wk-links .main{flex:1.6;background:var(--green);border-color:#f0cd86;color:#fff;font-weight:700}
-#arts{width:100%;margin-top:14px;padding:20px 16px;background:rgba(8,24,26,.82);border:1px solid rgba(224,183,104,.55);border-radius:24px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-#arts h2{font-size:1.2rem;margin:0;padding-bottom:10px}
-#arts summary small{display:block;font-weight:400;font-size:.82rem;color:#c9d8d2}
-#arts article{padding:0 16px 16px;line-height:1.95;text-align:right}
-#arts article h3{margin:22px 0 8px;padding-top:16px;border-top:1px solid rgba(224,183,104,.25);font-size:1.08rem;text-align:right;color:#e9c47c}
-#arts article h4{margin:14px 0 4px;font-size:1rem;color:#f7e3b8}
-#arts article p{margin:8px 0}
-#arts article ul,#arts article ol{margin:6px 0;padding:0 22px 0 0}
-#arts article li{margin:4px 0}
-#arts article li::marker{color:#e9c47c}
-#arts blockquote{margin:12px 0;padding:12px 14px;border-right:3px solid #e9c47c;border-radius:10px;background:rgba(224,183,104,.12);color:#f7e3b8;font-size:1.1rem;font-weight:700;line-height:2.1}
-#arts article .note{padding:10px 14px;border:1px solid rgba(224,183,104,.45);border-radius:12px;font-size:.92rem;color:#d9e5e0}
+:is(#arts,#fats){width:100%;margin-top:14px;padding:20px 16px;background:rgba(8,24,26,.82);border:1px solid rgba(224,183,104,.55);border-radius:24px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+:is(#arts,#fats) h2{font-size:1.2rem;margin:0;padding-bottom:10px}
+:is(#arts,#fats) summary small{display:block;font-weight:400;font-size:.82rem;color:#c9d8d2}
+:is(#arts,#fats) article{padding:0 16px 16px;line-height:1.95;text-align:right}
+:is(#arts,#fats) article h3{margin:22px 0 8px;padding-top:16px;border-top:1px solid rgba(224,183,104,.25);font-size:1.08rem;text-align:right;color:#e9c47c}
+:is(#arts,#fats) article h4{margin:14px 0 4px;font-size:1rem;color:#f7e3b8}
+:is(#arts,#fats) article p{margin:8px 0}
+:is(#arts,#fats) article ul,:is(#arts,#fats) article ol{margin:6px 0;padding:0 22px 0 0}
+:is(#arts,#fats) article li{margin:4px 0}
+:is(#arts,#fats) article li::marker{color:#e9c47c}
+:is(#arts,#fats) blockquote{margin:12px 0;padding:12px 14px;border-right:3px solid #e9c47c;border-radius:10px;background:rgba(224,183,104,.12);color:#f7e3b8;font-size:1.1rem;font-weight:700;line-height:2.1}
+:is(#arts,#fats) article .note{padding:10px 14px;border:1px solid rgba(224,183,104,.45);border-radius:12px;font-size:.92rem;color:#d9e5e0}
 .saw{display:inline-block}
-body.searching #arts{order:0}
-body.searching #arts::before{content:'المقالات';display:block;margin:2px 6px 10px;font-weight:700;color:#e9c47c}
-#arts details[hidden]{display:none}
-#arts[hidden]{display:none}
-#arts{padding:12px}
-#arts .hajj:first-child{margin-top:0}
+body.searching :is(#arts,#fats){order:0}
+body.searching #fats::before{content:'الفتاوى'!important}
+body.searching :is(#arts,#fats)::before{content:'المقالات';display:block;margin:2px 6px 10px;font-weight:700;color:#e9c47c}
+:is(#arts,#fats) details[hidden]{display:none}
+:is(#arts,#fats)[hidden]{display:none}
+:is(#arts,#fats){padding:12px}
+:is(#arts,#fats) .hajj:first-child{margin-top:0}
 main>nav{margin-top:14px}
 .wk-links .live{background:#e9c47c;color:#0b1a1b;border-color:#f7dca2}
 .wk-links .live::before{content:'';display:inline-block;width:9px;height:9px;margin-inline-end:8px;border-radius:50%;background:#c62828;animation:livedot 1.4s infinite}
@@ -573,7 +574,7 @@ header #tasbih{background:rgba(8,24,26,.5)}
 #content .series{border-color:rgba(224,183,104,.28)}
 .tg-link a{font-size:.86rem;border-width:1px;border-color:rgba(224,183,104,.35);background:rgba(8,24,26,.66);padding:7px 14px}
 /* شفافية واضحة: دون ضبابية فوق الصورة */
-nav>button,#quick>*,#weekly,#top input,header #tasbih,#content section,#content .series,.tg-link a,#arts,#recs .hajj{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+nav>button,#quick>*,#weekly,#top input,header #tasbih,#content section,#content .series,.tg-link a,:is(#arts,#fats),#recs .hajj{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 nav>button:not(.on),#quick>*:not(.on),#top input,.tg-link a{background:rgba(8,24,26,.6)}
 #weekly{background:rgba(8,24,26,.6)}
 header #tasbih{background:rgba(8,24,26,.45)}
@@ -732,59 +733,59 @@ body.searching #duaSep{display:none}
 #links span{font-size:11.8px;font-weight:400}
 body.searching #links{display:none}
 main>#startBtn+#content{margin-top:10px}
-#arts .hajj>summary,#artBtn{position:relative}
-#arts summary>.newdot{top:8px;inset-inline-start:8px}
+:is(#arts,#fats) .hajj>summary,#artBtn{position:relative}
+:is(#arts,#fats) summary>.newdot{top:8px;inset-inline-start:8px}
 #artBtn>.newdot{top:6px;inset-inline-start:6px}
-#arts article .src{margin:-4px 0 10px;font-size:.82rem;color:#c9d8d2}
-#arts article b{color:#f0cd86}
-#arts article .qv{text-align:center;margin:4px 0 12px}
-#arts article .qv span{display:block;font-family:'Amiri Quran',Cairo,serif;font-size:1.12rem;line-height:2.3;color:#f7e3b8}
-#arts article .qv small{font-size:.72rem;color:#cfdcd6}
+:is(#arts,#fats) article .src{margin:-4px 0 10px;font-size:.82rem;color:#c9d8d2}
+:is(#arts,#fats) article b{color:#f0cd86}
+:is(#arts,#fats) article .qv{text-align:center;margin:4px 0 12px}
+:is(#arts,#fats) article .qv span{display:block;font-family:'Amiri Quran',Cairo,serif;font-size:1.12rem;line-height:2.3;color:#f7e3b8}
+:is(#arts,#fats) article .qv small{font-size:.72rem;color:#cfdcd6}
 #mailBox{width:min(330px,100%);box-sizing:border-box;margin:8px auto 4px;padding:14px 12px;text-align:center;border:1px solid rgba(224,183,104,.5);border-radius:16px;background:rgba(8,24,26,.82)}
 #mailBox[hidden],#mailBox [hidden],body.searching #mailBox{display:none}
 #mailBox p{margin:0 0 4px;font-size:14px}
 #mailBox b{display:block;color:#f0cd86;font-size:16px;user-select:all;-webkit-user-select:all}
 #mailBox div{display:flex;gap:8px;justify-content:center;margin-top:10px}
 #mailBox a,#mailBox button{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:13.5px;color:#f0cd86;text-decoration:none;background:none;border:1px solid rgba(224,183,104,.5);border-radius:12px;cursor:pointer}
-#arts .refs{margin-top:22px;padding:10px 14px 12px;border:1px solid rgba(224,183,104,.3);border-radius:14px;background:rgba(8,24,26,.35);font-size:.84rem;line-height:1.9;color:#cfdcd6}
-#arts article .refs h3{margin:0 0 4px;padding:0;border:0;font-size:.95rem}
-#arts article .refs ul{padding:0 16px 0 0}
-#arts article .refs li{margin:6px 0}
-#arts article .refs a{display:inline-block;margin-inline-start:6px;padding:4px 2px;color:#f0cd86;text-decoration:underline;text-underline-offset:4px}
-#arts article .refs{min-height:0;margin-top:18px;padding:8px 12px 9px}
-#arts article .refs h3{font-size:.8rem;margin:0 0 2px}
-#arts article .refs ul,#arts article .refs li,#arts article .refs li b,#arts article .refs a{font-size:.7rem;line-height:1.75}
-#arts article .refs li{margin:3px 0}
-#arts article .refs a{padding:3px 2px}
-#arts article{font-size:.82rem;line-height:1.85}
-#arts article h3{font-size:.9rem;margin-top:16px;padding-top:12px}
-#arts article h4{font-size:.84rem}
-#arts blockquote{font-size:.9rem;line-height:1.95}
-#arts article .note{font-size:.78rem}
-#arts article .src{font-size:.72rem}
-#arts article .qv span{font-size:.98rem;line-height:2.15}
-#arts{padding:9px;border-radius:18px}
-#arts .hajj{border-radius:12px}
-#arts .hajj+.hajj{margin-top:7px}
-#arts .hajj summary{padding:7px 12px;gap:9px;min-height:50px;box-sizing:border-box}
-#arts .hajj summary b{font-size:.9rem;line-height:1.5}
-#arts .hajj summary small{font-size:.72rem;line-height:1.5}
-#arts .hajj summary .ri svg{width:20px;height:20px}
-#arts .hajj .chev svg{width:16px;height:16px}
-#arts article{padding:0 12px 12px}
-#arts summary>.newdot{top:4px;inset-inline-start:4px;width:7px;height:7px}
-#arts blockquote{font-size:.78rem;line-height:1.9;padding:6px 11px;margin:8px 0;border-right-width:2px}
-#arts article .refs{margin-top:14px;padding:6px 10px 7px;border-radius:11px}
-#arts article .refs h3{font-size:.7rem;line-height:1.7}
-#arts article .refs ul,#arts article .refs li,#arts article .refs li b,#arts article .refs a{font-size:.6rem;line-height:1.7}
-#arts article .refs .rd{font-size:1.3em}
-#arts article .refs li{margin:2px 0}
-#arts article .refs a{padding:4px 3px;text-underline-offset:3px}
-#arts .acat{min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
-#arts .acat+.acat{margin-top:14px}
-#arts .acat>h3{display:flex;align-items:center;gap:9px;margin:2px 4px 8px;font-size:.86rem;line-height:1.6;color:#e9c47c;white-space:nowrap}
-#arts .acat>h3:after{content:"";flex:1;height:1px;background:rgba(224,183,104,.35)}
-#arts .acat[hidden]{display:none}
+:is(#arts,#fats) .refs{margin-top:22px;padding:10px 14px 12px;border:1px solid rgba(224,183,104,.3);border-radius:14px;background:rgba(8,24,26,.35);font-size:.84rem;line-height:1.9;color:#cfdcd6}
+:is(#arts,#fats) article .refs h3{margin:0 0 4px;padding:0;border:0;font-size:.95rem}
+:is(#arts,#fats) article .refs ul{padding:0 16px 0 0}
+:is(#arts,#fats) article .refs li{margin:6px 0}
+:is(#arts,#fats) article .refs a{display:inline-block;margin-inline-start:6px;padding:4px 2px;color:#f0cd86;text-decoration:underline;text-underline-offset:4px}
+:is(#arts,#fats) article .refs{min-height:0;margin-top:18px;padding:8px 12px 9px}
+:is(#arts,#fats) article .refs h3{font-size:.8rem;margin:0 0 2px}
+:is(#arts,#fats) article .refs ul,:is(#arts,#fats) article .refs li,:is(#arts,#fats) article .refs li b,:is(#arts,#fats) article .refs a{font-size:.7rem;line-height:1.75}
+:is(#arts,#fats) article .refs li{margin:3px 0}
+:is(#arts,#fats) article .refs a{padding:3px 2px}
+:is(#arts,#fats) article{font-size:.82rem;line-height:1.85}
+:is(#arts,#fats) article h3{font-size:.9rem;margin-top:16px;padding-top:12px}
+:is(#arts,#fats) article h4{font-size:.84rem}
+:is(#arts,#fats) blockquote{font-size:.9rem;line-height:1.95}
+:is(#arts,#fats) article .note{font-size:.78rem}
+:is(#arts,#fats) article .src{font-size:.72rem}
+:is(#arts,#fats) article .qv span{font-size:.98rem;line-height:2.15}
+:is(#arts,#fats){padding:9px;border-radius:18px}
+:is(#arts,#fats) .hajj{border-radius:12px}
+:is(#arts,#fats) .hajj+.hajj{margin-top:7px}
+:is(#arts,#fats) .hajj summary{padding:7px 12px;gap:9px;min-height:50px;box-sizing:border-box}
+:is(#arts,#fats) .hajj summary b{font-size:.9rem;line-height:1.5}
+:is(#arts,#fats) .hajj summary small{font-size:.72rem;line-height:1.5}
+:is(#arts,#fats) .hajj summary .ri svg{width:20px;height:20px}
+:is(#arts,#fats) .hajj .chev svg{width:16px;height:16px}
+:is(#arts,#fats) article{padding:0 12px 12px}
+:is(#arts,#fats) summary>.newdot{top:4px;inset-inline-start:4px;width:7px;height:7px}
+:is(#arts,#fats) blockquote{font-size:.78rem;line-height:1.9;padding:6px 11px;margin:8px 0;border-right-width:2px}
+:is(#arts,#fats) article .refs{margin-top:14px;padding:6px 10px 7px;border-radius:11px}
+:is(#arts,#fats) article .refs h3{font-size:.7rem;line-height:1.7}
+:is(#arts,#fats) article .refs ul,:is(#arts,#fats) article .refs li,:is(#arts,#fats) article .refs li b,:is(#arts,#fats) article .refs a{font-size:.6rem;line-height:1.7}
+:is(#arts,#fats) article .refs .rd{font-size:1.3em}
+:is(#arts,#fats) article .refs li{margin:2px 0}
+:is(#arts,#fats) article .refs a{padding:4px 3px;text-underline-offset:3px}
+:is(#arts,#fats) .acat{min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+:is(#arts,#fats) .acat+.acat{margin-top:14px}
+:is(#arts,#fats) .acat>h3{display:flex;align-items:center;gap:9px;margin:2px 4px 8px;font-size:.86rem;line-height:1.6;color:#e9c47c;white-space:nowrap}
+:is(#arts,#fats) .acat>h3:after{content:"";flex:1;height:1px;background:rgba(224,183,104,.35)}
+:is(#arts,#fats) .acat[hidden]{display:none}
 .tbar{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin:0 0 10px;direction:rtl}
 .tbar button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 9px;box-sizing:border-box;font:inherit;font-size:.86rem;line-height:1;color:#f0cd86;background:rgba(8,24,26,.5);border:1px solid rgba(224,183,104,.4);border-radius:10px;cursor:pointer;touch-action:manipulation}
 .tbar button.fbig{font-size:1.06rem}
@@ -792,18 +793,29 @@ main>#startBtn+#content{margin-top:10px}
 .tbar button:disabled{opacity:.35;cursor:default}
 .tbar button svg{width:17px;height:17px;display:block}
 .tbar .tshare{margin-inline-start:auto}
-#arts article>*:not(.tbar){zoom:var(--fz,1)}
+:is(#arts,#fats) article>*:not(.tbar){zoom:var(--fz,1)}
 .article>*:not(.tbar){zoom:var(--fzl,.85)}
-#arts .acat>h3+.hajj{margin-top:0}
+:is(#arts,#fats) .acat>h3+.hajj{margin-top:0}
 #shareBox{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(0,0,0,.55)}
 #shareBox>div{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(400px,100%);padding:16px;box-sizing:border-box;background:#0c2226;border:1px solid rgba(224,183,104,.55);border-radius:20px}
 #shareBox b{grid-column:1/-1;margin-bottom:4px;text-align:center;font-size:.98rem;color:#f7e3b8}
 #shareBox a,#shareBox button{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:6px;box-sizing:border-box;font:inherit;font-size:.92rem;color:#f7e3b8;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(224,183,104,.4);border-radius:12px;cursor:pointer}
 #shareBox .x{grid-column:1/-1;min-height:40px;border-color:transparent;background:none;color:#cfdcd6}
 @media(min-width:760px){#shareBox{align-items:center}}
-#arts .hajj summary .ri{display:none}
-#arts .hajj summary{padding-inline-start:16px}
+:is(#arts,#fats) .hajj summary .ri{display:none}
+:is(#arts,#fats) .hajj summary{padding-inline-start:16px}
 #content .lesson.target{scroll-margin-top:10px}
+@media(max-width:760px){#content .series .lesson>.icons .soon,#content .series .lesson>.icons a,#content .series .lesson>.icons button,#content .lesson>.tools button{width:23.5px;min-width:23.5px}#content .lesson>.tools .done.on{width:22px;min-width:22px;height:24px;min-height:24px;margin:0 .75px}}
+#quick{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#artBtn,#fatBtn{position:relative}
+#fatBtn>.newdot{top:6px;inset-inline-start:6px}
+#fats .fnote{margin:3px 6px 10px;font-size:.74rem;line-height:1.7;color:#cfdcd6;text-align:center}
+#fats .fnote+.hajj{margin-top:0}
+#fats .fq{list-style:none;margin:0;padding:0 14px 6px}
+#fats .fq li{padding:10px 0;border-top:1px solid rgba(224,183,104,.22);text-align:right}
+#fats .fq li[hidden]{display:none}
+#fats .fq b{display:block;font-size:.84rem;font-weight:600;line-height:1.7;color:#f1f5f2}
+#fats .fq a{display:inline-block;padding:7px 0;font-size:.74rem;color:#f0cd86;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -821,9 +833,53 @@ main>#startBtn+#content{margin-top:10px}
   <div id="quick">
     <button id="latestBtn" type="button" aria-pressed="false"></button>
     <button id="artBtn" type="button" title="المقالات" aria-expanded="false" aria-controls="arts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></svg><span>مقالات</span></button>
+    <button id="fatBtn" type="button" title="فتاوى" aria-expanded="false" aria-controls="fats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z" /><path d="M10.600 9.500a2.400 2.400 0 1 1 3.300 2.200c-.6.3-.9.7-.9 1.300" /><path d="M13 16h.01" /></svg><span>فتاوى</span></button>
     <button id="favBtn" type="button" aria-label="المفضلة" title="المفضلة" aria-pressed="false"></button>
   </div>
   <p id="msg" role="status"></p>
+  <aside id="fats" aria-label="الفتاوى" hidden>
+    <p class="fnote">أسئلة تتكرر، وجواب كل سؤال في موقع الشيخ ابن باز رحمه الله.</p>
+    <details class="hajj" id="f0" data-new="f0"><summary><b>الطهارة والحيض</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <ul class="fq">
+        <li><b>ما الذي يُبطل الوضوء؟</b><a href="https://binbaz.org.sa/categories/fiqhi/15" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما الذي يُبطل الوضوء؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>هل الإفرازات الطبيعية تنقض الوضوء؟</b><a href="https://binbaz.org.sa/fatwas/20627/%D9%87%D9%84-%D8%A7%D9%81%D8%B1%D8%A7%D8%B2%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9-%D8%AA%D9%86%D9%82%D8%B6-%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل الإفرازات الطبيعية تنقض الوضوء؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>هل يصح الوضوء مع طلاء الأظافر؟</b><a href="https://binbaz.org.sa/fatwas/20320/%D8%AD%D9%83%D9%85-%D8%A7%D8%B2%D8%A7%D9%84%D8%A9-%D8%B7%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%83%D9%8A%D8%B1-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل يصح الوضوء مع طلاء الأظافر؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>هل يلزمني فكّ ضفائر شعري عند الغسل؟</b><a href="https://binbaz.org.sa/fatwas/7724/%D8%AD%D9%83%D9%85-%D9%86%D9%82%D8%B6-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A9-%D8%B6%D9%81%D8%A7%D9%89%D8%B1-%D8%B1%D8%A7%D8%B3%D9%87%D8%A7-%D9%81%D9%8A-%D8%BA%D8%B3%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A8%D8%A9-%D9%88%D8%A7%D9%84%D8%AD%D9%8A%D8%B6" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل يلزمني فكّ ضفائر شعري عند الغسل؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>كيف أفرّق بين الحيض والاستحاضة؟</b><a href="https://binbaz.org.sa/fatwas/20383/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%81%D8%B1%D9%82%D8%A9-%D8%A8%D9%8A%D9%86-%D8%AF%D9%85-%D8%A7%D9%84%D8%AD%D9%8A%D8%B6-%D9%88%D8%AF%D9%85-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AD%D8%A7%D8%B6%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: كيف أفرّق بين الحيض والاستحاضة؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>ما حكم الكدرة والصفرة بعد الطهر؟</b><a href="https://binbaz.org.sa/fatwas/8394/%D8%AD%D9%83%D9%85-%D8%AE%D8%B1%D9%88%D8%AC-%D8%A7%D9%84%D9%83%D8%AF%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%B5%D9%81%D8%B1%D8%A9-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%B7%D9%87%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D9%8A%D8%B6" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما حكم الكدرة والصفرة بعد الطهر؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>هل تقرأ الحائض القرآن دون مسّ المصحف؟</b><a href="https://binbaz.org.sa/fatwas/18610/%D8%AD%D9%83%D9%85-%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%A7%D9%84%D8%AD%D8%A7%D9%89%D8%B6-%D9%84%D9%84%D9%82%D8%B1%D8%A7%D9%86-%D8%AF%D9%88%D9%86-%D9%85%D8%B3-%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%81" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل تقرأ الحائض القرآن دون مسّ المصحف؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>طهرت النفساء قبل الأربعين، فهل تصلي وتصوم؟</b><a href="https://binbaz.org.sa/fatwas/11384/%D8%A7%D8%B0%D8%A7-%D8%B7%D9%87%D8%B1%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B3%D8%A7%D8%A1-%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%A7%D8%B1%D8%A8%D8%B9%D9%8A%D9%86-%D9%87%D9%84-%D8%AA%D8%B5%D9%88%D9%85-%D9%88%D8%AA%D8%B5%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: طهرت النفساء قبل الأربعين، فهل تصلي وتصوم؟">الجواب في موقع الشيخ ابن باز</a></li>
+      </ul></details>
+    <details class="hajj" id="f1" data-new="f1"><summary><b>الصلاة</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <ul class="fq">
+        <li><b>هل يجوز تأخير الصلاة عن وقتها لعذر؟</b><a href="https://binbaz.org.sa/fatwas/13646/%D8%AD%D9%83%D9%85-%D8%AA%D8%A7%D8%AE%D9%8A%D8%B1-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D8%B9%D9%86-%D9%88%D9%82%D8%AA%D9%87%D8%A7-%D9%84%D9%84%D8%B6%D8%B1%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل يجوز تأخير الصلاة عن وقتها لعذر؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>ما لباس المرأة في الصلاة؟</b><a href="https://binbaz.org.sa/fatwas/12752/%D8%B5%D9%81%D8%A9-%D8%A7%D9%84%D9%84%D8%A8%D8%A7%D8%B3-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A-%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما لباس المرأة في الصلاة؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>طهرتُ من الحيض، فأي الصلوات تلزمني؟</b><a href="https://binbaz.org.sa/fatwas/14288/%D8%AD%D9%83%D9%85-%D9%85%D9%86-%D8%B7%D9%87%D8%B1%D8%AA-%D9%85%D9%86-%D8%AD%D9%8A%D8%B6%D9%87%D8%A7-%D9%81%D9%8A-%D8%A7%D8%AD%D8%AF-%D8%A7%D9%88%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: طهرتُ من الحيض، فأي الصلوات تلزمني؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>شككتُ في عدد الركعات، فماذا أفعل؟</b><a href="https://binbaz.org.sa/fatwas/9020/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B4%D9%83-%D9%81%D9%8A-%D8%B9%D8%AF%D8%AF-%D8%B1%D9%83%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: شككتُ في عدد الركعات، فماذا أفعل؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>متى يجب سجود السهو؟</b><a href="https://binbaz.org.sa/fatwas/13807/%D9%85%D8%AA%D9%89-%D9%8A%D8%AC%D8%A8-%D8%B3%D8%AC%D9%88%D8%AF-%D8%A7%D9%84%D8%B3%D9%87%D9%88" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: متى يجب سجود السهو؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>ما أركان الصلاة؟ وما واجباتها؟</b><a href="https://binbaz.org.sa/audios/3006/%D9%83%D8%AA%D8%A7%D8%A8-%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%88%D9%88%D8%A7%D8%AC%D8%A8%D8%A7%D8%AA%D9%87%D8%A7-%D9%88%D8%A7%D8%B1%D9%83%D8%A7%D9%86%D9%87%D8%A7-%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A8%D9%86-%D8%A8%D8%A7%D8%B2-%D8%B1%D8%AD%D9%85%D9%87-%D8%A7%D9%84%D9%84%D9%87" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما أركان الصلاة؟ وما واجباتها؟">الجواب في موقع الشيخ ابن باز</a></li>
+      </ul></details>
+    <details class="hajj" id="f2" data-new="f2"><summary><b>الصيام</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <ul class="fq">
+        <li><b>ماذا على الحامل والمرضع إذا أفطرتا؟</b><a href="https://binbaz.org.sa/fatwas/17310/%D9%85%D8%A7-%D8%A7%D9%84%D9%88%D8%A7%D8%AC%D8%A8-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AD%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D8%B9-%D8%A7%D8%B0%D8%A7-%D8%A7%D9%81%D8%B7%D8%B1%D8%AA%D8%A7-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ماذا على الحامل والمرضع إذا أفطرتا؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>ما حكم حبوب منع الحيض في رمضان؟</b><a href="https://binbaz.org.sa/fatwas/11386/%D8%AD%D9%83%D9%85-%D8%A7%D8%B3%D8%AA%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%AD%D8%A8%D9%88%D8%A8-%D9%84%D9%85%D9%86%D8%B9-%D8%A7%D9%84%D8%AD%D9%8A%D8%B6-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما حكم حبوب منع الحيض في رمضان؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>أخّرتُ القضاء حتى جاء رمضان آخر، فماذا عليّ؟</b><a href="https://binbaz.org.sa/fatwas/8602/%D8%AD%D9%83%D9%85-%D9%85%D9%86-%D8%A7%D8%AE%D8%B1%D8%AA-%D9%82%D8%B6%D8%A7%D8%A1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%AD%D8%AA%D9%89-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A7%D8%AE%D8%B1" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: أخّرتُ القضاء حتى جاء رمضان آخر، فماذا عليّ؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>هل أصوم الست من شوال قبل القضاء؟</b><a href="https://binbaz.org.sa/fatwas/13903/%D8%AD%D9%83%D9%85-%D8%B5%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%B3%D8%AA-%D9%85%D9%86-%D8%B4%D9%88%D8%A7%D9%84-%D9%82%D8%A8%D9%84-%D9%82%D8%B6%D8%A7%D8%A1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل أصوم الست من شوال قبل القضاء؟">الجواب في موقع الشيخ ابن باز</a></li>
+      </ul></details>
+    <details class="hajj" id="f3" data-new="f3"><summary><b>الزينة</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <ul class="fq">
+        <li><b>ما حكم تخفيف الحواجب؟</b><a href="https://binbaz.org.sa/fatwas/7446/%D8%AD%D9%83%D9%85-%D8%AA%D8%AE%D9%81%D9%8A%D9%81-%D8%B4%D8%B9%D8%B1-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%AC%D8%A8" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما حكم تخفيف الحواجب؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>ما حكم صبغ الشعر؟</b><a href="https://binbaz.org.sa/fatwas/7491/%D8%AD%D9%83%D9%85-%D8%B5%D8%A8%D8%BA-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A9-%D8%B4%D8%B9%D8%B1%D9%87%D8%A7" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما حكم صبغ الشعر؟">الجواب في موقع الشيخ ابن باز</a></li>
+      </ul></details>
+    <details class="hajj" id="f4" data-new="f4"><summary><b>تصحيح المفاهيم</b><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+      <ul class="fq">
+        <li><b>هل الأخذ بالأسباب ينافي التوكل؟</b><a href="https://binbaz.org.sa/fatwas/943/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D9%83%D9%84-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%84%D9%87" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: هل الأخذ بالأسباب ينافي التوكل؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>ما الفرق بين الصبر والرضا عند المصيبة؟</b><a href="https://binbaz.org.sa/fatwas/5697/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B5%D8%A8%D8%B1-%D9%88%D8%A7%D9%84%D8%B4%D9%83%D8%B1-%D9%88%D8%A7%D9%84%D8%B1%D8%B6%D8%A7-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D9%85%D8%B5%D9%8A%D8%A8%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: ما الفرق بين الصبر والرضا عند المصيبة؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>متى يكون الدعاء اعتداءً؟</b><a href="https://binbaz.org.sa/fatwas/11483/%D9%85%D8%B9%D9%86%D9%89-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D9%81%D9%8A-%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: متى يكون الدعاء اعتداءً؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>لماذا تتأخر إجابة الدعاء؟</b><a href="https://binbaz.org.sa/fatwas/6082/%D8%A7%D8%B3%D8%A8%D8%A7%D8%A8-%D8%AA%D8%A7%D8%AE%D8%B1-%D8%A7%D8%AC%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: لماذا تتأخر إجابة الدعاء؟">الجواب في موقع الشيخ ابن باز</a></li>
+        <li><b>أتوب ثم أعود إلى الذنب، فهل تُقبل توبتي؟</b><a href="https://binbaz.org.sa/fatwas/9320/%D8%A7%D9%84%D8%B0%D9%8A-%D9%8A%D8%AA%D9%88%D8%A8-%D8%AB%D9%85-%D9%8A%D8%B1%D8%AC%D8%B9-%D8%A7%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D9%85%D8%B1%D8%A9-%D9%87%D9%84-%D8%AA%D9%82%D8%A8%D9%84-%D8%AA%D9%88%D8%A8%D8%AA%D9%87" target="_blank" rel="noopener noreferrer" aria-label="الجواب عن: أتوب ثم أعود إلى الذنب، فهل تُقبل توبتي؟">الجواب في موقع الشيخ ابن باز</a></li>
+      </ul></details>
+  </aside>
   <aside id="arts" aria-label="المقالات" hidden>
     <section class="acat"><h3>أذكار وأدعية</h3>
     <details class="hajj" id="a1" data-new="a1">
@@ -1194,7 +1250,515 @@ const videos = {499:'https://youtu.be/SKQ4wPM_nOA', 4012:'https://youtu.be/hnwVG
 const clips = new Set([499]);
 
 // نصوص المحاضرات المكتوبة داخل الموقع: رقم الدرس ثم النص
-const articles = {1305:`
+const articles = {1176:`
+<p><i>نص منسّق من الدرس الصوتي.</i></p>
+<p>الحمد لله وحده، والصلاة والسلام على من لا نبي بعده. موضوعنا اليوم أخواتي عبادة بسيطة، من أسهل العبادات لمن يسّرها الله له، ولكنها عزيزة: <b>فضل البكاء من خشية الله.</b></p>
+<p>اهتم بها السلف حتى في كتبهم. ففي الزهد للإمام أحمد، والترغيب والترهيب للمنذري، وسنن الترمذي، والتبيان للنووي أبواب في البكاء من خشية الله.</p>
+<h4>ما يبكيك يا سلمان؟</h4>
+<p>دخل سعد وابن مسعود على سلمان الفارسي رضي الله عنهم في مرض موته، فبكى. فقيل له: ما يبكيك؟ فقال: <b>عهد عهده إلينا رسول الله ﷺ لم نحفظه!</b> قال ما معناه: ليكن بلاغ أحدكم من الدنيا كزاد الراكب. <i>رواه ابن ماجه</i>.</p>
+<p>قال ثابت: فبلغني أنه ما ترك إلا بضعة وعشرين درهمًا! ومع ذلك يبكي! فماذا سيقول من ترك الألوف والملايين، ثم سُئل: من أين اكتسبته، وفيمَ أنفقته؟</p>
+<h3>متى آخر مرة؟</h3>
+<p>غابت هذه العبادة عن كثير منا، <b>حتى صرنا إذا رأينا أحدًا يبكي من خشية الله نستغرب!</b> لو صليتِ في رمضان عند واحدة تبكي، تتعجبين: من أين أتت بهذه الخشية؟ وتتمنين أن تصلي إلى ما وصلت إليه، وتخشعين من خشوعها.</p>
+<p>ولا نخدع أنفسنا ونقول: هذا طبع! هذه قلبها رقيق وأنا قلبي قاسٍ! هذه حجج ساقطة. <b>إذا لم تبكي من خشية الله، فابكي على نفسكِ لأنكِ لم تبكي!</b></p>
+<p>كثير منا يختم القرآن أكثر من مرة ولا تدمع عينه! فاسألي نفسكِ: متى آخر مرة بكيتِ من خشية الله؟ ربما من سنوات!</p>
+<h4>أعظم عقوبة</h4>
+<p class="qv"><span>﴿أَفَمَن شَرَحَ ٱللَّهُ صَدۡرَهُۥ لِلۡإِسۡلَٰمِ فَهُوَ عَلَىٰ نُورࣲ مِّن رَّبِّهِۦۚ فَوَيۡلࣱ لِّلۡقَٰسِيَةِ قُلُوبُهُم مِّن ذِكۡرِ ٱللَّهِۚ أُوْلَـٰٓئِكَ فِي ضَلَٰلࣲ مُّبِينٍ﴾</span><small>سورة الزمر: ٢٢</small></p>
+<p>والله لو لم يكن إلا هذا التهديد لكفى! وقال مالك بن دينار رحمه الله: <b>ما ضرب الله عبدًا بعقوبة أعظم من قسوة القلب،</b> وما غضب الله على قوم إلا نزع منهم الرحمة.</p>
+<h3>صفة الأنبياء والصالحين</h3>
+<p class="qv"><span>﴿وَإِذَا سَمِعُواْ مَآ أُنزِلَ إِلَى ٱلرَّسُولِ تَرَىٰٓ أَعۡيُنَهُمۡ تَفِيضُ مِنَ ٱلدَّمۡعِ مِمَّا عَرَفُواْ مِنَ ٱلۡحَقِّۖ يَقُولُونَ رَبَّنَآ ءَامَنَّا فَٱكۡتُبۡنَا مَعَ ٱلشَّـٰهِدِينَ﴾</span><small>سورة المائدة: ٨٣</small></p>
+<p class="qv"><span>﴿إِذَا تُتۡلَىٰ عَلَيۡهِمۡ ءَايَٰتُ ٱلرَّحۡمَٰنِ خَرُّواْۤ سُجَّدࣰاۤ وَبُكِيࣰّا۩﴾</span><small>سورة مريم: ٥٨</small></p>
+<p class="qv"><span>﴿وَيَخِرُّونَ لِلۡأَذۡقَانِ يَبۡكُونَ وَيَزِيدُهُمۡ خُشُوعࣰا۩﴾</span><small>سورة الإسراء: ١٠٩</small></p>
+<p>وقال ﷺ: «ليس شيء أحب إلى الله من قطرتين وأثرين: <b>قطرة من دموع في خشية الله،</b> وقطرة دم تُهراق في سبيل الله» <i>رواه الترمذي</i>.</p>
+<h4>حتى يعود اللبن في الضرع</h4>
+<p>وقال ﷺ: <b>«لا يلج النار رجل بكى من خشية الله حتى يعود اللبن في الضرع»</b> <i>رواه الترمذي</i>. هل ممكن يعود لبن الشاة إلى ضرعها؟ مستحيل! وقال: «عينان لا تمسهما النار: عين بكت من خشية الله، وعين باتت تحرس في سبيل الله» <i>رواه الترمذي</i>.</p>
+<h4>لجام من العرق</h4>
+<p>تدنو الشمس يوم القيامة من الخلق حتى تكون كمقدار ميل، فيكون الناس في العرق على قدر أعمالهم: منهم من يكون إلى كعبيه، ومنهم إلى ركبتيه، ومنهم إلى حقويه، <b>ومنهم من يلجمه العرق إلجامًا!</b> وأشار ﷺ بيده إلى فيه. <i>رواه مسلم</i>.</p>
+<p>فأين النجاة من هذا الموقف؟ <b>في دمعة لا يعلم بها إلا الله!</b> قال ﷺ: «سبعة يظلهم الله في ظله يوم لا ظل إلا ظله»، وذكر منهم: «ورجل ذكر الله خاليًا ففاضت عيناه» <i>متفق عليه</i>.</p>
+<h4>على ماذا تنزل دموعنا؟</h4>
+<p>جلستِ وحدكِ، ما ذكرتِ حبيبًا فارقكِ، ولا إنسانًا أساء إليكِ، وإنما ذكرتِ الله! هذه هي الدمعة التي تنجي.</p>
+<p>أما دموعنا اليوم فيا كثر ما تنزل للدنيا! واحد جرحكِ بكلمة، وواحد غاب عنكِ. <b>والله هذه لا تسمن ولا تغني من جوع!</b></p>
+<p>وكان أحد السلف يبكي وامرأته بجانبه، وقد بلّ وسادته، وهي لا تعلم! <b>ونحن إذا بكت واحدة، جاءت من الغد: قرأت كذا، وسمعت كذا، وبكيت!</b> مو لازم أن يعلم أحد أننا بكينا!</p>
+<h4>حاجز عن المعاصي</h4>
+<p>ما رقّ قلب لله إلا كان صاحبه سابقًا إلى الخيرات، وأبعد ما يكون عن المعاصي. القلب الرقيق ذليل أمام عظمة الله، <b>إذا نزغه الشيطان انكسر خوفًا،</b> فيكون هذا اللين حاجزًا بينه وبين الذنب.</p>
+<h3>لماذا قست قلوبنا؟</h3>
+<p>كان في وجه عمر رضي الله عنه خطان أسودان من البكاء، وقد بُشّر بالجنة! وكان أبو بكر رضي الله عنه رجلًا أسيفًا بكّاء. ومن السلف من يقرأ آية فيمرض، <b>فيزوره الناس يظنونه مريضًا، وما به إلا الخوف من الله!</b> فما الذي حصل لنا؟</p>
+<h4>١. الركون إلى الدنيا</h4>
+<p>اشتغلنا بها عن الدين، واشتغلنا بالناس! حتى أناس ما نعرفهم: ماذا أكلوا، وأين تفسحوا، وإيش اشتروا! المشهور الفلاني والمشهورة الفلانية، <b>نعرف أدق تفاصيل حياتهم!</b> هل هذا سينفعنا عند الله؟</p>
+<p>وأكثره محرمات: موسيقى، وتبرج، وإطلاق بصر. تظنين أن هذا ليس له أثر في القلب؟ <b>بلى والله، إنه السم القاتل!</b></p>
+<h4>٢. كثرة الذنوب</h4>
+<p>قال ﷺ ما معناه: إن العبد إذا أخطأ خطيئة نُكتت في قلبه نكتة سوداء، فإذا نزع واستغفر وتاب سُقل قلبه، وإن عاد زيد فيها حتى تعلو قلبه، وهو الران الذي ذكر الله. <i>رواه الترمذي</i>.</p>
+<p class="qv"><span>﴿كَلَّاۖ بَلۡۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُواْ يَكۡسِبُونَ﴾</span><small>سورة المطففين: ١٤</small></p>
+<p><b>ذنب على ذنب على ذنب!</b> ولو لم يكن في جوالكِ إلا سناب وتيك توك لكفى بهما، فكيف وقد أضفتِ إليهما عشرات البرامج! كيف لقلب عليه الران أن يبكي؟</p>
+<h4>٣. مجالسة من لا خير فيه</h4>
+<p>إذا جلستِ مجلسًا بعيدًا عن الله، كم تحتاجين بعده حتى يعود قلبكِ؟ أسبوعًا؟ أسبوعين؟ <b>تحسين كأن قلبكِ مو موجود!</b></p>
+<p>ومن فضل الله أن الفساق ليسوا في بيوتنا، ثم نبحث نحن عنهم، ونعمل لهم متابعة، ونجلس معهم بالساعات!</p>
+<h4>وضعنا ليس طبيعيًّا</h4>
+<p>اللي يقرأ المصحف من الجلد إلى الجلد وما تنزل له دمعة، لا يقل: هذا عادي! <b>لا والله ما هو عادي،</b> لكن لأن القلوب قست صرنا نراه عاديًّا. والمؤمن لا يرضى بهذا، يبحث كيف يرقّ قلبه.</p>
+<h3>كيف يرقّ القلب؟</h3>
+<h4>الإيمان، وسمعنا وأطعنا</h4>
+<p>ما رقّ قلب بسبب أعظم من الإيمان بالله، ومعرفته بأسمائه وصفاته. فإذا جاءه الحكم من الله ورسوله قال: سمعنا وأطعنا. ما يعاند ولا يناقش: ليش كذا؟ وليش الرجال فُضّلوا على النساء؟</p>
+<p class="qv"><span>﴿وَمَا كَانَ لِمُؤۡمِنࣲ وَلَا مُؤۡمِنَةٍ إِذَا قَضَى ٱللَّهُ وَرَسُولُهُۥٓ أَمۡرًا أَن يَكُونَ لَهُمُ ٱلۡخِيَرَةُ مِنۡ أَمۡرِهِمۡۗ وَمَن يَعۡصِ ٱللَّهَ وَرَسُولَهُۥ فَقَدۡ ضَلَّ ضَلَٰلࣰا مُّبِينࣰا﴾</span><small>سورة الأحزاب: ٣٦</small></p>
+<h4>تدبر القرآن</h4>
+<p class="qv"><span>﴿ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبࣰا مُّتَشَٰبِهࣰا مَّثَانِيَ تَقۡشَعِرُّ مِنۡهُ جُلُودُ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُمۡ ثُمَّ تَلِينُ جُلُودُهُمۡ وَقُلُوبُهُمۡ إِلَىٰ ذِكۡرِ ٱللَّهِۚ ذَٰلِكَ هُدَى ٱللَّهِ يَهۡدِي بِهِۦ مَن يَشَآءُۚ وَمَن يُضۡلِلِ ٱللَّهُ فَمَا لَهُۥ مِنۡ هَادٍ﴾</span><small>سورة الزمر: ٢٣</small></p>
+<p>هذا القرآن حوّل قلوب الصحابة من الغلظة إلى الرقة. سمع عمر آيات من سورة طه، <b>فامتلأ قلبه القاسي خشية!</b> كم مرة مررنا نحن على سورة طه؟</p>
+<p>والطفيل بن عمرو الدوسي حذّره الكفار من السماع، فلما سمع آيات خرّ قلبه لله، ورجع يدعو قومه. وأسيد بن حضير جاء ليمنع مصعب بن عمير من الدعوة، فسمع بعض الآيات، <b>فتحول من محارب للإسلام إلى داعٍ إليه!</b> رضي الله عنهم.</p>
+<h4>تذكر الآخرة</h4>
+<p>ما بعد الدنيا من دار إلا الجنة أو النار. فإذا تذكرتِ أنها حياة قصيرة، بعدها حياة طويلة، إما نعيم خالد وإما عذاب، <b>صغرت الدنيا في عينكِ، ورق قلبكِ.</b></p>
+<h3>خمس علامات لرقة القلب</h3>
+<h4>١. كثرة ذكر الله</h4>
+<p class="qv"><span>﴿ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ﴾</span><small>سورة الرعد: ٢٨</small></p>
+<p>في القلب فاقة لا يسدها إلا ذكر الله. قال رجل للحسن البصري رحمه الله: يا أبا سعيد، أشكو إليك قسوة قلبي! قال: <b>أذبه بذكر الله.</b></p>
+<p>والله جلسة تستغفرين فيها، أو تسبحين، أو تصلين على النبي ﷺ، لن تقومي منها إلا وقد وجدتِ أثرها في قلبكِ.</p>
+<h4>٢. الراحة في الصلاة</h4>
+<p>إذا دخل في الصلاة ذهب عنه همّ الدنيا. كان ﷺ يقول: <b>«يا بلال، أقم الصلاة، أرحنا بها»</b> <i>رواه أبو داود</i>. وفي صلاة الليل، لا يمر بآية فيها تسبيح إلا سبّح، ولا سؤال إلا سأل، ولا تعوّذ إلا تعوّذ. <i>رواه مسلم</i>.</p>
+<p>وكان أحد السلف إذا توضأ تغيّر وجهه، فيسألونه، فيقول: <b>أتدرون بين يدي من أريد أن أقوم؟</b></p>
+<p>وبعضنا يبكي في صلاته، لكن على ماذا؟ تذكرت أن فلانة جرحتها! هذه ما تنفعكِ.</p>
+<h4>٣. الألم على فوات الطاعة</h4>
+<p>إذا فاتكِ وردكِ، أو صلاة الضحى، أو أذكاركِ، <b>تجدين حسرة أشد من حسرة الحريص على ماله ودنياه.</b></p>
+<h4>٤. لذة الخلوة بالله</h4>
+<p>قال ابن مسعود رضي الله عنه: <b>اطلب قلبك في ثلاثة مواطن: عند سماع القرآن، وفي مجالس الذكر، وفي أوقات الخلوة. فإن لم تجده، فسل الله أن يمنّ عليك بقلب، فإنه لا قلب لك!</b></p>
+<p>ونحن في خلوتنا ما يحضرنا إلا: فلان قال، وفلانة سوت! اجعليها محاسبة: تذكري نعم الله عليكِ، وذنوبكِ، ولحظة موتكِ. وبعضنا يشغّل القرآن، ويجلس يسولف ويضحك! أين أدب الاستماع؟</p>
+<h4>٥. الدعاء بالقلب الخاشع</h4>
+<p>من الذي يتفضل برقة القلب؟ الله! قال ﷺ: «إن قلوب بني آدم كلها بين إصبعين من أصابع الرحمن، كقلب واحد، يصرفه حيث يشاء» <i>رواه مسلم</i>. <b>فقسوة قلبكِ لن يذيبها إلا خالقه.</b> أكثري: اللهم ارزقني قلبًا خاشعًا، ولسانًا ذاكرًا.</p>
+<p class="qv"><span>﴿يَوۡمَ لَا يَنفَعُ مَالࣱ وَلَا بَنُونَ إِلَّا مَنۡ أَتَى ٱللَّهَ بِقَلۡبࣲ سَلِيمࣲ﴾</span><small>سورة الشعراء: ٨٨-٨٩</small></p>
+<h3>أنواع البكاء</h3>
+<p>ذكر العلماء أن البكاء أنواع:</p>
+<ul>
+<li>بكاء <b>الرحمة والرقة.</b></li>
+<li>بكاء <b>الخوف والخشية،</b> تسمعين آية عذاب فتدمع عينكِ.</li>
+<li>بكاء <b>المحبة والشوق</b> إلى الله.</li>
+<li>بكاء <b>الفرح والسرور،</b> بهداية الله وتوفيقه لكِ.</li>
+<li>بكاء <b>الجزع</b> من ورود المؤلم.</li>
+<li>بكاء <b>الحزن.</b> وما أجمله إذا كان ندمًا على ذنب!</li>
+<li>بكاء <b>الخور والضعف.</b></li>
+<li>بكاء <b>النفاق،</b> تدمع العين والقلب قاسٍ.</li>
+<li>البكاء <b>المستأجر،</b> كالنائحة تبيع عبرتها، وتبكي شجو غيرها!</li>
+<li>بكاء <b>الموافقة،</b> يرى الناس يبكون فيبكي معهم، ولا يدري لأي شيء!</li>
+</ul>
+<p>وقيل: <b>دمعة السرور باردة والقلب فرحان، ودمعة الحزن حارة والقلب حزين.</b> وبكاء الحزن على ما مضى، وبكاء الخوف مما يُستقبل.</p>
+<h3>كيف كانوا يبكون؟</h3>
+<h4>«حسبك»</h4>
+<p>قال ﷺ لابن مسعود: اقرأ عليّ القرآن. قال: أقرأ عليك وعليك أُنزل! قال: إني أحب أن أسمعه من غيري. فقرأ من سورة النساء حتى بلغ:</p>
+<p class="qv"><span>﴿فَكَيۡفَ إِذَا جِئۡنَا مِن كُلِّ أُمَّةِۭ بِشَهِيدࣲ وَجِئۡنَا بِكَ عَلَىٰ هَـٰٓؤُلَآءِ شَهِيدࣰا﴾</span><small>سورة النساء: ٤١</small></p>
+<p>فقال: «حسبك الآن». قال: <b>فالتفتّ إليه، فإذا عيناه تذرفان.</b> <i>متفق عليه</i>. ما بكى بصوت مرتفع، ولا علم الصحابي حتى نظر إلى وجهه ﷺ! وكان إذا صلى سُمع لصدره أزيز كأزيز المرجل من البكاء. <i>رواه أبو داود والنسائي</i>.</p>
+<h4>«إليكِ عني!»</h4>
+<p>ويُروى أن أبا بكر رضي الله عنه استسقى، فأُتي بماء وعسل. فلما قرّبه من فيه بكى حتى أبكى من حوله. فسألوه، فذكر أنه كان مع رسول الله ﷺ، فسمعه يقول: إليكِ عني! وليس معه أحد. فسأله، فقال: هذه الدنيا تمثلت لي، فقلت لها: إليكِ عني، فقالت: <b>إن نجوتَ مني فلن ينجو مني من بعدك!</b> قال أبو بكر: فخشيت من هذا فبكيت. <i>رواه الحاكم والبزار، وفي إسناده كلام</i>.</p>
+<p>والله ما نجونا منها!</p>
+<h4>«واسوء صباحاه!»</h4>
+<p>قالت فاطمة بنت عبد الملك: رأيت زوجي عمر بن عبد العزيز ليلة قائمًا يصلي، فأتى على هذه الآية:</p>
+<p class="qv"><span>﴿يَوۡمَ يَكُونُ ٱلنَّاسُ كَٱلۡفَرَاشِ ٱلۡمَبۡثُوثِ وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ ٱلۡمَنفُوشِ﴾</span><small>سورة القارعة: ٤-٥</small></p>
+<p>فصاح: واسوء صباحاه! وسقط يبكي حتى ظننت أن نفسه ستخرج! ثم أفاق، فجعل يجول في الدار ويقول: ويلي من يوم يكون الناس فيه كالفراش المبثوث! <b>فلم يزل كذلك حتى طلع الفجر.</b> كم مرة قرأنا هذه الآية وما نزلت لنا دمعة؟</p>
+<h4>جاء ليخفف عنه!</h4>
+<p>وبكى محمد بن المنكدر ليلة حتى فزع أهله، فدعوا صاحبه أبا حازم ليخفف عنه. فسأله، فقال: تلوت قول الله: ﴿وبدا لهم من الله ما لم يكونوا يحتسبون﴾. <b>فبكى أبو حازم معه!</b> فقال أهله: أتينا بك لتخفف عنه، فزدته!</p>
+<h4>قتيل الربيع</h4>
+<p>وكان الربيع بن خثيم يبكي بكاءً شديدًا. فقالت أمه: يا بني، لعلك قتلت قتيلًا؟ قال: نعم يا أماه. قالت: ومن هو؟ نذهب إلى أهله فيعفون عنك، والله لو علموا ما تلقى لرحموك! قال: <b>يا أماه، هي نفسي!</b> يقصد أنه قتلها بالذنوب.</p>
+<h3>الختام</h3>
+<p>فالبكاء الذي ينفعكِ ما كان لله وحده: خوفًا منه، أو شوقًا إليه، أو فرحًا بطاعته. وأفضله ما كان بينكِ وبينه.</p>
+<p>أسأل الله أن يغفر لي ولكنّ، وأن يرزقنا الخشوع، والبكاء من خشيته. وصلى الله وسلم على نبينا محمد. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</p>
+`,1279:`
+<p><i>نص منسّق من الدرس الصوتي.</i></p>
+<p>بسم الله الرحمن الرحيم. الحمد لله، والصلاة والسلام على سيدنا محمد وعلى آله وصحبه. أسأل الله أن ينفعني وإياكنّ أخواتي بهذا الدرس، ونحن في سلسلة لمحات في تربية البنات. ونهنئكنّ بانتهاء اختبارات أولادكنّ!</p>
+<h3>احذري رسالة «أنت»</h3>
+<p>إذا أخفق الولد أو البنت في الاختبار، ربما سمع منا المقارنات، والشتم: <b>أنت فاشل! أنت غبي! أنت ما تفهم!</b> وبعضهم يصفه بأسماء الحيوانات!</p>
+<p>حتى أنتِ الكبيرة، لو قال لكِ أحد: أنتِ إنسانة فاشلة، ستتأثرين. فكيف بالصغير؟ كلما صغر سنه زاد الأثر، <b>لأن الطفل ما يعرف نفسه إلا من خلال والديه.</b> هل هو ذكي؟ غبي؟ كريم؟ يعرفها منكِ أنتِ!</p>
+<h4>معادلة لا تختلف</h4>
+<p>ماذا تريد الأم التي تقول: أنت فاشل؟ تريده أن ينجح! والتي تقول: أنت غبي، تريده أن يصير ذكيًّا! لكن الرسالة السلبية نتيجتها سلبية، والإيجابية نتيجتها إيجابية. <b>هذه الرسائل تهدم ولا تبني.</b></p>
+<p>وبعض الأمهات تقول: أنا تعبت، أنا ذاكرت لك، أنا جبت لك المدرسين! وربما دعت على ولدها، أو ضربته، أو حرمته. وهذا لا ينبغي! <b>نشجعهم، ونحفزهم، ولو كان ضعيفًا.</b></p>
+<h4>لو قارنكِ زوجكِ!</h4>
+<p>والمقارنات والله تدمر! أنتِ التي تسمعينني، وربما تجاوزتِ الأربعين: لو قارن زوجكِ طبخكِ بطبخ جارتكِ، أو أمه، <b>ويا مصيبة لو قارنكِ بزوجته الثانية!</b> هل ستصيرين طباخة ماهرة؟ ولا بتكرهينه وتحقدين عليه؟</p>
+<p>فلنعامل أولادنا كما نحب أن يعاملنا الناس.</p>
+<h4>«الجايات أحسن يا حبيبي»</h4>
+<p>اللي صار صار! نتيجة نزلت، وما عاد ينفع فيها صراخ ولا ولولة. وكل شيء مقدّر، كتبه الله قبل أن يخلق السماوات والأرض بخمسين ألف سنة. فلا نخسر أبناءنا، ولا نخسّرهم ثقتهم بأنفسهم. <b>فمن الشباب من ضاقت به الدنيا بسبب كلام أهله، حتى فقدوه!</b> نسأل الله السلامة والعافية.</p>
+<p>قولي له: الجايات يا حبيبي أحسن، وندعو الله، وبإذن الله ربي ما راح يخذلنا. أعطيه أملًا!</p>
+<h3>عبوديتان: الشكر والدعاء</h3>
+<p>العلم والفهم والحفظ هبة من الله، وهذه عقيدة لازم تستقر في قلوبنا:</p>
+<ul>
+<li>﴿ففهمناها سليمان﴾، نبي، ولو لم يفهّمه الله لم يفهم!</li>
+<li>﴿ولا يحيطون بشيء من علمه إلا بما شاء﴾.</li>
+<li>والملائكة قالوا: ﴿سبحانك لا علم لنا إلا ما علمتنا﴾.</li>
+</ul>
+<h4>للمتفوق: عبودية الشكر</h4>
+<p>لا تغريه بنفسه: أنت صاروخ، أنت دافور! كأنه يفهم من عنده! قولي له: هذا رحمة من الله، فاشكره:</p>
+<p class="qv"><span>﴿وَإِذۡ تَأَذَّنَ رَبُّكُمۡ لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ وَلَئِن كَفَرۡتُمۡ إِنَّ عَذَابِي لَشَدِيدࣱ﴾</span><small>سورة إبراهيم: ٧</small></p>
+<p>ثم نجد الأم بعدها تولول: ابني كان الأول على المدرسة، وأصابته عين! وربما كانت عقوبة على كبره وشوفة نفسه، <b>وعلى أني أنا نفسي كنت مغرورة به!</b></p>
+<h4>للضعيف: عبودية الدعاء</h4>
+<p>فهّميه أن فلانًا ما جاب الفهم من عنده، الله هو الذي فهّمه. <b>فادعُ أنت، ونحن ندعو لك.</b> وكم من طالب كان ضعيفًا فدعا، ووصل!</p>
+<h3>المنارة الثانية: عقيدة أولادكِ</h3>
+<p>أصل التربية أن نغرس عبودية الله في قلوبهم. والمولود يولد على الفطرة، <b>فمهمتكِ أن تحافظي عليها، ولا تأتي بشيء يطمسها.</b></p>
+<p>ولكِ في هذا أجر الدلالة على الخير. قال ﷺ: «من دل على خير فله مثل أجر فاعله» <i>رواه مسلم</i>. فأولادكِ وأولادهم في ميزان حسناتكِ بإذن الله.</p>
+<h4>من يحفّظهم الفاتحة؟</h4>
+<p>بعض الأمهات تحرص ألا يحفّظ أولادها الفاتحة إلا هي، ولا يعلمهم الصلاة إلا هي! <b>لأنها تريد أن تأخذ أجرهم كلما قرؤوا وصلّوا إلى أن تلقى الله.</b></p>
+<p>وللأسف بعضهن أوكلن هذا كله إلى الدروس الخصوصية، وهن متفرغات! إن جئتِ بمعلمة فاجلسي معها على الأقل، وركزي أنتِ على كتاب الله والدين. والأخوات في بلاد غير المسلمين مسؤوليتهن أعظم.</p>
+<h4>لمن تركتِهم؟</h4>
+<p>وبعضنا تركهم للخدم والمربيات، ولرفقاء السوء، ولوسائل الإعلام! <b>وهذا الصغير كالعجينة، تشكلينه في يديكِ كما تريدين!</b> خذي اللباس مثالًا: كثير من بناتنا اليوم لباسهن يحتاج إلى لباس! فالتي بنتها لسه صغيرة، التعليم في الصغر كالنقش في الحجر.</p>
+<p>حتى لو ضلت الطريق، سترجع بإذن الله ما دمتِ تنصحينها وتدعين لها. لا تيأسي! ازرعي واسقي، <b>وسترين الثمرة ولو بعد زمان طويل، حتى لو جنيتِها في الآخرة.</b></p>
+<h3>جهاز في يد طفلكِ</h3>
+<p>قبل ثلاثين سنة، ما كان عندكِ إلا جيرانكِ والمدرسة والمسجد. أما الآن <b>فهذا الجهاز مستعد يوصل لولدكِ كل عقيدة باطلة!</b> ما صرنا نخاف على الأخلاق فقط، صرنا نخاف على العقيدة!</p>
+<p>في المجموعة الواحدة ألف وألفان وخمسة آلاف. تتوقعين كلهم على منهجنا؟ يصلكِ الغث والسمين، والحق والباطل. رسالة عن الاحتفال بالمولد، ورسالة عن ليلة النصف من شعبان ما عليها دليل! <b>فمو أي مجموعة تدخلين، ولا أي قناة، ولا أي أحد تتابعين.</b></p>
+<h4>«ليس على الحائض أن تفطر»!</h4>
+<p>اليوم أرسلت لي واحدة مقطعًا تسأل عن صحته. إيش فيه؟ رجل يقول: ما في دليل أن المرأة تفطر في رمضان إذا جاءها العذر! سبحان الله! أين ذهب حديث عائشة رضي الله عنها: <b>«كنا نؤمر بقضاء الصوم، ولا نؤمر بقضاء الصلاة»</b> <i>متفق عليه</i>؟</p>
+<p>معلومة كلنا نعرفها، وهذه البنت شكّت فيها! ولو ما سألت، يمكن راحت صامت! شخص يتكلم بلغتكِ، وباسم الدين! <b>فالمسألة خطيرة.</b></p>
+<h4>جلسة «إيش شفتم اليوم؟»</h4>
+<p>طبقن هذه الحركة! اجلسي مع أولادكِ من المغرب إلى العشاء مثلًا: إيش وصلكم اليوم من مقاطع؟ إيش المعلومة التي استغربتموها؟ كل واحد يجيب جواله ويوريكم.</p>
+<p>والله يمكن ما تخلصون إلا بعد العشاء! وستستمتعين بتهافتهم عليكِ. وأنتِ وظيفتكِ أن تصححي وتوجهي <b>بكل هدوء:</b> هذه ما تصلح لها، وهذا لا تتابعوه. لأنكِ لو راقبتِ الجوال ما ستعرفين كل شيء!</p>
+<h3>المنارة الثالثة: أنتِ في عبادة!</h3>
+<p>الأم والأب إذا أنفقوا، وسهروا، وتابعوا، وعلّموا، <b>بل حتى إذا أدخلوا السرور عليهم ومازحوهم، هم في عبادة إذا احتسبوا!</b></p>
+<p class="qv"><span>﴿قُلۡ إِنَّ صَلَاتِي وَنُسُكِي وَمَحۡيَايَ وَمَمَاتِي لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ﴾</span><small>سورة الأنعام: ١٦٢</small></p>
+<p>فلو نوينا بأكلنا ونومنا أن نتقوى على طاعة الله، لحُسبت لنا. تمسحين على رأس بنتكِ، تحتضنينها، <b>وأنتِ ناوية أن تعطيها الحنان حتى لا تبحث عنه خارج البيت،</b> تؤجرين عليها بإذن الله.</p>
+<h4>أعظم دينار</h4>
+<p>قال ﷺ: «دينار أنفقتَه في سبيل الله، ودينار أنفقتَه في رقبة، ودينار تصدقتَ به على مسكين، ودينار أنفقتَه على أهلك، <b>أعظمها أجرًا الذي أنفقتَه على أهلك»</b> <i>رواه مسلم</i>.</p>
+<p>فذكّري زوجكِ بالاحتساب! كثير من الأزواج ما يخلي شيئًا ناقصًا على بيته، وفاته أن يحتسب. قال ﷺ: «إذا أنفق الرجل على أهله نفقة <b>يحتسبها،</b> فهي له صدقة» <i>متفق عليه</i>. لاحظتِ السر؟ يحتسبها!</p>
+<h4>لروعة من العيال!</h4>
+<p>سأل رجل أحد المشايخ: عندي أربعة أطفال، وأريد أن أكتفي بهم وأتفرغ للعبادة. فقال له: <b>تربيتك لأبنائك التربية الصالحة عبادة!</b></p>
+<p>وكان في السلف رجل متفرغ للعبادة، فغبطه صاحب أولاد على ما هو فيه، فقال له: <b>لروعة منك بسبب العيال خير مما أنا فيه!</b></p>
+<p>يعني تحطين رأسكِ لتنامي، وقد أُنهكتِ تمامًا، فتسمعين شيئًا طاح، وصرخة ولد! فتقومين مفجوعة. هذه الروعة تؤجرين عليها. وهمّ الأب: من أين أنفق؟ يؤجر عليه.</p>
+<p>هذا الكلام لكل أم عندها ثلاثة أو أربعة أو خمسة، <b>نشف ريقها من كثر ما تنصح وتصلح بينهم.</b> لا تقولي: أشغلوني! وليس معناه أن نقصر في العبادة بحجة التربية، لكن سددي وقاربي، واحتسبي، فلا يضيع عند الله مثقال حبة.</p>
+<h3>المنارة الرابعة: الإخلاص في التربية</h3>
+<p>سمعت واحدة تقول أمام الجميع: سأربي أولادي وأهتم بدراستهم، <b>عشان الناس يعرفون أني أنا ربيت!</b> لا إله إلا الله! ينفعكِ شكرهم؟ يضركِ ذمهم؟ ربي لله، ومن ربّى لأجل الناس، من يضمن له أن الله يصلح أولاده؟</p>
+<h4>أم الدكتور!</h4>
+<p>وبعضهن تسهر على تعليمهم السنين الطوال، لا ليخدموا دينهم ومجتمعهم، <b>وإنما ليُقال: أم الدكتور، أم المهندس، أم الطيار!</b> وهذه والله هي الخسارة بعينها.</p>
+<p>وقد رأينا ثمرة ذلك! أذكر أيام الثانوي بعض الطالبات يرمين حتى الكتب الدينية في ساحة المدرسة بعد الاختبار! ما زلت أذكر كتاب التفسير مرميًّا في الحاوية! <b>إيش كانت النية التي ربّاها أهلها عليها؟ الشهادة!</b></p>
+<h4>اسأليهم الليلة</h4>
+<p>اجلسي مع أولادكِ بعد هذا الدرس واسأليهم: ما هدفكم من الدراسة؟ على طول ستسمعين: الشهادة والوظيفة. طيب يمكن ما تجي الوظيفة! ويمكن يموت قبلها، كم سمعنا بطالب مات في آخر يوم دراسي! <b>فماذا أخذ؟</b></p>
+<p>علّميهم الاحتساب. قال ﷺ: <b>«من سلك طريقًا يلتمس فيه علمًا، سهّل الله له به طريقًا إلى الجنة»</b> <i>رواه مسلم</i>. لو لم يكن إلا هذا الحديث لكفى! ولا بد أن تجدي بين المواد قرآنًا وتفسيرًا وعلمًا شرعيًّا، فأخلصوا فيه لله.</p>
+<h3>الختام</h3>
+<p>هذه النقطة يطول الحديث فيها، نؤجلها بإذن الله إلى الأسبوع القادم. أسأل الله أن ينفعنا بما سمعنا، وأن يصلح أولادنا وأولاد المسلمين، ويجعلنا ممن يستمعون القول فيتبعون أحسنه. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</p>
+`,1261:`
+<p><i>نص منسّق من الدرس الصوتي.</i></p>
+<p>الحمد لله رب العالمين، والصلاة والسلام على سيدنا محمد وعلى آله وصحبه. أسأل الله أن يكتب أجر حضوركنّ أخواتي، وأن يرفع قدركنّ، وينفع بكنّ الإسلام والمسلمين.</p>
+<p>كل أب وأم سددهم الله ووفقهم، يحرصون على تربية أولادهم عامة، وبناتهم خاصة، التربية التي تبرأ بها ذممهم عند الله. <b>وأول من يجني ثمرة التربية الصالحة هو نحن!</b> أسأل الله أن يصلح لي ولكنّ الذرية، ويجعلهم صالحين مصلحين.</p>
+<h3>كيف كانوا يستقبلون البنت؟</h3>
+<p>كان أهل الجاهلية يكرهون البنات:</p>
+<p class="qv"><span>﴿وَإِذَا بُشِّرَ أَحَدُهُم بِٱلۡأُنثَىٰ ظَلَّ وَجۡهُهُۥ مُسۡوَدࣰّا وَهُوَ كَظِيمࣱ يَتَوَٰرَىٰ مِنَ ٱلۡقَوۡمِ مِن سُوٓءِ مَا بُشِّرَ بِهِۦٓۚ أَيُمۡسِكُهُۥ عَلَىٰ هُونٍ أَمۡ يَدُسُّهُۥ فِي ٱلتُّرَابِۗ أَلَا سَآءَ مَا يَحۡكُمُونَ﴾</span><small>سورة النحل: ٥٨-٥٩</small></p>
+<p>حتى بعض الأمهات تكره أن تُرزق بأنثى! وهذا من الجهل، والاعتراض على قدر الله. فجاء الإسلام، <b>وركّز على البنت، وعلى ثواب تربيتها والإحسان إليها.</b></p>
+<h4>رفيقة النبي ﷺ</h4>
+<p>قال ﷺ: <b>«من عال جاريتين حتى تبلغا، جاء يوم القيامة أنا وهو» وضمّ أصابعه</b> <i>رواه مسلم</i>. يعني من قام على بنتين بالمؤونة والتربية، كان مع النبي ﷺ!</p>
+<p>قال ابن بطال رحمه الله: حق على من سمع هذا الحديث أن يعمل به، ليكون رفيق النبي ﷺ في الجنة، ولا منزلة في الآخرة أفضل من ذلك.</p>
+<h3>تمرة واحدة</h3>
+<p>تحكي عائشة رضي الله عنها: دخلت عليها امرأة ومعها ابنتان لها تسأل، فلم تجد عندها شيئًا <b>غير تمرة واحدة،</b> فأعطتها إياها، فقسمتها بين ابنتيها ولم تأكل منها، ثم قامت فخرجت. <i>متفق عليه</i>.</p>
+<p>يا الله! بيت النبي ﷺ ما فيه إلا تمرة! ونحن مطابخنا وثلاجاتنا مليانة، تكفي أسبوعًا وأسبوعين، <b>ومع ذلك نشتكي القلة!</b></p>
+<h4>عائشة تنسى نفسها</h4>
+<p>وتعرفن كرمها رضي الله عنها! جاءها يومًا بعد وفاة النبي ﷺ مال كثير، وكانت صائمة، فقسمته كله في حينه. فلما اقترب الإفطار قالت لجاريتها: هاتي فطوري. قالت: ما في شيء! لو تركتِ لنا ما نشتري به طعامًا! قالت: <b>لو ذكّرتِني لفعلت!</b></p>
+<p>نسيت أنها صائمة، ونسيت أن بيتها فاضٍ! هل فينا واحدة تنسى أن مطبخها ما فيه شيء؟ والله ما بتنسى! ولو جاءها مبلغ، أول شيء تفكر فيه بيتها ومؤونتها. لكن عائشة ما فكرت إلا فيما عند الله.</p>
+<h4>بركة التمرة</h4>
+<p>ترى التمرة الواحدة، إذا طرح الله فيها البركة، ممكن تكفيكِ اليوم كاملًا! كان أبو عبيدة رضي الله عنه يعطي كل واحد من جيشه تمرة، يمصها، ويجاهد عليها يومه.</p>
+<p>وجربي أنتِ: ما لكِ نفس تتسحرين؟ كُلي تمرة واشربي ماء، <b>ونيتكِ أن تنالي بركة السحور</b> التي أخبر بها ﷺ. والله تمشين يومكِ ما كأنكِ صائمة!</p>
+<h4>ستر من النار</h4>
+<p>فلما جاء النبي ﷺ أخبرته عائشة، فقال: <b>«من ابتُلي من هذه البنات بشيء، فأحسن إليهن، كنّ له سترًا من النار»</b> <i>متفق عليه</i>. وفي رواية: «إن الله قد أوجب لها بها الجنة، أو أعتقها بها من النار» <i>رواه مسلم</i>.</p>
+<p>ماذا فعلت هذه الأم؟ قسمت تمرة! <b>فتخيلي وأنتِ تطعمين بناتكِ، وتتوددين إليهن، وتربينهن!</b></p>
+<h4>لماذا قال: «ابتُلي»؟</h4>
+<p>قال النووي رحمه الله ما معناه: سمّاه ابتلاءً لأن الناس يكرهونهن في العادة. فالنبي ﷺ يخاطبهم بما هم عليه. <b>أما هو ﷺ فما كان يرى البنات ابتلاءً أبدًا!</b> وانظري كيف كان يقوم لفاطمة رضي الله عنها إذا دخلت، ويقبّلها.</p>
+<h3>من قال إن الإسلام ظلم المرأة؟</h3>
+<p>وعجيب أمر السفهاء الذين يدندنون أن الإسلام ظلم المرأة! <b>الإسلام هو الذي أخرجها من الظلم، وأبقى أصلًا على حياتها!</b> كانت تُدفن وهي حية، ولا ذنب لها إلا أنها وُلدت أنثى! ثم نزلت سورة باسم النساء، وسورة باسم مريم عليها السلام، وقال ﷺ: «استوصوا بالنساء خيرًا» <i>متفق عليه</i>.</p>
+<p>فالمفروض أننا نحن النساء أكثر من يعتز بهذا الدين. قبله ما كانت لنا قيمة!</p>
+<h4>للذكر مثل حظ الأنثيين</h4>
+<p>وقبل أن تتأثري بكلامهم عن الميراث، فكري: الأب مسؤول عنكِ، والأخ، والزوج، <b>وواجب عليهم في حالات كثيرة أن ينفقوا عليكِ.</b> إيش نبغى أكثر من كذا؟</p>
+<p>ولله المثل الأعلى، لو أن إنسانًا مهضوم الحقوق، جاء من احتواه وجعل له مكانة، فلما تمكّن تمرد عليه! <b>هذا حال بعض النساء مع دين الله.</b></p>
+<h3>جنة، بشرط</h3>
+<p>وتتوالى الأحاديث. قال ﷺ: «من كان له ثلاث بنات، أو ثلاث أخوات، أو ابنتان، أو أختان، فأحسن صحبتهن واتقى الله فيهن، فله الجنة» <i>رواه الترمذي</i>. وقال: «من كان له ثلاث بنات، فصبر عليهن، وأطعمهن، وسقاهن، وكساهن من جِدته، كنّ له حجابًا من النار يوم القيامة» <i>رواه ابن ماجه</i>.</p>
+<p>وجاء في الحديث أنهم سألوه عن الاثنتين، ثم عن الواحدة، فقال: وواحدة. <i>رواه أحمد</i>. <b>يعني حتى لو ما عندكِ إلا بنت واحدة!</b></p>
+<p>لكن ليس الإحسان أن تأكل وتلبس فقط! ما علّمها صلاة، ولا سترًا، ولا حشمة. هذا كمن يربي دابة ويتركها تسرح وتمرح في الأرض!</p>
+<h4>احترام المرأة المحتشمة</h4>
+<p>وقال ﷺ: «اللهم إني أحرّج حق الضعيفين: اليتيم والمرأة» <i>رواه ابن ماجه</i>. يشدد عليهم ألا يظلموهما.</p>
+<p>وكنا دائمًا نرى الناس في هذا البلد يقدمون المرأة في المحلات احترامًا لها. ومن تركت حجابها وحشمتها، قلّ من يقدمها. <b>من احترمت نفسها ودينها احترمها الناس.</b></p>
+<p>كنا مرة ننتظر طعامًا، والطابور طويل، ومعنا أخت حجابها ما شاء الله. فلما وقفت، قدّمها العمال على كل الرجال! وأخت أخرى سألت بائعًا كبيرًا في السن عن سعر عطر، فأعطاها إياه بنصف السعر، وفوقه هدية، وقال: <b>هذا لأجل حجابكِ.</b> تقول: والله شعرت بفخر وعز!</p>
+<h3>زينة، وأمانة</h3>
+<p class="qv"><span>﴿ٱلۡمَالُ وَٱلۡبَنُونَ زِينَةُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا﴾</span><small>سورة الكهف: ٤٦</small></p>
+<p>ما يعرف عظم هذه النعمة إلا من حُرم منها. لكنها أمانة سنُسأل عنها: هل حفظنا أم ضيعنا؟ <b>فزينة الذرية لا يكتمل جمالها إلا بالدين وحسن الخلق،</b> وإلا كانت وبالًا على الوالدين. انظري إلى الشقاء الذي يعيشه من ابتُلي بولد عاق، أو بنت لا يدري أين هي!</p>
+<p>قال ﷺ: «كلكم راعٍ، وكلكم مسؤول عن رعيته» <i>متفق عليه</i>. وقال سبحانه:</p>
+<p class="qv"><span>﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ قُوٓاْ أَنفُسَكُمۡ وَأَهۡلِيكُمۡ نَارࣰا وَقُودُهَا ٱلنَّاسُ وَٱلۡحِجَارَةُ﴾</span><small>سورة التحريم: ٦</small></p>
+<p>ومن أهمل تعليم ولده ما ينفعه، وتركه سدى، فقد أساء إليه غاية الإساءة. وأكثر الأولاد جاء فسادهم من إهمال الآباء والأمهات: أضاعوهم صغارًا، فلم ينتفعوا بأنفسهم، ولم ينفعوا آباءهم كبارًا. <b>عقّوهم في الصغر، فعقّوهم في الكبر!</b></p>
+<h3>الأنبياء يخافون على أولادهم</h3>
+<p>يعقوب عليه السلام، وقد اقترب أجله، يريد أن يطمئن على توحيد أولاده بعد موته:</p>
+<p class="qv"><span>﴿أَمۡ كُنتُمۡ شُهَدَآءَ إِذۡ حَضَرَ يَعۡقُوبَ ٱلۡمَوۡتُ إِذۡ قَالَ لِبَنِيهِ مَا تَعۡبُدُونَ مِنۢ بَعۡدِيۖ قَالُواْ نَعۡبُدُ إِلَٰهَكَ وَإِلَٰهَ ءَابَآئِكَ إِبۡرَٰهِـۧمَ وَإِسۡمَٰعِيلَ وَإِسۡحَٰقَ إِلَٰهࣰا وَٰحِدࣰا وَنَحۡنُ لَهُۥ مُسۡلِمُونَ﴾</span><small>سورة البقرة: ١٣٣</small></p>
+<p>وإبراهيم وإسماعيل عليهما السلام يدعوان: ﴿ربنا واجعلنا مسلمين لك ومن ذريتنا أمة مسلمة لك﴾. وعباد الرحمن يقولون:</p>
+<p class="qv"><span>﴿وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنࣲ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا﴾</span><small>سورة الفرقان: ٧٤</small></p>
+<p>أنبياء، ينزل عليهم الوحي، <b>ومع ذلك يخافون على أولادهم ويدعون لهم!</b> قال ابن كثير رحمه الله ما معناه: من تمام محبة الله أن يحب العبد أن يكون من صلبه من يعبد الله وحده لا شريك له.</p>
+<h4>أشد ما مرّ عليهم في السجن</h4>
+<p>ويُذكر أن الخليفة المنصور بعث إلى من في السجن من بني أمية: ما أشد ما مرّ بكم في هذا الحبس؟ فماذا تتوقعين أنهم قالوا؟ <b>ما فقدنا من تربية أبنائنا!</b></p>
+<p>كلنا محتاجات إلى منارات نستنير بها في هذا الأمر. نأخذ بعضها اليوم، ونكمل في الدروس القادمة.</p>
+<h3>المنارة الأولى: اشكري الله على ما وهبكِ</h3>
+<p>ذكرًا كان أو أنثى، فالإنسان لا يعلم أين الخير. قال ﷺ: «إن الله حرّم عليكم عقوق الأمهات، ووأد البنات، ومنعًا وهات» <i>متفق عليه</i>. وقال: <b>«لا تكرهوا البنات، فإنهن المؤنسات الغاليات»</b> <i>رواه أحمد</i>. يا قلبي عليهن!</p>
+<p>وكان عند ابن عمر رضي الله عنهما رجل له بنات، فتمنى موتهن! فغضب ابن عمر وقال: <b>أنت ترزقهن؟</b> <i>رواه البخاري في الأدب المفرد</i>.</p>
+<h4>الأنبياء آباء بنات</h4>
+<p class="qv"><span>﴿لِّلَّهِ مُلۡكُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ يَخۡلُقُ مَا يَشَآءُۚ يَهَبُ لِمَن يَشَآءُ إِنَٰثࣰا وَيَهَبُ لِمَن يَشَآءُ ٱلذُّكُورَ أَوۡ يُزَوِّجُهُمۡ ذُكۡرَانࣰا وَإِنَٰثࣰاۖ وَيَجۡعَلُ مَن يَشَآءُ عَقِيمًاۚ إِنَّهُۥ عَلِيمࣱ قَدِيرࣱ﴾</span><small>سورة الشورى: ٤٩-٥٠</small></p>
+<p>ومما قيل فيها: لوط عليه السلام لم يكن له إلا بنات، وإبراهيم عليه السلام كان له الذكور، ونبينا ﷺ وُلد له الصنفان، ويحيى عليه السلام لم يولد له.</p>
+<p>ولاحظتِ؟ <b>بدأ الله بذكر الإناث!</b> قال ابن القيم رحمه الله ما معناه: جبرًا لهن، لأجل استثقال الوالدين لمكانهن. انظري كيف يجبر القرآن القلوب المنكسرة!</p>
+<p>ورجل وُلد له سبع بنات، فكان كلما وُلدت له بنت دخل على الإمام أحمد، فيقول له: <b>يا أبا يوسف، الأنبياء آباء بنات!</b> قال: فكان يُذهب قوله همي.</p>
+<h4>العبرة بالبركة لا بالكثرة</h4>
+<p>قد يُرزق الواحد بأبناء كثير، وبنت واحدة، فلا يقوم بوالديه إلا هذه البنت! حدثتني أخت زارت دار المسنين، فوجدت امرأة كبيرة، أتى بها أحد أبنائها وتركها عند الباب وذهب. <b>عندها ستة عشر من الأبناء والبنات!</b> لا حول ولا قوة إلا بالله، ما طلع فيهم واحد بار!</p>
+<h4>ادعي وأنتِ راضية</h4>
+<p>وسمعت بأخت رزقها الله بالبنات، وما رضيت، وأصرّت على الولد. فلما رُزقت به <b>كان سبب شقائها!</b> والدعاء لا ينافي الرضا، ادعي بما تشائين، لكن لا يصاحب دعاءكِ تسخّط. ارضي بما كتب الله لكِ، واسأليه المزيد من فضله.</p>
+<h3>المنارة الثانية: اغرسي العبودية لله</h3>
+<p>أصل التربية إقامة عبودية الله في قلوبهم، وتعاهدها. قال ﷺ: <b>«كل مولود يولد على الفطرة، فأبواه يهوّدانه أو ينصّرانه أو يمجّسانه»</b> <i>متفق عليه</i>. فلا يحتاج إلا إلى رعاية، وأن تجنّبيه وسائل الانحراف.</p>
+<h4>حتى الستر فطرة</h4>
+<p>انظري إلى البنت الصغيرة إذا ألبستِها شيئًا قصيرًا، تقعد تشد ملابسها وتستر نفسها! <b>فمن الذي يعوّدها على التعري؟ الأم نفسها!</b></p>
+<h4>طفلكِ عجينة لينة</h4>
+<p>في صغره تشكلينه كما تريدين. وإذا كبر، ما عاد في يدكِ إلا التوجيه من بعيد لبعيد، ودعواتكِ. فاحرصي عليه من صغره، وبإذن الله تثمر هذه التربية <b>ولو بعد حين.</b></p>
+<p>وإذا اجتهدتِ وما كُتبت له الهداية، فلكِ في نوح عليه السلام أسوة حسنة. الهداية من الله، وأنتِ أديتِ ما عليكِ.</p>
+<p>فازرعي فيهم حب الله، وحب الرسول ﷺ، والافتخار بهذا الدين. وللبنات بالذات: <b>أن الإسلام كرّمكِ، ورفع قدركِ.</b></p>
+<h4>«أمي قالت لنا كذا»</h4>
+<p>ترى كل شيء زرعتِه ستجدين ثمرته! أولادي أحيانًا أسمعهم يقولون: أمي قالت لنا كذا ونحن صغار! فأمزح معهم: الحمد لله أنه لسه في ذاكرتكم شيء! صدقيني ما ينسون. ثم يربون أبناءهم عليها، وأبناؤهم أبناءهم، <b>ولكِ الأجر، لأنكِ أنتِ المعلم الأول.</b></p>
+<h4>لا تعلّميهم ما يغضب الله</h4>
+<p>ونحذر كذلك من أن نعلمهم السب، واللعن، والهمز واللمز. وبعضهن تعلمهم التجسس! روح المجلس شوف أبوك إيش يقول لأعمامك! وبعضهن تربي بنتها من نعومة أظفارها على التهاون في الستر.</p>
+<p>بنت حافظة لكتاب الله، ملتزمة بسترها، شكت لي: أم صديقتها ذهبت إلى المدرسة وطلبت أن يفرقوا بينهما، <b>خافت أن تصير بنتها محتشمة مثلها!</b> وأخرى تشتري لها أمها العباءة المزركشة وتقول: اتركي عنكِ عباءة العجائز! نسأل الله السلامة والعافية.</p>
+<h3>الختام</h3>
+<p>هذه النقطة ما أشبعتها، نكملها بإذن الله في الدرس القادم. أسأل الله أن ينفعني وإياكنّ بما سمعنا، وأن يصلح لنا نياتنا وذرياتنا، إنه ولي ذلك والقادر عليه. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</p>
+`,1207:`
+<p><i>نص منسّق من الدرس الصوتي.</i></p>
+<p>بسم الله الرحمن الرحيم. الحمد لله رب العالمين، والصلاة والسلام على سيدنا محمد وعلى آله وصحبه. أخواتي، هذا هو الدرس الثاني من حظوظ النفس.</p>
+<h3>كلمة عن الانشغال</h3>
+<p>ذكرنا أن من حظوظ النفس ذم النفس، ليراه الناس متواضعًا. ومنها كذلك <b>الكلام الكثير عن الانشغال:</b> أنا مشغولة بطلب العلم، بالتدريس، بأعمال الخير!</p>
+<p>حتى ربما تعتذر عن الواجبات بسببه! عن زيارة رحم، أو تُطلب منها خدمة فتعتذر: مشغولة بالحفظ، ما عندي وقت أساسًا! <b>فهذا مدخل من مداخل الشيطان.</b></p>
+<h3>العُجب</h3>
+<p>ومنها العجب بالنفس وأعمالها وتفانيها: قدّمتُ وقدّمت! وربما شكت أنها لم تنم، حزنًا على مآسي المسلمين. حتى لو كانت صادقة، <b>قد يكون مدخلًا إلى العجب.</b></p>
+<p>قال مسروق: كفى بالمرء علمًا أن يخشى الله، وكفى بالمرء جهلًا أن يعجب بعمله.</p>
+<h4>«يا أرض انهدي!»</h4>
+<p>والعجب حتى في غير العبادات محرم! قال ﷺ: <b>«بينما رجل يتبختر في حلّة، قد أعجبته نفسه، خسف الله به الأرض، فهو يتجلجل فيها إلى يوم القيامة»</b> <i>متفق عليه</i>.</p>
+<p>ما أكثر المعجبات بأنفسهن! إذا لبست وكشخت <b>كأنها تقول: يا أرض انهدي ما عليكِ قدّي!</b> تتبختر في قصور الأفراح، كأن ما خلق الله مثلها.</p>
+<p>يعجب الإنسان بشكله، وماله، وبيته، وأولاده، حتى يصل إلى التكبر وشوفة النفس، ويظن أن لا أحد أفضل منه. وهذه مصيبة المصائب!</p>
+<h3>«إنما أوتيته على علم عندي»</h3>
+<p>ومن العجب أن أنسب النعمة إلى نفسي، كما قال قارون:</p>
+<p class="qv"><span>﴿قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلۡمٍ عِندِيٓ﴾</span><small>سورة القصص: ٧٨</small></p>
+<p>تكون أم قد منّ الله عليها بتفوق أبنائها، فتنسب الفضل لنفسها: أنا سهرت، أنا تعبت، أنا جبت لهم المدرسين! وتنسى أن هناك في الطرف الآخر <b>من بذلت أكثر منها، وسهرت أكثر منها، ولم يوفق الله أبناءها.</b></p>
+<p>كم من طالبة سهرت الليل كله تذاكر، ثم لم توفَّق! وأخرى ذاكرت أقل، فركزت على مسائل، فقدّر الله أن تأتيها هي نفسها في الاختبار! <b>ففي النهاية الله هو المفهّم، وهو الموفّق.</b></p>
+<h4>«أنت صاروخ!»</h4>
+<p>وبعض الأمهات يغررن الابن بنفسه: أنت ذكي، أنت صاروخ! حتى يتولد عنده العجب والكبر، فيتكبر على زملائه، ويعاير من هو أقل منه.</p>
+<p>ثم بعد فترة يضعف حفظه، أو يصيبه بلاء. فتصيح الأم في كل مجلس: ابني أصابته عين! <b>وقد تكون أحيانًا عقوبة،</b> لأننا ما حمدنا الله على نعمة الفهم والتوفيق، وأرجعنا هذا كله إلى أنفسنا.</p>
+<h4>﴿ففهمناها سليمان﴾</h4>
+<p>إذا وجدتِ ابنكِ متفوقًا، ذكّريه دائمًا أن يشكر الله، وأن المعلم هو الله:</p>
+<ul>
+<li>﴿وعلمناه صنعة لبوس لكم﴾، <b>من الذي علّم داود؟ الله.</b></li>
+<li>﴿ففهمناها سليمان﴾، <b>من الذي فهّم سليمان؟ الله.</b></li>
+<li>والملائكة قالت:</li>
+</ul>
+<p class="qv"><span>﴿قَالُواْ سُبۡحَٰنَكَ لَا عِلۡمَ لَنَآ إِلَّا مَا عَلَّمۡتَنَآۖ إِنَّكَ أَنتَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ﴾</span><small>سورة البقرة: ٣٢</small></p>
+<h4>لما يمسح الله ذاكرتكِ</h4>
+<p>كم مرة ذاكرتِ وحفظتِ الكتاب كاملًا، ثم جلستِ على طاولة الاختبار <b>كأنكِ فقدتِ ذاكرتكِ!</b> تفتشين فيها كأنها ممسوحة! فتبدئين تسبحين، وتحوقلين، وتستغفرين، حتى يفتح الله عليكِ.</p>
+<p>هذه اللحظات درس من الله، حتى نعلم أنه هو الذي يحفظ علينا ما علّمنا. فعلّمي ابنكِ أن يشكر، ثم يتواضع لعباد الله:</p>
+<p class="qv"><span>﴿وَإِذۡ تَأَذَّنَ رَبُّكُمۡ لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ وَلَئِن كَفَرۡتُمۡ إِنَّ عَذَابِي لَشَدِيدࣱ﴾</span><small>سورة إبراهيم: ٧</small></p>
+<h3>والابن الذي ما يفهم؟</h3>
+<p>وقد يكون من أبنائكِ من هو ضد ذلك: ما يحفظ، وما هو راضٍ يفهم! فلا نقارنه بإخوانه وأقاربه: شوف فلان أحسن منك! <b>لا، وإنما نرشده أن يمد يديه إلى الله.</b></p>
+<p>ما دامت عندي عقيدة أن لا علم لي إلا ما علمني الله، فأقول له: يا حبيبي حافظ على صلاتك، وابتهل، ففلان ما حفظ إلا لأن الله حفّظه، وما فهم إلا لأن الله فهّمه. هذه هبات وعطايا، <b>فعلّميهم أن يستمطروها بكثرة الاستغفار والدعاء.</b></p>
+<p>وكم من ابن خافت عليه أمه في بداية دراسته، وقالت: ما أظنه يكمل! ثم دعت له، وسألت الله أن يفتح عليه، <b>ففتح الله عليه، وربما صار أفضل من إخوانه المتميزين!</b></p>
+<p>فمهما كانت النعم عندكِ، إياكِ أن تقولي: هذا من عندي. قولي: هذا من فضل الله. كلما شكرنا الله زادنا.</p>
+<h3>أخطر العجب: بالعبادة</h3>
+<p>أما العجب بالعبادة، <b>فهذه والله المهلكة، لأنه يفسد العمل مهما كان!</b> وثلاثة أمور إذا استحضرتِها كانت لكِ حصنًا منه بإذن الله.</p>
+<h3>الأول: تذكري نعم الله عليكِ</h3>
+<p>هل عبادتكِ هذه تؤدي شكر نعمة واحدة؟ كلنا مرّ علينا ذلك الأثر، أن رجلًا عبد الله خمسمئة عام، فقال الله: أدخلوا عبدي الجنة برحمتي. فقال: يا رب، بل بعملي! فوُزن عمله بنعمة البصر، <b>فما عدلها!</b></p>
+<h4>نعمة الإسلام والسنة</h4>
+<p>ما جعلنا الله من عبدة الفئران، ولا الحجر، ولا الشجر. ثم جعلكِ من أهل السنة، كلما جاءتكِ بدعة رددتِها. وانظري كم أحيا المبتدعة في شهر رجب من البدع! <b>ما الذي فضّلكِ عليهم؟</b> أليس هذا فضلًا من الله؟</p>
+<h4>نعمة العقل</h4>
+<p>كم مجنون رأيتِه في الشارع يتخبط! من الذي فضّلكِ بعقلكِ، وجعلكِ تدركين الصح من الخطأ؟</p>
+<p>والبصر، والسمع، والكلام، والأمن، والزوج، والأبناء، والبيت. قال ﷺ: «من أصبح منكم آمنًا في سربه، معافى في جسده، عنده قوت يومه، فكأنما حيزت له الدنيا» <i>رواه الترمذي</i>. <b>كلنا عندنا هذه الثلاث، وغيرها الكثير!</b></p>
+<h4>«ارسمي وجه أمكِ»</h4>
+<p>ذهبت مرة إلى دار لبنات لا يعرفن أهلهن، فحدثتني مشرفتهن عن معاناتهن. تقول: يجتمعن كل ليلة، وتقول الواحدة للأخرى: <b>تخيلي وجه أمكِ وارسميه!</b></p>
+<p>ضعي نفسكِ في هذا المكان ثواني فقط: كل العالم غريب عليكِ، لا تعرفين أمًّا، ولا أبًا، ولا أخًا، ولا خالًا! شعور مرير. وطلبت إحداهن أن تذهب إلى مكان عام، تقول: أريد أن أفتش عن أمي، <b>أنا متأكدة أني أشبهها!</b></p>
+<p>هل حمدنا الله أننا نعرف من نحن؟</p>
+<h4>والله ما حمدنا عليها</h4>
+<p>وأخت كفيفة تقول: أصعب موقف عندي إذا أردت أن أعرف هل طهرت من عذري، <b>أضطر أن أسأل أحدًا في البيت ينظر لي!</b> هل حمدتِ الله أنكِ تعرفين حالكِ بنفسكِ، ولا تحتاجين إلى أحد؟</p>
+<p>ونعمة اللعاب، الذي ربما يزعجنا! حدّث أحد الأطباء عن مريض جفّ لعابه، فصار فمه يتصبب دمًا، ولا يستطيع البلع. وأنا مرت بي فترة في المستشفى، سببت لي العلاجات جفافًا، <b>فأصحى من النوم والله ما أستطيع أن أحرك لساني حتى أشرب الماء!</b></p>
+<p class="qv"><span>﴿وَفِيٓ أَنفُسِكُمۡۚ أَفَلَا تُبۡصِرُونَ﴾</span><small>سورة الذاريات: ٢١</small></p>
+<h3>الثاني: تذكري عظمة الله</h3>
+<p>هذا العظيم الجليل، الذي لا يعجزه شيء في الأرض ولا في السماء، <b>هل حقه علينا فقط هذه العبادة؟</b> لا والله، بل هي أقل بكثير مما يستحقه.</p>
+<p>الملائكة يعبدون الله منذ خلقهم. قال ﷺ ما معناه: أطّت السماء وحُقّ لها أن تئطّ، يعني خرج لها صوت من الثقل، ما فيها موضع أربع أصابع إلا وملك واضع جبهته ساجدًا لله. <i>رواه الترمذي</i>. ومع هذا جاء أنهم يقولون يوم القيامة: <b>سبحانك ما عبدناك حق عبادتك!</b> <i>رواه الحاكم</i>.</p>
+<h4>الستون سنة</h4>
+<p>ويُذكر أن امرأة في زمن موسى عليه السلام قيل لها: ستأتي أمة أعمارها بين الستين والسبعين. فقالت: لو عشتُ في ذلك الزمان لجعلتها في ركعة! ونحن، هذه الستون والسبعون نقضي أغلبها في اللهو، والنوم، والمجالس، والأسواق!</p>
+<h4>ركعتان، وأعجب بهما!</h4>
+<p>تركع ركعتين، ما تدري كم كُتب لها منها! كلها خيالات: راحت السوق ورجعت، وتهاوشت مع زوجها وانتهت، وطبخت وخلصت، وقابلت فلانة! <b>من منا لا توسوس في صلاتها؟</b> ثم فوق هذا أعجب بها؟</p>
+<h3>الثالث: انظري إلى ذنوبكِ</h3>
+<p>العجب داء فتاك، يذهب بأجركِ. فإذا أعجبتِ بعملكِ فتذكري أن عندكِ من الذنوب ما لا يعلمه إلا الله، وربما ذنب تحسبينه هينًا وهو عند الله عظيم!</p>
+<p>كان السلف يستعظمون الذنوب، يراها أحدهم كالجبل يوشك أن يقع عليه، وغيرهم <b>يراها كذبابة مرت على وجهه فهشّها بيده.</b> فلا تنظري إلى صغر المعصية، وانظري إلى عظم من عصيتِه!</p>
+<h4>المفلس</h4>
+<p>سأل ﷺ أصحابه: «أتدرون ما المفلس؟» قالوا: المفلس فينا من لا درهم له ولا متاع. فأخبرهم أنه الذي يأتي يوم القيامة بصلاة وصيام وزكاة، وقد شتم هذا، وقذف هذا، وأكل مال هذا، فيُعطى هذا من حسناته وهذا من حسناته، <b>فإن فنيت حسناته أُخذ من خطاياهم فطُرحت عليه، ثم طُرح في النار.</b> <i>رواه مسلم</i>.</p>
+<p>وأنا معجبة بركعتين! أو أقول: فلانة ما تصلي، وأنا أصلي! هذه نعمة تحمدين الله عليها. <b>فرق بين أن تسركِ حسنتكِ، وبين أن تمنّي على الله بها!</b></p>
+<h4>عتبت على ربها!</h4>
+<p>واحدة من الأخوات ذهبت إلى العمرة، ثم سقطت بعدها وانكسرت رجلها. فجلست كأنها، أستغفر الله، تعتب على الله: أنا ذهبت إلى العمرة وتعبت! <b>طيب ما الذي يضمن لكِ أن عمرتكِ قُبلت؟</b></p>
+<h4>«إنه لنؤوم»</h4>
+<p>كان مع أبي بكر وعمر رضي الله عنهما في سفر رجل يخدمهما، فنام ولم يهيئ لهما طعامًا، فقالا: إنه لنؤوم! ثم أرسلاه إلى رسول الله ﷺ يطلب لهما إدامًا، فقال ما معناه: أخبرهما أنهما قد ائتدما! ففزعا وجاءا إليه: يا رسول الله، بمَ ائتدمنا؟ فقال: <b>«بلحم أخيكما، والذي نفسي بيده إني لأرى لحمه بين أنيابكما!»</b> <i>صححه الألباني</i>.</p>
+<p>ماذا قالا؟ إنه لنؤوم، فقط! فالمؤمن يظل بين الخوف والرجاء، خائفًا من ذنوبه، مؤملًا في رحمة الله.</p>
+<h3>الخلاصة</h3>
+<p>ثلاث تدفعين بها العجب بحول الله:</p>
+<ul>
+<li><b>تذكري نعم الله عليكِ.</b></li>
+<li><b>تذكري عظمة الله.</b></li>
+<li><b>تذكري ذنوبكِ.</b></li>
+</ul>
+<p>أسأل الله أن يجعلني وإياكنّ ممن طال عمره وحسن عمله، وأن يختم لنا بخير. قد قلت ما قلت، إن أصبت فمن الله، وإن أخطأت فمن نفسي والشيطان، فأستغفر الله وأتوب إليه. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.</p>
+`,1157:`
+<p><i>نص منسّق من الدرس الصوتي.</i></p>
+<p>الحمد لله رب العالمين، والصلاة والسلام على أشرف الأنبياء والمرسلين، نبينا محمد وعلى آله وصحبه أجمعين. أما بعد أخواتي، فتربية النفس وتزكيتها من أهم الأمور، وفي نفس الوقت غفل عنها كثير من الناس.</p>
+<p>حظوظ النفس كثيرة، <b>والشيطان بالمرصاد لكل عمل صالح يريد أن يفسده على صاحبه.</b> فقد يقع الإنسان في الرياء، والسمعة، والعجب، والمباهاة، ظلمات بعضها فوق بعض، نسأل الله السلامة والعافية. وحتى نقتل هذه الحظوظ التي تفسد أعمالنا وتذهب أجورنا، لا بد من الإخلاص، <b>وأن نسأل الله في كل سجدة أن يرزقنا إياه.</b></p>
+<h3>الإخلاص حقيقة الدين</h3>
+<p class="qv"><span>﴿وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ﴾</span><small>سورة البينة: ٥</small></p>
+<p class="qv"><span>﴿ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلࣰاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ﴾</span><small>سورة الملك: ٢</small></p>
+<p>قال الفضيل بن عياض رحمه الله: أحسن عملًا، أي أخلصه وأصوبه. وقال ﷺ: <b>«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»</b> <i>متفق عليه</i>. وقال: «ما ذئبان جائعان أُرسلا في غنم بأفسد لها من حرص المرء على المال والشرف لدينه» <i>رواه الترمذي</i>.</p>
+<p><b>فالعبرة ليست بكثرة العمل، وإنما بما كان خالصًا لله منه.</b> نعمل الكثير، ولا نعلم أي حسنة تدخلنا الجنة، ولا نعلم ماذا قبل الله منا!</p>
+<h4>لو أعلم أن الله تقبل مني!</h4>
+<p>تصدق عبد الله بن عمر رضي الله عنهما يومًا، فقال له ولده: تقبل الله منك يا أبي. فقال ما معناه: <b>لو أعلم أن الله تقبل مني حسنة واحدة، ما كان غائب أحب إليّ من الموت!</b> لأن الله إنما يتقبل من المتقين.</p>
+<h4>أول من تُسعّر بهم النار</h4>
+<p>كلنا نعرف الحديث: حافظ القرآن ومعلم الخير، والمجاهد، ومن يبذل المال. يُسأل كل واحد منهم ماذا فعل، فيقول: فعلت فيك كذا، فيُقال له: كذبت، <b>إنما فعلت ليُقال: عالم، ليُقال: شجاع، ليُقال: جواد، فقد قيل!</b> <i>أصله في صحيح مسلم</i>.</p>
+<p>أعمال عظيمة، لكن خالطتها النية الباطلة فأفسدتها.</p>
+<h4>حتى العلم</h4>
+<p>قال ﷺ: «من تعلّم علمًا مما يُبتغى به وجه الله عز وجل، لا يتعلمه إلا ليصيب به عرضًا من الدنيا، لم يجد عَرْف الجنة يوم القيامة» <i>رواه أبو داود</i>. يعني ما يجد ريحها!</p>
+<h3>الصحابة خافوا على أنفسهم</h3>
+<p>كان أبو بكر رضي الله عنه يدعو: اللهم إني أسألك عملًا صالحًا لك خالصًا، ولا تجعل لأحد من خلقك فيه نصيبًا.</p>
+<p>وحنظلة رضي الله عنه خشي على نفسه، <b>ليس الرياء فقط، بل النفاق!</b> كان إذا جلس عند رسول الله ﷺ خشع، فإذا رجع إلى أهله لم يجد ذلك الخشوع. فذهب إليه وقال: نافق حنظلة يا رسول الله! قال: «وما ذاك؟» فأخبره. فقال ﷺ ما معناه: لو أنكم تدومون على ما تكونون عندي لصافحتكم الملائكة على فرشكم وفي طرقكم، ولكن يا حنظلة ساعة وساعة. <i>رواه مسلم</i>.</p>
+<h4>ساعة وساعة، لكن كيف؟</h4>
+<p>ليس معناها ما يفهمه بعض الناس: ساعة لربك وساعة لقلبك! <b>حتى الساعة الثانية، التي تقضينها في أمور دنياكِ، تتقربين بها إلى الله.</b> إذا أخلصنا في العادات تحولت إلى عبادات: أكلنا، وشربنا، ونومنا، وخروجنا.</p>
+<p><b>مجرد فنجان القهوة!</b> إذا شربتِه في رمضان، لا لأنكِ تحبين القهوة، بل لتتقوي به على القيام وتحري ليلة القدر، صار عبادة.</p>
+<h3>الحظ الأول: محبة المدح والثناء</h3>
+<p>بعض الناس يطل برأسه، وترتفع هامته، إذا سمع صوت مادح! ابتلوا بمحبة من يمدحهم، ويمدح طاعاتهم. وهذه والله هي المهلكة.</p>
+<h4>«ما أجمل الطواف البارحة!»</h4>
+<p>قال الحسين بن زياد ما معناه: لا يترك الشيطان الإنسان حتى يحتال له بكل وجه، <b>فيستخرج منه ما يخبر به عن عمله.</b></p>
+<p>يعني حتى لو كنتِ تريدين إخفاء العمل، يزن عليكِ ويزن، إلى أن تقولي كلمة! كنتِ في الحرم وطفتِ كثيرًا، فتقولين: يا الله ما أجمل الطواف البارحة! وكنتِ صائمة، فتقولين: ما أصعب الاستيقاظ للسحور! أو: الصوم سهل، والأيام قصيرة، نصوم وما نحس! <b>الشيطان ذكي، يستطيع أن يستخرج منكِ ما يفسد عملكِ.</b></p>
+<h4>من ديوان السر إلى ديوان الرياء</h4>
+<p>قال بعض أهل العلم: العمل بينكِ وبين الله يُكتب في ديوان السر. فإذا أخبرتِ به خرج إلى ديوان العلانية. ثم لا يزال الشيطان بكِ حتى تخبري به مرة أخرى، <b>فربما دخل قلبكِ العجب، فنُقل إلى الرياء!</b></p>
+<h4>عمل الخلوات</h4>
+<p>ما في أجمل من أعمال الخلوات! بل وضعنا في خلواتنا هو الذي قد يغلب علينا حين الممات. ومن كان أمام الناس العابد الزاهد، ومن داخله يعلم الله به، ففيه حديث تقشعر له الأبدان. قال ﷺ ما معناه: لأعلمن أقوامًا من أمتي يأتون يوم القيامة بحسنات أمثال جبال تهامة بيضًا، فيجعلها الله هباءً منثورًا! قال ثوبان رضي الله عنه: صفهم لنا، جلّهم لنا، ألا نكون منهم ونحن لا نعلم. قال: أما إنهم إخوانكم ومن جلدتكم، ويأخذون من الليل كما تأخذون، <b>ولكنهم أقوام إذا خلوا بمحارم الله انتهكوها.</b> <i>رواه ابن ماجه</i>.</p>
+<p>وليس معنى هذا من يقع في معصية مرة أو مرتين، أو تغلبه نفسه في هفوة. لا، هؤلاء <b>هذا ديدنهم،</b> مجرد ما يقفل على نفسه بابه بارز الله بالمعاصي، كأن الله أهون الناظرين إليه!</p>
+<h4>صيد في متناول اليد</h4>
+<p>ابتلى الله الصحابة وهم مُحرمون بالصيد، وهم جياع! يمد أحدهم يده فيصيد، ويطلق رمحه فيصيد. لماذا؟</p>
+<p class="qv"><span>﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَيَبۡلُوَنَّكُمُ ٱللَّهُ بِشَيۡءࣲ مِّنَ ٱلصَّيۡدِ تَنَالُهُۥٓ أَيۡدِيكُمۡ وَرِمَاحُكُمۡ لِيَعۡلَمَ ٱللَّهُ مَن يَخَافُهُۥ بِٱلۡغَيۡبِۚ فَمَنِ ٱعۡتَدَىٰ بَعۡدَ ذَٰلِكَ فَلَهُۥ عَذَابٌ أَلِيمࣱ﴾</span><small>سورة المائدة: ٩٤</small></p>
+<p>ليعلم الله من يخافه بالغيب! والآن نحن في امتحان أعظم: كل شيء أمامكِ، <b>مجرد ما تفتحين جوالكِ!</b> والمعاصي في متناول الجميع، وفي سر لا يعلم به إلا علام الغيوب. فإذا ما راقبتِ نفسكِ، وما جعلتِ الله عليكِ رقيبًا، هلكتِ.</p>
+<h4>الميزان: يمدحون أو يذمون</h4>
+<p>إن كنتِ حسنة الصوت أو الحديث، قالوا: ما أحسن حديثها! فتنتفخين، تحسين بنشوة. وإن لم تحسني حزنتِ!</p>
+<p>وفرق بين حزن وحزن: <b>تحزنين لأنكِ ما قدمتِ العمل كما ينبغي لله؟ أم تحزنين لأنهم ما مدحوكِ؟</b> إذا وصلتِ إلى مرحلة لا يؤثر فيكِ مدحهم ولا ذمهم، فهذا هو الإخلاص بإذن الله.</p>
+<h3>الحظ الثاني: كثرة الحديث عن الأعمال</h3>
+<p>يا الله كم تعبت! الحلقات كثيرة، الدروس كثيرة، أنا ما عندي وقت! وظاهرها محبة الدين وبث الحماس، <b>وقد تكون في قرارة النفس إبراز العمل، وكسب ثناء الناس.</b> وأحيانًا تحصل منا ولا ننتبه، ونياتنا طيبة.</p>
+<p>مثل ما تكتمين سيئاتكِ، اكتمي حسناتكِ! إذا عملتِ سيئة ما تخبرين الناس بها، فكذلك إذا عملتِ خيرًا.</p>
+<h4>أحثهم من غير أن أخبرهم</h4>
+<p>ويأتيكِ إبليس فيقول: قولي لهم إنكِ صائمة، عشان تحفزينهم! طيب فيه طرق أخرى. أحثهم على الصيام وعلى الصدقة، <b>بطريقة ما يعرفون منها هل قمت أنا بهذا العمل أم لم أقم به.</b></p>
+<h4>أخفى من دبيب النمل</h4>
+<p>قال ﷺ: «الشرك في أمتي أخفى من دبيب النمل على الصفا» <i>صححه الألباني</i>. صخرة ملساء تدب عليها نملة، هل تسمعين صوتها؟ مستحيل! <b>والرياء أخفى فينا منها!</b></p>
+<p>فاجعليها من دعائكِ دائمًا: <b>اللهم إني أعوذ بك أن أشرك بك وأنا أعلم، وأستغفرك لما لا أعلم.</b> اللهم إني أسألك الإخلاص في القول والعمل.</p>
+<p>وقبل أن تتكلمي عن قيام أو صدقة أو دعوة، حاسبي نفسكِ: أنا إيش أبغى بالضبط؟ كان أحدهم يراقب نيته حتى يقول: ماذا أردتُ بأكلتي؟ ماذا أردتُ بكلمتي؟ قال القرطبي رحمه الله ما معناه: <b>حقيقة الرياء طلب ما في الدنيا بالعبادة، وأصله طلب المنزلة في قلوب الناس.</b></p>
+<h3>الحظ الثالث: نسبة عمل الجماعة إلى النفس</h3>
+<p>عمل أنجزته ثلاث أو أربع أخوات، فتأتي واحدة وتتحدث كأنها وحدها: أنا تعبت، أنا سويت، أنا اقترحت، أنا قلت لهم! <b>طيب ما كان معكِ أحد؟ وين راحوا هؤلاء؟</b></p>
+<p>ممكن تقولين: الأخوات سوّوا كذا، وواحدة قالت كذا. ما يلزم أن تنسبي الأمر إلى نفسكِ. ومن سرق فكرة غيره في الوظيفة ونسبها لنفسه، فهذا ظلم لا يجوز، <b>وفي أمور الدين أشد، لأنها تفسد العمل.</b></p>
+<h4>في الجمعيات</h4>
+<p>بعضهم والله متطوعون أصلًا! ومع ذلك يدخل الشيطان بينهم: فلانة مُدحت، وفلانة بُجّلت. فيفسد عملهم، <b>ويفسد قلوبهم، وعلاقاتهم،</b> ويزرع الحسد. والتي مُدحت ورُفعت أكثر من حقها، هذه فتنة لها وابتلاء!</p>
+<p>وقد يستمر به هذا المسلسل حتى ينسب إلى نفسه أعمالًا لم يقم بها!</p>
+<p class="qv"><span>﴿لَا تَحۡسَبَنَّ ٱلَّذِينَ يَفۡرَحُونَ بِمَآ أَتَواْ وَّيُحِبُّونَ أَن يُحۡمَدُواْ بِمَا لَمۡ يَفۡعَلُواْ فَلَا تَحۡسَبَنَّهُم بِمَفَازَةࣲ مِّنَ ٱلۡعَذَابِۖ وَلَهُمۡ عَذَابٌ أَلِيمࣱ﴾</span><small>سورة آل عمران: ١٨٨</small></p>
+<p>فلا تجذبي الأنظار إليكِ. ركزي على عملكِ وأخلصي لله، <b>وثقي أن الله سيرفعكِ، ويوفقكِ، ويفتح لكِ أبوابًا ما كنتِ تحلمين بها.</b></p>
+<h3>الحظ الرابع: ذم النفس!</h3>
+<p>انظري كيف يصل إليكِ! ما قدر من باب المدح، فيأتيكِ من باب الذم. تقعد تذم نفسها: احنا ما عندنا شيء، احنا مقصرين، احنا ما سوينا شيء! <b>يريد أن يرى الناس أنه متواضع، فيرتفع عندهم، وتنطلق الألسنة: ما أزهده! ما أنبله!</b></p>
+<p>طيب اسكتي! لا تمدحي نفسكِ ولا تذميها. إن كنتِ مجتهدة فالله يعلم، وإن كنتِ مقصرة فالله يعلم. السكوت في مثل هذه المواقف مطلب.</p>
+<h3>الحظ الخامس: «ما عندي وقت»</h3>
+<p>كثرة الحديث عمن يلجؤون إليه، ويسألونه، ويدخلون عليه ويخرجون: ما خلّوا لي وقتًا! وقد يكون صادقًا مشغولًا فعلًا، لكن إخبار الناس بهذا مدخل، فاكتميه قدر ما تستطيعين.</p>
+<p>قال سهل بن عبد الله رحمه الله ما معناه: نظر الأكياس في تفسير الإخلاص فلم يجدوا غير هذا: <b>أن تكون حركته وسكونه، في سره وعلانيته، لله تعالى، لا يمازجه شيء.</b></p>
+<h3>الحظ السادس: العُجب</h3>
+<p>قال مسروق: <b>كفى بالمرء علمًا أن يخشى الله، وكفى بالمرء جهلًا أن يعجب بعمله.</b> وعرّفه ابن المبارك: أن ترى أن عندك شيئًا ليس عند غيرك. وقال ابن القيم ما معناه: لا شيء أفسد للأعمال من العجب ورؤية النفس، ولا شيء أصلح لها من شهود العبد منة الله وتوفيقه.</p>
+<h4>«أما إني لم أكن في صلاة»</h4>
+<p>سُئل: أيكم رأى الكوكب الذي انقضّ البارحة؟ فقال حصين بن عبد الرحمن رحمه الله: أنا. ثم قال: <b>أما إني لم أكن في صلاة، ولكني لُدغت!</b> <i>رواه مسلم</i>.</p>
+<p>لماذا قالها؟ حتى لا يظنوا أنه كان يصلي الليل! انظري كيف كانوا يبعدون عن أنفسهم الرياء.</p>
+<h4>رسائل آخر الليل</h4>
+<p>وبعض الأخوات يرسلن كل ليلة قبل الفجر: لا تنسي صلاة الوتر! لا أقول: لا تذكّري. الذكرى تنفع المؤمنين. لكن انتبهي، قد يكون مدخلًا: شوفوني، أنا صاحية في هذا الوقت!</p>
+<p>قبل أن ترسلي حاسبي نفسكِ: هل أريد ما عند الله؟ <b>ثم أرسلي، ولا تتركي العمل.</b> فترك العمل لأجل الناس رياء، والعمل لأجل الناس رياء، والواحد يجاهد نفسه ويسأل الله الإخلاص.</p>
+<h3>ثلاث تخلصكِ من العجب</h3>
+<p>لا تقارني نفسكِ في الدين بمن لا تصلي ولا تصوم! المطلوب أن تقارنيها بمن هي أعلى منكِ. وإذا ما وجدتِ حولكِ، <b>فاقرئي سير الصحابيات والسلف الصالح، وستجدين أنكِ لستِ بشيء!</b> ثم اكتبي عندكِ هذه الثلاث:</p>
+<h4>١. عظمة الله</h4>
+<p>الملائكة لا يفترون عن العبادة. قال ﷺ ما معناه: أطّت السماء وحُقّ لها أن تئطّ، ما فيها موضع أربع أصابع إلا وملك واضع جبهته ساجدًا لله. <i>رواه الترمذي</i>. ومع ذلك جاء أنهم يقولون يوم القيامة: <b>سبحانك ما عبدناك حق عبادتك!</b> <i>رواه الحاكم</i>.</p>
+<p>ونحن المساكين، أغلب وقتنا على الجوالات، أو نوم، أو أكل! ما بقي لنا إلا هذه الصلاة، وكلها وساوس، تسلّم الواحدة ولا تعرف كم صلّت! <b>هل هذا ما يستحقه الله منا؟</b></p>
+<p>ويُذكر أن امرأة في زمن أحد الأنبياء قيل لها: ستأتي أمة أعمارها بين الستين والسبعين. فقالت: <b>لو عشتُ في ذلك الزمان لجعلتها في سجدة!</b></p>
+<h4>٢. نعم الله عليكِ</h4>
+<p>نعمة البصر، والسمع، والعقل، والأمن، والبيت، والوالدين. <b>وأعظمها نعمة الإسلام!</b> لو ظللنا ساجدين من ولادتنا إلى وفاتنا ما أدّينا شكرها.</p>
+<p>وهناك نعم منسية. زرت مرة جمعية لبنات لا يعرفن أهلهن. تقول لي المشرفة: يجتمعن كل ليلة في غرفة، وتقول الواحدة للأخرى: <b>تخيلي وجه أمكِ وارسميه!</b> وواحدة طلبت أن تذهب إلى مكان عام، تقول: أبغى أبحث عن أمي، يمكن أني أشبهها! هل حمدتِ الله يومًا أنكِ تعرفين أمكِ وأباكِ، وأهلكِ؟</p>
+<p>ومريض الربو، شفتِه؟ دقائق بدون أكسجين ونموت! ومريض جفّ لعابه، فصار فمه ينزف دمًا! <b>اللعاب! من منا حمد الله عليه؟</b></p>
+<p>وجاء في أثر أن رجلًا عبد الله خمسمئة سنة، فقال الله: أدخلوا عبدي الجنة برحمتي. فقال: بل بعملي! فوُزن عمله بنعمة البصر، <b>فرجحت نعمة البصر وحدها!</b> فما بالكِ بالباقي؟ وكم عمركِ أنتِ، وكم لعبنا منه؟</p>
+<h4>٣. ذنوبكِ</h4>
+<p>هل تجزم واحدة منا أن أعمالها قُبلت؟ قال ﷺ للرجل الذي أساء صلاته: «ارجع فصلِّ، فإنك لم تصلِّ» <i>متفق عليه</i>. وعندي ذنوب، فهل هذه الأعمال تكفّرها؟</p>
+<p>نجلس أحيانًا على شاهي وقهوة ومعها غيبة، <b>يمكن تذهب بأعمال العمر!</b> ولما قالت عائشة رضي الله عنها عن صفية ما قالت، وأشارت بيدها، قال لها ﷺ: «لقد قلتِ كلمة لو مُزجت بماء البحر لمزجته» <i>رواه أبو داود والترمذي</i>. كلمة واحدة!</p>
+<p>احسبيها: لو اغتبتِ كل يوم شخصًا واحدًا، <b>يصير عندكِ آخر السنة أكثر من ثلاثمئة خصم!</b> وكلهم سيقفون أمامنا يوم القيامة يأخذون من حسناتنا، كما في حديث المفلس. <i>رواه مسلم</i>.</p>
+<p>فبأي حق أعجب بعملي؟ لا أدري هل قُبل، وعندي ذنوب كالجبال، ونعم ما أدّيت شكرها، ورب عظيم يستحق أكثر من هذا!</p>
+<h4>«توي جاية من عمرة!»</h4>
+<p>وبعضهن تمنّ على الله بعملها! واحدة رجعت من العمرة، فسقطت وانكسرت رجلها، فتقول: يا رب ليش تبتليني كذا، أنا توي جاية من عمرة! <b>وما يدريكِ أصلًا أن عمرتكِ قُبلت؟</b> سبحان الله!</p>
+<h4>خسف الله به</h4>
+<p>وقال ﷺ: «بينما رجل يتبختر في حلّة، قد أعجبته نفسه، خسف الله به الأرض، فهو يتجلجل فيها إلى يوم القيامة» <i>متفق عليه</i>. هذا ما أعجب بعمله، <b>أعجبته نفسه لما لبس وكشخ!</b> نسأل الله السلامة والعافية.</p>
+<h3>الختام</h3>
+<p>الكلام يطول، وحظوظ النفس أكثر من أن تُحصى، نكملها بإذن الله الأسبوع القادم. أسأل الله أن يجعل أعمالنا وأقوالنا خالصة لوجهه، وألا يجعل لأحد من خلقه فيها مثقال ذرة.</p>
+<p>قد قلت ما قلت، إن كان صوابًا فمن الله، وإن أخطأت فمن نفسي والشيطان، فأستغفر الله وأتوب إليه. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك. جزاكنّ الله خير الجزاء.</p>
+`,1193:`
+<p><i>نص منسّق من الدرس الصوتي.</i></p>
+<p>بسم الله الرحمن الرحيم. إن الحمد لله، نحمده ونستعينه ونستهديه، ونعوذ بالله من شرور أنفسنا وسيئات أعمالنا، من يهده الله فلا مضل له، ومن يضلل فلا هادي له، والصلاة والسلام على سيدنا محمد وعلى آله وصحبه.</p>
+<p>أخواتي في الله، موضوعنا اليوم عن صحابي جليل، كلنا مرّ علينا اسمه: <b>أبو عبيدة بن الجراح رضي الله عنه.</b> لقّبه رسول الله ﷺ بأمين هذه الأمة، فقال: <b>«لكل أمة أمين، وأمين هذه الأمة أبو عبيدة بن الجراح»</b> <i>متفق عليه</i>.</p>
+<p>ما أعظم هذا اللقب! وممن صدر؟ من رسول الله ﷺ، فذلك فضل الله يؤتيه من يشاء.</p>
+<h3>من هو أبو عبيدة؟</h3>
+<p>كان وضيء الوجه، بهي الطلعة، نحيل الجسم، طويل القامة، ترتاح العين لمرآه، وتأنس النفس للقياه. جعل الله له القبول في القلوب، وليس فقط عند من عاشروه! حتى نحن، ما رأيناه ولا عاشرناه، ومع ذلك <b>ما أحد من المسلمين يسمع بأبي عبيدة إلا يحبه.</b></p>
+<p>وكان شديد التواضع، شديد الحياء، لكن إذا حزب الأمر وجدّ الجد صار كأنه الليث! يشبه نصل السيف: <b>جميل يلمع، وهو في نفس الوقت سلاح قوي إذا احتجتِ إليه.</b></p>
+<p>واسمه عامر بن عبد الله بن الجراح الفهري القرشي. قال عبد الله بن عمر رضي الله عنهما ما معناه: ثلاثة من قريش أصبح الناس وجوهًا، وأحسنها أخلاقًا، وأثبتها حياءً، إن حدّثوك لم يكذبوك، وإن حدّثتهم لم يكذّبوك: أبو بكر الصديق، وعثمان بن عفان، وأبو عبيدة بن الجراح.</p>
+<h3>يوم واحد في الإسلام!</h3>
+<p>كان أبو عبيدة من السابقين الأولين، أسلم في اليوم التالي لإسلام أبي بكر، وعلى يديه. مضى به أبو بكر، وبعبد الرحمن بن عوف، وعثمان بن مظعون، والأرقم بن أبي الأرقم إلى النبي ﷺ، فأعلنوا بين يديه كلمة الحق.</p>
+<p>انظرن! أبو بكر ما له إلا يوم واحد منذ أسلم، <b>وفي اليوم التالي جاء بهؤلاء كلهم!</b> مجرد ما ذاق حلاوة الإسلام بدأ يدعو إليه. وما كانت الدعوة شيئًا سهلًا، كان الذي يدعو إلى الإسلام ممكن يُعذَّب، وممكن يُقتل، ولكنه لم تأخذه في الله لومة لائم.</p>
+<h4>كم واحدًا أسلم على يديكِ؟</h4>
+<p>كم لي ولكِ في الإسلام؟ من يوم وُلدنا ونحن مسلمات، من فضل الله. شوفي كم عمركِ الآن، واسألي نفسكِ، وأسأل نفسي: <b>كم واحدًا أسلم على يدينا؟</b> ماذا بذلنا؟</p>
+<p>هل نصرنا الإسلام في أنفسنا، وفي بيوتنا، وحاراتنا، ومدارسنا، وأسواقنا؟ أم أننا للأسف ربما شوّهنا صورته؟ بعضنا بأخلاقه السيئة، وبعضنا <b>بحجابها الذي يحتاج إلى حجاب!</b> وبعضنا بتهاونها في أمور دينها.</p>
+<p>حريّ بنا ونحن نسمع سيرة هؤلاء الفضلاء أن نقتدي بهم. حتى لو لم نصر مثلهم، فالتشبه بالكرام أمر عظيم، ولعلنا ندرك ولو عُشر ما أدركوه.</p>
+<h3>المحنة التي فاقت كل محنة</h3>
+<p>عاش أبو عبيدة تجربة المسلمين القاسية في مكة من بدايتها إلى نهايتها، بعنفها وآلامها وأحزانها، فثبت وصدق. <b>لكن محنته يوم بدر فاقت حسبان الحاسبين!</b></p>
+<p>انطلق يوم بدر يصول بين الصفوف صولة من لا يهاب الموت، فخافه المشركون، وجعل فرسان قريش يتنحّون عنه كلما واجهوه.</p>
+<p>إلا رجلًا واحدًا! جعل يبرز له في كل اتجاه، وأبو عبيدة يحيد عن طريقه ويتحاشى لقاءه. والرجل يشتد في الهجوم، حتى سدّ عليه المسالك، ووقف حائلًا بينه وبين قتال أعداء الله. فلما ضاق به ذرعًا ضربه بالسيف ضربة، فخرّ الرجل صريعًا بين يديه.</p>
+<p><b>فمن هو هذا الرجل؟</b> قد يتصدع رأسكِ إذا عرفتِ!</p>
+<p>إنه عبد الله بن الجراح، <b>والد أبي عبيدة!</b> لا حول ولا قوة إلا بالله. <i>ذكرها أهل السير، وفي إسنادها كلام</i>.</p>
+<p>كان يتجنبه لأنه لا يريد أن يقتل والده، لكن إصرار الوالد على قتال المؤمنين أوصله إلى هذا. لم يقتل أبو عبيدة أباه، <b>وإنما قتل الشرك في شخص أبيه.</b> وذكر أهل التفسير أن في شأنه نزل:</p>
+<p class="qv"><span>﴿لَّا تَجِدُ قَوۡمࣰا يُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِ يُوَآدُّونَ مَنۡ حَآدَّ ٱللَّهَ وَرَسُولَهُۥ وَلَوۡ كَانُوٓاْ ءَابَآءَهُمۡ أَوۡ أَبۡنَآءَهُمۡ أَوۡ إِخۡوَٰنَهُمۡ أَوۡ عَشِيرَتَهُمۡۚ أُوْلَـٰٓئِكَ كَتَبَ فِي قُلُوبِهِمُ ٱلۡإِيمَٰنَ وَأَيَّدَهُم بِرُوحࣲ مِّنۡهُۖ وَيُدۡخِلُهُمۡ جَنَّـٰتࣲ تَجۡرِي مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَاۚ رَضِيَ ٱللَّهُ عَنۡهُمۡ وَرَضُواْ عَنۡهُۚ أُوْلَـٰٓئِكَ حِزۡبُ ٱللَّهِۚ أَلَآ إِنَّ حِزۡبَ ٱللَّهِ هُمُ ٱلۡمُفۡلِحُونَ﴾</span><small>سورة المجادلة: ٢٢</small></p>
+<h4>الولاء والبراء</h4>
+<p>لنا في هذا الموقف رسالة، لي ولكنّ ولكل من يشهد أن لا إله إلا الله: <b>ما لنا نوالي الكفار؟</b> ما لنا نحتفل معهم بأعيادهم، ونهنئهم بالكريسماس وأعياد الميلاد؟</p>
+<p>وجدنا من يهنئهم وهو يعرف أنهم في هذا العيد يشركون بالله! كأننا نهنئهم على قولهم: إن الله ثالث ثلاثة، تعالى الله عن ذلك علوًّا كبيرًا. <b>فكيف تهنأ قلوبنا أن نشاركهم هذه الفرحة؟</b></p>
+<p>ووجدنا على منصات التواصل من يقول: إخواننا النصارى! <b>من أين أتوا إخوانك؟</b> لا أخوّة بيننا وبين من يشرك بالله. فإذا رأينا مثل هذه التغريدات نوعّي أصحابها، فالولاء والبراء جزء من عقيدتنا، ولا يجوز أن نتهاون فيه.</p>
+<h4>ومع هذا، نعدل</h4>
+<p>وليس المطلوب منا أن نقتل، ولا أن نؤذي. المطلوب ألا نواليهم، ولا نهنئهم بشركهم، ولا نشاركهم فيه. <b>ومطلوب منا أن نعدل، فلا نظلم من أحسن إلينا منهم، ولا من كفّ شره عنا.</b> فالنبي ﷺ لم يكن يظلم اليهود الذين كانوا معه في المدينة، ولم يعتدِ عليهم لما كفّوا شرهم.</p>
+<h4>حتى لغتنا!</h4>
+<p>وتعجبين ممن يثني عليهم ويبجّلهم، حتى زهد بعضنا في لغته العربية وصار يتكلم بلغاتهم! <b>انصري لغتكِ، انصري دينكِ.</b> افرحي أنكِ مسلمة تتكلمين لغة القرآن، ولغة الرسول ﷺ. ترك هذا الاعتزاز من الخور والضعف.</p>
+<h3>القوي الأمين</h3>
+<p>قدم وفد من النصارى على رسول الله ﷺ، فقالوا: يا أبا القاسم، ابعث معنا رجلًا من أصحابك ترضاه لنا، ليحكم بيننا في أشياء من أموالنا اختلفنا فيها، فإنكم عندنا معشر المسلمين مرضيون.</p>
+<p>انظري! كانوا يرتضون حكم الصحابة، لأنهم معروفون بالعدل، ما يظلمون أحدًا. فقال ﷺ ما معناه: ائتوني العشية أبعث معكم <b>القوي الأمين.</b> <i>ذكرها أهل السير، وأصلها متفق عليه</i>.</p>
+<h4>عمر يطاول بعنقه</h4>
+<p>قال عمر بن الخطاب رضي الله عنه: فرحت إلى صلاة الظهر مبكرًا، وما أحببت الإمارة حبي إياها يومئذ، رجاء أن أكون صاحب هذا النعت!</p>
+<p>ما أرادها ليصير أميرًا، لا والله، <b>أراد أن يكون هو القوي الأمين.</b> فلما صلى النبي ﷺ الظهر جعل ينظر عن يمينه وعن يساره، وعمر يتطاول له، كأنه يمد عنقه ليراه. فلم يزل يقلب بصره فيهم حتى رأى أبا عبيدة، فدعاه وقال: اخرج معهم، فاقضِ بينهم بالحق فيما اختلفوا فيه.</p>
+<p>قال عمر: فقلت: <b>ذهب بها أبو عبيدة!</b></p>
+<h3>حبة تمر في اليوم</h3>
+<p>ولم يكن أمينًا فحسب، بل جمع القوة إلى الأمانة. بعثه النبي ﷺ أميرًا على جماعة من أصحابه ليتلقوا عيرًا لقريش، يعني قافلة تجارية، وزوّدهم جرابًا من تمر، كيسًا فيه بعض التمر، لم يجد لهم غيره.</p>
+<p>فكان أبو عبيدة يعطي الرجل منهم <b>كل يوم تمرة!</b> يمصها كما يمص الصبي، ثم يشرب عليها الماء، فتكفيه يومه إلى الليل. <i>رواه مسلم</i>.</p>
+<p>من يستطيع أن يصبر على هذا الجوع؟ ومع ذلك يصلي، ويذكر الله، ويجاهد، <b>وهو ما أكل في يومه إلا حبة تمر!</b></p>
+<h3>أجمل الناس وقد سقطت ثنيتاه</h3>
+<p>يوم أحد، لما هُزم المسلمون، وطفق صائح المشركين ينادي: دلّوني على محمد! كان أبو عبيدة أحد النفر الذين أحاطوا بالرسول ﷺ يدافعون عنه بصدورهم، يتلقون بها رماح المشركين.</p>
+<p>ولما انتهت المعركة كانت رباعيته ﷺ قد كُسرت، وشُجّ جبينه، <b>ودخلت في وجنته حلقتان من حلق درعه.</b> فأقبل أبو بكر رضي الله عنه يريد أن ينزعهما، فقال له أبو عبيدة: أقسمت عليك أن تترك ذلك لي! فتركه.</p>
+<p>خشي أبو عبيدة إن اقتلعهما بيده أن يؤلم رسول الله ﷺ، فماذا فعل؟ <b>عضّ على الأولى بثنيته عضًّا محكمًا، فاستخرجها، وسقطت ثنيته معها!</b> ثم عضّ على الأخرى بثنيته الثانية، فاقتلعها، وسقطت الثانية!</p>
+<p>قال أبو بكر: فكان أبو عبيدة من أحسن الناس هتمًا. والأهتم الذي انكسرت ثنيتاه. <b>يعني هذا العيب ما زاده إلا جمالًا!</b> سبحان الله. <i>ذكرها أهل السير</i>.</p>
+<h3>رفض الخلافة</h3>
+<p>شهد أبو عبيدة مع الرسول ﷺ المشاهد كلها. فلما كان يوم السقيفة، قال له عمر: ابسط يدك أبايعك، فإني سمعت رسول الله ﷺ يقول: إن لكل أمة أمينًا، وأنت أمين هذه الأمة.</p>
+<p>فماذا قال؟ <b>ما كنت لأتقدم بين يدي رجل أمره رسول الله ﷺ أن يؤمّنا في الصلاة، فأمّنا حتى مات!</b></p>
+<p>انظري إلى فقهه! فهم من تقديم أبي بكر في الصلاة أنه أهل للإمامة بعد النبي ﷺ. ثم بويع أبو بكر، فكان أبو عبيدة خير نصيح له في الحق. ثم عهد أبو بكر إلى عمر، فدان له بالطاعة. <b>هؤلاء لا تهمهم الدنيا، ولا الإمارة، ولا الوجاهة. ما يتنافسون على شيء يخص الدنيا أبدًا!</b></p>
+<h3>المرة الوحيدة التي عصى فيها عمر</h3>
+<p>لم يعصِ أبو عبيدة عمر في أمر إلا مرة واحدة. متى كانت؟ هل تعرفين؟</p>
+<p>كان يقود جيوش المسلمين في بلاد الشام من نصر إلى نصر، حتى فتح الله على يديه الديار الشامية كلها. عند ذلك دهمها <b>طاعون ما عرف الناس مثله قط، يحصد الناس حصدًا!</b></p>
+<p>فأرسل إليه عمر رسالة يقول فيها ما معناه: بدت لي إليك حاجة لا غنى لي عنك فيها، فإن أتاك كتابي ليلًا فلا تصبح حتى تركب إليّ، وإن أتاك نهارًا فلا تمسِ حتى تركب إليّ.</p>
+<p>قال أبو عبيدة: قد علمت حاجة أمير المؤمنين، <b>إنه يريد أن يستبقي من ليس بباقٍ!</b> ثم كتب إليه: إني عرفت حاجتك إليّ، وإني في جند من المسلمين، ولا أجد بنفسي رغبة عن الذي يصيبهم، ولا أريد فراقهم حتى يقضي الله فيّ وفيهم أمره. فحلّلني من عزمك، وائذن لي بالبقاء.</p>
+<p>يعني: <b>ما أنجو بنفسي وأترك الذين معي!</b></p>
+<p>قرأ عمر الكتاب فبكى حتى فاضت عيناه. قالوا: أمات أبو عبيدة يا أمير المؤمنين؟ قال: <b>لا، ولكن الموت منه قريب.</b></p>
+<h3>وصية تصلح لي ولكِ</h3>
+<p>ولم يلبث أبو عبيدة أن أصيب بالطاعون. فلما حضرته الوفاة أوصى جنده، والله إن هذه الوصية تصلح لي ولكِ ولكل مسلمة. قال:</p>
+<p>إني موصيكم بوصية، إن قبلتموها لن تزالوا بخير: أقيموا الصلاة، وصوموا شهر رمضان، وتصدقوا، وحجوا واعتمروا، وتواصوا، وانصحوا لأمرائكم ولا تغشوهم، ولا تلهكم الدنيا، فإن المرء لو عُمّر ألف حول ما كان له بد من أن يصير إلى مصرعي هذا الذي ترون.</p>
+<p>تخيلي! <b>لو عشتِ ألف سنة ستصيرين إلى هذا المصرع.</b></p>
+<h4>وندعو لولاة أمورنا</h4>
+<p>وقال: انصحوا لأمرائكم. ومما يُنقل عن بعض الأئمة: لو كانت لي دعوة مستجابة لصرفتها للإمام. فلندعُ لأولياء أمورنا، لعل الله أن يستجيب.</p>
+<h4>قلب ما فيه غل</h4>
+<p>ثم التفت إلى معاذ بن جبل رضي الله عنه وقال: يا معاذ، صلِّ بالناس. وما لبث أن فاضت روحه الطاهرة. فقام معاذ وقال ما معناه: أيها الناس، إنكم قد فُجعتم برجل، والله ما أعلم أني رأيت رجلًا <b>أبرّ صدرًا، ولا أبعد غائلة،</b> ولا أشد حبًّا للعاقبة، ولا أنصح للعامة منه، فترحموا عليه يرحمكم الله.</p>
+<p>أبعد غائلة: الغائلة الشر والحقد الباطن. <b>يعني ما عنده لا حقد ولا غل، صدر نظيف!</b></p>
+<h3>ماذا نأخذ من سيرته؟</h3>
+<ul>
+<li><b>أن ندعو إلى الله من أول ما نذوق حلاوة الإيمان،</b> كما فعل أبو بكر.</li>
+<li><b>أن يكون ولاؤنا لله،</b> مع العدل وعدم الظلم.</li>
+<li><b>أن نجمع بين القوة والأمانة.</b></li>
+<li>أن <b>ننافس على رضا الله،</b> لا على الوجاهة والدنيا.</li>
+<li>ألا ننجو بأنفسنا وننسى من معنا.</li>
+<li><b>أن نلقى الله بصدر سليم.</b></li>
+</ul>
+<h3>الختام</h3>
+<p>اللهم إنا نسألك بعزتك وجلالك أن ترضى عن أبي عبيدة بن الجراح، وعن جميع الصحابة، وترحم من سار على نهجهم، وأن تلحقنا بهم على خير، وتجمعنا بهم في الفردوس الأعلى بلا حساب ولا سابقة عذاب.</p>
+<p>وصلى الله وسلم على نبينا محمد وعلى آله وصحبه. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك. جزاكنّ الله خير الجزاء.</p>
+`,1305:`
 <p><i>نص منسّق من الدرس الصوتي.</i></p>
 <p>بسم الله الرحمن الرحيم. الحمد لله، نحمده ونستعينه ونستهديه، والصلاة والسلام على سيدنا محمد وعلى آله وصحبه. حياكنّ الله أخواتي وبيّاكنّ. لا زلنا في سلسلة لمحات في تربية البنات، أسأل الله أن يصلح بناتي وبناتكنّ وجميع بنات المسلمين، وأن يصلح لنا النية والذرية.</p>
 <h3>استصحبي النية</h3>
@@ -6239,7 +6803,31 @@ const articles = {1305:`
 `};
 
 // أجوبة أسئلة الأخوات: رقم الدرس ثم [السؤال، رابط الجواب] أو [السؤال، بلا رابط، الجواب من كلام الدرس]
-const qa = {1330:[
+const qa = {1261:[
+  ['لماذا أعطى الإسلام المرأة نصف ميراث الرجل؟', null, `<p>هذا في الأولاد والإخوة: ﴿للذكر مثل حظ الأنثيين﴾، لأن الله جعل الأب والأخ والزوج مسؤولين عنها، <b>وأوجب عليهم في حالات كثيرة أن ينفقوا عليها.</b></p><p>ففكري في هذا قبل أن تتأثري بكلام من يقول: ظلمها!</p>`],
+  ['ربّيت ولدي ثم انحرف، هل أُحاسب عليه؟', null, `<p>إذا اجتهدتِ في تربيته على قال الله وقال رسوله، ثم كبر وضلّ، <b>فقد أديتِ ما عليكِ.</b> ولكِ في نوح عليه السلام أسوة حسنة مع ابنه.</p><p>وابقي على النصيحة والدعاء، فالهداية من الله. <b>أما من أهمله وهو صغير، فهذا الذي يُسأل عنه.</b></p>`]
+],
+1279:[
+  ['ماذا أقول لولدي إذا أخفق في الاختبار؟', null, `<p>قولي له: <b>الجايات يا حبيبي أحسن!</b> وذكّريه أن الفهم من الله، فيدعو، وتدعين له.</p><p>واحذري رسالة «أنت»: أنت فاشل، أنت غبي. <b>واحذري المقارنات،</b> فهي تهدم ولا تبني.</p>`],
+  ['أشغلني أولادي عن العبادة، فماذا أفعل؟', null, `<p><b>تربيتهم عبادة إذا احتسبتِ!</b> تعبكِ، وسهركِ، ونفقتكِ، حتى ممازحتكِ لهم.</p><p>وليس معناه أن نقصر في العبادة بحجة التربية، <b>لكن سددي وقاربي، واحتسبي الأجر في كل شيء.</b></p>`]
+],
+1176:[
+  ['كيف أبكي من خشية الله وقلبي قاسٍ؟', null, `<p>ابدئي بالدعاء، <b>فقسوة القلب لن يذيبها إلا خالقه.</b> ثم خذي بالأسباب: تدبري القرآن، وتذكري الآخرة، وأكثري من ذكر الله.</p><p>وابتعدي عن أسباب القسوة: الذنوب، وتتبع أخبار الناس، ومجالسة من لا خير فيه.</p>`],
+  ['أبكي في صلاتي من هموم الدنيا، هل هو من خشية الله؟', null, `<p><b>لا،</b> هذا بكاء حزن على الدنيا. الدمعة التي جاء فيها هذا الفضل هي ما كانت لله: خوفًا منه، أو شوقًا إليه، أو ندمًا على ذنب.</p><p><b>وأفضلها ما كان بينكِ وبينه، لا يعلم به أحد.</b></p>`]
+],
+1193:[
+  ['لماذا سُمّي أبو عبيدة أمين هذه الأمة؟', null, `<p>سمّاه بذلك رسول الله ﷺ: «لكل أمة أمين، وأمين هذه الأمة أبو عبيدة بن الجراح» <i>متفق عليه</i>.</p><p>وبعثه مع وفد ليحكم بينهم بالحق. تمنى عمر رضي الله عنه هذا الوصف في ذلك اليوم، <b>لا حبًّا في الإمارة، بل ليكون هو القوي الأمين!</b></p>`],
+  ['هل أهنئ غير المسلمين بأعيادهم؟', null, `<p><b>لا،</b> لأنهم يشركون بالله في هذا العيد، والولاء والبراء جزء من عقيدتنا.</p><p>ومع هذا نعدل معهم، <b>فلا نظلم من أحسن إلينا، ولا من كفّ شره عنا.</b></p>`]
+],
+1157:[
+  ['هل أترك العمل الصالح خوفًا من الرياء؟', null, `<p><b>لا.</b> ترك العمل لأجل الناس رياء، والعمل لأجل الناس رياء.</p><p>اسألي نفسكِ قبل العمل: هل أريد ما عند الله؟ ثم اعملي، وجاهدي نفسكِ، واسألي الله الإخلاص.</p>`],
+  ['كيف أشجع غيري على الطاعة دون أن أخبر بعملي؟', null, `<p>حثّيهم على الصيام والصدقة <b>بطريقة ما يعرفون منها هل قمتِ أنتِ بهذا العمل أم لا.</b> تكلمي عن فضل العمل، لا عن نفسكِ.</p>`]
+],
+1207:[
+  ['كيف أتخلص من العجب بعبادتي؟', null, `<p>ثلاثة أمور:</p><ul><li><b>تذكري نعم الله عليكِ:</b> هل تؤدي عبادتكِ شكر نعمة واحدة؟</li><li><b>تذكري عظمة الله:</b> هل هذا كل ما يستحقه؟</li><li><b>تذكري ذنوبكِ،</b> وأنكِ لا تعلمين هل قُبل عملكِ.</li></ul>`],
+  ['ابني يصعب عليه الحفظ والفهم، ماذا أفعل؟', null, `<p><b>لا تقارنيه بإخوانه وأقاربه.</b> أرشديه أن يمد يديه إلى الله، ويحافظ على صلاته، ويكثر من الاستغفار والدعاء، فالله هو الذي يفهّم ويحفّظ. <b>وادعي له أنتِ،</b> فكم من ابن خافت عليه أمه ثم فتح الله عليه!</p>`]
+],
+1330:[
   ['دخلتُ المسجد والإمام يصلي، ماذا أفعل؟', null, `<ul><li>كبري تكبيرة الإحرام وأنتِ <b>واقفة تمامًا.</b></li><li>الحقي بالإمام على أي حال كان، ولا تصلي تحية المسجد.</li><li>إن أدركتِه راكعًا فقد أدركتِ الركعة.</li><li>إذا سلّم، فقومي واقضي ما فاتكِ.</li></ul>`],
   ['من أين يبدأ صف النساء؟', null, `<p><b>من الوسط،</b> ثم يمتد يمينًا ويسارًا، وكذلك كل صف بعده. ولا تفتحي صفًا جديدًا حتى يكتمل الذي قبله، وسدّي الفُرج.</p>`]
 ],
@@ -6648,6 +7236,8 @@ function openFromLink(to){
     $('q').value = '';
     active = 'مقفل';
     $('artBtn').setAttribute('aria-expanded', 'true');
+    $('fatBtn').setAttribute('aria-expanded', 'false');
+    $('fatBtn').classList.remove('on');
     $('artBtn').classList.add('on');
     render();
     art.open = true;
@@ -6764,7 +7354,7 @@ function pathTabs(sec){
 }
 const lessonName = id => { for (const d of data) for (const [n, items] of d.series) for (const x of items) if (x[0] === id) return x[1].startsWith('الدرس') ? n + ' - ' + x[1] : x[1]; };
 // نقطة صفراء عند كل محاضرة مكتوبة جديدة حتى تُفتح. لإلغائها: أفرغي القائمة التالية
-const fresh = new Set(['a0','a1','a2','a3','a4']);
+const fresh = new Set(['f0','f1','f2','f3','f4','q1261','q1279','q1176', 1261, 1279, 1176, 'q1207','q1193','q1157', 1207, 1193, 1157]);
 let readNew = new Set();
 try{ readNew = new Set(JSON.parse(localStorage.getItem('readNew')) || []); }catch(e){}
 // عند تعديل درس أو أسئلته من جديد: ارفعي رقمه هنا فتعود نقطته الصفراء لمن فتحته من قبل
@@ -6808,19 +7398,27 @@ document.querySelectorAll('#arts details').forEach(d => {
   s.classList.add('tshare');
   d.querySelector('article').prepend(textBar(s));
 });
-// المقالات: فتح مقال يقفل الذي قبله، ويزيل نقطته الصفراء
-document.querySelectorAll('#arts details').forEach(d => d.addEventListener('toggle', () => {
-  if (!d.open) return;
-  const top = d.getBoundingClientRect().top;
-  document.querySelectorAll('#arts details[open]').forEach(x => { if (x !== d) x.open = false; });
-  scrollBy({top:d.getBoundingClientRect().top - top, behavior:'instant'});
-  if (d.dataset.new) markRead(d.dataset.new);
-  // تنزل الشاشة إلى أول المقال المفتوح
-  const go = () => { if (d.open && Math.abs(d.getBoundingClientRect().top - 10) > 3) scrollTo({top:Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'}); };
+// تنزل الشاشة بهدوء إلى أول ما فُتح
+let goLast;
+function goDown(box, isOpen){
+  const go = () => {
+    const y = box.getBoundingClientRect().top - 10;
+    if (box.isConnected && isOpen() && Math.abs(y) > 3) scrollTo({top:Math.max(0, y + scrollY), behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  };
   requestAnimationFrame(go);
   // تصحيح أخير إذا كانت الصفحة ما زالت تتحرك، ويُلغى إذا لمست الزائرة الشاشة
-  const last = setTimeout(go, 750);
+  clearTimeout(goLast);
+  const last = goLast = setTimeout(go, 750);
   ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => clearTimeout(last), {once:true, passive:true}));
+}
+// المقالات: فتح مقال يقفل الذي قبله، ويزيل نقطته الصفراء
+document.querySelectorAll('#arts details,#fats details').forEach(d => d.addEventListener('toggle', () => {
+  if (!d.open) return;
+  const top = d.getBoundingClientRect().top;
+  document.querySelectorAll('#arts details[open],#fats details[open]').forEach(x => { if (x !== d) x.open = false; });
+  scrollBy({top:d.getBoundingClientRect().top - top, behavior:'instant'});
+  if (d.dataset.new) markRead(d.dataset.new);
+  goDown(d, () => d.open);
 }));
 if (document.fonts){ document.fonts.ready.then(refitTitles); document.fonts.addEventListener?.('loadingdone', refitTitles); }
 document.querySelectorAll('#arts p,#arts li').forEach(e => { if (e.innerHTML.includes('رضي الله عن')) e.innerHTML = taradi(e.innerHTML); });
@@ -6828,6 +7426,9 @@ const showDots = () => {
   $('nav').querySelectorAll(':scope>button').forEach((b, i) => dot(b, !!data[i] && (data[i].series || []).some(s => s[1].some(x => isNew(x[0]) || isNew('q' + x[0])))));
   contentEl.querySelectorAll('.series').forEach(d => dot(d.querySelector('summary'), !!d.newIds?.some(isNew)));
   contentEl.querySelectorAll('.read,.ask').forEach(b => dot(b, isNew(b.newId)));
+  const newFats = [...document.querySelectorAll('#fats details[data-new]')];
+  newFats.forEach(d => dot(d.querySelector('summary'), isNew(d.dataset.new)));
+  dot($('fatBtn'), newFats.some(d => isNew(d.dataset.new)));
   const newArts = [...document.querySelectorAll('#arts details[data-new]')];
   newArts.forEach(d => dot(d.querySelector('summary'), isNew(d.dataset.new)));
   dot($('artBtn'), newArts.some(d => isNew(d.dataset.new)));
@@ -6913,7 +7514,7 @@ function render(){
         const cell = el('div', null, 'lesson');
         const actions = el('div', null, 'icons');
         const link = (icon, label, href) => {
-          const x = el(href ? 'a' : 'span', null, href ? null : icon === '📖' ? 'off soon' : 'off');
+          const x = el(href ? 'a' : 'span', null, href ? null : '📖🎧❓'.includes(icon) ? 'off soon' : 'off');
           x.innerHTML = svgIcon(act[icon]);
           x.title = href ? label : label + ' (قريبًا)';
           x.setAttribute('aria-label', x.title);
@@ -6942,7 +7543,7 @@ function render(){
             article.hidden = !article.hidden;
             cell.classList.toggle('open', !article.hidden);
             readBtn.setAttribute('aria-expanded', String(!article.hidden));
-            if (!article.hidden){ markRead(id); oneLine(article); }
+            if (!article.hidden){ markRead(id); oneLine(article); goDown(cell, () => !article.hidden); }
           };
         }
         // زر بلا رابط، فلا ينتقل الجهاز إلى تطبيق يوتيوب
@@ -6956,7 +7557,7 @@ function render(){
           play.setAttribute('aria-label', play.title);
           play.onclick = () => openVideo(videos[id], '', cell.firstChild.textContent, play);
           actions.append(play);
-        }
+        } else actions.append(link('🎧', 'الاستماع داخل الموقع'));
         actions.append(link('✈', 'الاستماع عبر التيليجرام', typeof id === 'number' ? 'https://t.me/zadalfefe/' + id : null), articles[id] ? readBtn : link('📖', 'قراءة المحاضرة', texts[id]));
         const full = t.startsWith('الدرس') ? name + ' - ' + t : t;
         const tools = el('div', null, 'tools');
@@ -7000,7 +7601,7 @@ function render(){
             box.hidden = !box.hidden;
             cell.classList.toggle('open', !box.hidden);
             b.setAttribute('aria-expanded', String(!box.hidden));
-            if (!box.hidden){ markRead(b.newId); oneLine(box); }
+            if (!box.hidden){ markRead(b.newId); oneLine(box); goDown(cell, () => !box.hidden); }
           };
           actions.append(b);
           cell.append(box);
@@ -7059,7 +7660,23 @@ function render(){
   arts.querySelectorAll('.acat').forEach(c => { c.hidden = !c.querySelector('details:not([hidden])'); });
   if (!isSearching && active !== 'مقفل'){ $('artBtn').classList.remove('on'); $('artBtn').setAttribute('aria-expanded', 'false'); }
   arts.hidden = isSearching ? !artHits : $('artBtn').getAttribute('aria-expanded') !== 'true';
-  $('msg').textContent = isSearching && !out.length && !artHits && $('needs').hidden ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لم يتم حفظ أي درس في المفضلة بعد.\nلحفظ درس، يُرجى الضغط على رمز القلب أسفل عنوانه.' : '';
+  // الفتاوى: زر مستقل، وتظهر أسئلتها في نتائج البحث
+  const fats = $('fats'), allFats = hit('فتاوى') || hit('الفتاوى');
+  let fatHits = 0;
+  fats.querySelectorAll('details').forEach(d => {
+    let n = 0;
+    const whole = allFats || hit(d.querySelector('summary').textContent);
+    d.querySelectorAll('li').forEach(li => {
+      const show = !isSearching || !need && (whole || hit(li.querySelector('b').textContent));
+      li.hidden = !show;
+      if (show) n++;
+    });
+    d.hidden = !n;
+    if (n) fatHits++;
+  });
+  if (!isSearching && active !== 'مقفل'){ $('fatBtn').classList.remove('on'); $('fatBtn').setAttribute('aria-expanded', 'false'); }
+  fats.hidden = isSearching ? !fatHits : $('fatBtn').getAttribute('aria-expanded') !== 'true';
+  $('msg').textContent = isSearching && !out.length && !artHits && !fatHits && $('needs').hidden ? 'لا توجد نتائج مطابقة للبحث.' : !isSearching && active === FAV && !out.length ? 'لم يتم حفظ أي درس في المفضلة بعد.\nلحفظ درس، يُرجى الضغط على رمز القلب أسفل عنوانه.' : '';
 }
 
 function play(n){
@@ -7137,7 +7754,10 @@ load();
 <script>
 </script>
 <script>
-document.getElementById('artBtn').onclick = e => {
+['artBtn', 'fatBtn'].forEach((id, i, both) => { document.getElementById(id).onclick = e => {
+  const other = $(both[1 - i]);
+  other.classList.remove('on');
+  other.setAttribute('aria-expanded', 'false');
   const searching = !!$('q').value.trim();
   const open = searching || e.currentTarget.getAttribute('aria-expanded') !== 'true';
   $('q').value = '';
@@ -7145,7 +7765,7 @@ document.getElementById('artBtn').onclick = e => {
   e.currentTarget.classList.toggle('on', open);
   e.currentTarget.setAttribute('aria-expanded', String(open));
   render();
-};
+}; });
 
 
 // آيات عن موضوع المحاضرة: [الآية، السورة ورقم الآية، أرقام المحاضرات]
@@ -7423,6 +8043,7 @@ const adhkar = [
     [() => !!read(), () => { const cell = read().closest('.lesson'); read().click(); cell.scrollIntoView({block:'center'}); }],
     [() => !!$('q').value.trim(), () => { $('q').value = ''; $('q').dispatchEvent(new Event('input', {bubbles:true})); $('q').blur(); goTop(); }],
     [() => !$('arts').hidden, () => { $('artBtn').click(); goTop(); }],
+    [() => !$('fats').hidden, () => { $('fatBtn').click(); goTop(); }],
     [() => !!document.querySelector('.rtab[aria-expanded="true"]'), () => { openRec(-1); goTop(); }],
     [() => active !== 'مقفل', () => {
       active = 'مقفل';
@@ -7458,7 +8079,7 @@ const adhkar = [
 })();
 // يصغر خط العنوان الطويل ليبقى في سطر واحد، وما زاد يظهر كاملًا عند الضغط عليه
 (() => {
-  const MIN = 11;
+  const MIN = 9.8;
   const fit = () => contentEl.querySelectorAll('.series[open] .lesson>div:first-child').forEach(x => {
     if (x.classList.contains('full')) return;
     x.style.fontSize = '';
@@ -7509,6 +8130,7 @@ const adhkar = [
     if (!e.target.closest('button')) return;
     after(() => {
       if (!$('arts').hidden) reveal($('quick'), $('arts'));
+      else if (!$('fats').hidden) reveal($('quick'), $('fats'));
       else if (active === FAV || active === LATEST || active === START) reveal($('quick'), contentEl.firstChild ? contentEl : $('msg'));
     });
   });
@@ -7522,7 +8144,7 @@ let endTour = () => {};
 (() => {
   const box = $('tour'), hole = $('tourHole'), tip = $('tourBox');
   const legend = [['<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />', 'للاستماع'], ['<path d="M21.500 3 2.500 10.500l6 2.500L18 6l-7 8.500 6.500 4.500z" /><path d="M8.500 13v6.500l3-3.700" />', 'عبر التيليجرام'], ['<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />', 'للقراءة'], ['<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />', 'للحفظ'], ['<path d="M20 6 9 17l-5-5" />', 'للإتمام']];
-  const home = () => { scrollTo({top:0, behavior:'instant'}); active = 'مقفل'; opened.clear(); $('q').value = ''; openRec(-1); if (!$('arts').hidden) $('artBtn').click(); render(); };
+  const home = () => { scrollTo({top:0, behavior:'instant'}); active = 'مقفل'; opened.clear(); $('q').value = ''; openRec(-1); if (!$('arts').hidden) $('artBtn').click(); if (!$('fats').hidden) $('fatBtn').click(); render(); };
   // درس فيه كل الأيقونات: السماعة والقراءة
   const full = x => videos[x[0]] && !clips.has(x[0]) && articles[x[0]];
   const lesson = () => {
